@@ -1,0 +1,21 @@
+# [사용자 작성 · syncPolicy] Argo CD Application — 클러스터 안 git 서버의 app 저장소를 lab-app에 맞춘다.
+# 위쪽(source · destination)은 Claude가 채움. 아래 TODO만 사용자가 쓴다.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: web
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/app.git
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: lab-app
+  # TODO(사용자): syncPolicy를 쓴다. 요구는 셋이다(tools/grade.py가 글자로 확인 · 실제 동작은 b4가 확인).
+  #   1) Git과 클러스터가 다르면 사람이 누르지 않아도 맞춘다.
+  #   2) 누가 kubectl로 직접 바꿔도 Git에 적힌 값으로 되돌린다.
+  #   3) 네임스페이스는 Terraform 몫이므로 Argo CD가 만들지 않는다.
+  # 근거는 Argo CD 문서 「Automated Sync Policy」 · 「Sync Options」를 직접 읽고 고른다.

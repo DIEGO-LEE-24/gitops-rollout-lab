@@ -1,0 +1,39 @@
+// [Claude 준비] Judge 판정 시험 — 입력 13개. 사용자가 judge.go를 쓰기 전에는 전부 빨강.
+// 입력은 kubectl 출력 모양을 본떠 손으로 만든 JSON이다(testdata/README.md).
+package main
+
+import "testing"
+
+func TestJudge(t *testing.T) {
+	cases := []struct {
+		file string
+		want State
+		why  string
+	}{
+		{"01_ready.json", Ready, "컨트롤러가 최신 세대를 봤고 3개 모두 새 판 · 사용 가능"},
+		{"02_spec_not_observed.json", Progressing, "숫자는 다 맞지만 observedGeneration 2 < generation 3 — 새 spec이 아직 반영 전"},
+		{"03_old_pods_remaining.json", Progressing, "새 판 3/3이지만 전체 4 — 옛 판 파드 1개가 아직 남음"},
+		{"04_new_rs_partial.json", Progressing, "사용 가능 3 = 원하는 3이지만 새 판은 1개뿐(나머지는 옛 판)"},
+		{"05_updated_not_available.json", Progressing, "새 판 3개 중 사용 가능 2개"},
+		{"06_deadline_exceeded.json", Failed, "Progressing=False · ProgressDeadlineExceeded(최신 세대에서)"},
+		{"07_deadline_stale_generation.json", Progressing, "기한 초과 조건은 옛 세대 것 — 고친 spec(세대 3)을 컨트롤러가 아직 안 봄"},
+		{"08_scaled_to_zero.json", Ready, "원하는 복제본 0 · 남은 파드 0 (kubectl은 0인 칸을 출력에서 뺌)"},
+		{"09_replicas_omitted.json", Ready, "spec.replicas 없음 → 기본 1 · 1/1 준비"},
+		{"10_replicas_omitted_not_ready.json", Progressing, "spec.replicas 없음 → 기본 1인데 새 판 0개"},
+		{"11_selfheal_restoring.json", Progressing, "Argo CD가 복제 수를 1로 되돌렸지만 파드가 아직 준비 전"},
+		{"12_selfheal_restored.json", Ready, "되돌린 1개가 준비 완료"},
+		{"13_just_created_no_status.json", Progressing, "막 만들어져 status가 아직 없음(observedGeneration 0 < 1)"},
+	}
+	for _, c := range cases {
+		c := c
+		t.Run(c.file, func(t *testing.T) {
+			got := Judge(loadFixture(t, c.file))
+			if got.State != c.want {
+				t.Errorf("상태 = %q, 기대 %q — %s (돌려준 이유: %q)", got.State, c.want, c.why, got.Reason)
+			}
+			if got.Reason == "" {
+				t.Errorf("Reason이 비어 있음 — 판정 이유를 숫자와 함께 한 줄로 적을 것")
+			}
+		})
+	}
+}

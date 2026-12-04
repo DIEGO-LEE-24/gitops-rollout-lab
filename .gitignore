@@ -1,0 +1,6 @@
+rolloutjudge/rolloutjudge.exe
+rolloutjudge/rolloutjudge
+gitops/terraform/.terraform/
+gitops/terraform/terraform.tfstate
+gitops/terraform/terraform.tfstate.backup
+gitops/terraform/*.tfplan
