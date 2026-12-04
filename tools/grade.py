@@ -28,16 +28,16 @@ USER_CLI = {"TestCLIExitCodes", "TestCLIBadInputMessage", "TestCLIUTF8BOM"}
 def owner(test: str) -> str:
     top = test.split("/")[0]
     if top.startswith("TestJudge"):
-        return "사용자 · Judge"
+        return "Judge(Claude Code 구현 · 사용자 검토 예정)"
     if top.startswith("TestDecode"):
-        return "사용자 · Decode"
+        return "Decode(Claude Code 구현 · 사용자 검토 예정)"
     if top in USER_CLI:
-        return "사용자 몫이 끝나야 초록(CLI)"
+        return "CLI · Judge/Decode에 걸린 시험"
     return "Claude 몫(CLI 입출력)"
 
 
 def part_a(lines: list[str]) -> dict:
-    go = shutil.which("go")
+    go = shutil.which("go") or (r"C:\DevRestore\_tools\go\bin\go.exe" if os.path.exists(r"C:\DevRestore\_tools\go\bin\go.exe") else None)
     if not go:
         lines.append("- Go 미설치 — 시험을 돌릴 수 없음(내려받기_필요목록.md)")
         return {"ran": False}

@@ -11,9 +11,9 @@
 ## 역할 구분
 | 부분 | 작성 |
 |---|---|
-| `rolloutjudge/judge.go` · `decode.go` · `gitops/terraform/main.tf` · Application의 `syncPolicy` | 사용자(현재 비어 있음) |
+| `rolloutjudge/judge.go` · `decode.go` · `gitops/terraform/main.tf` · Application의 `syncPolicy` | Claude Code 구현 · 사용자 검토 예정(12-04 사용자 결정 「핵심 코드는 Claude가 짜고 사용자가 검토」 · 처음에는 사용자 몫으로 비워 둔 칸) |
 | CLI 입출력 · 자료형 · 시험 · 시험 자료 · kind/git 서버/앱 매니페스트 · 스크립트 · 채점 | Claude Code로 준비 |
 
 ## 상태
-- 2026-12-04 틀만 준비. Go · Terraform · kind가 설치되지 않아 **아무것도 실행하지 않았다**(시험도 아직 안 돌림).
+- 2026-12-04 22:50 비운 상태에서 시험 32개 중 빨강 27 · 초록 5(기록/채점_20261204_225032.md) → 구현 뒤 32/32 초록(시험은 고치지 않음). B 실행 결과는 기록/ 참고.
 - 설계: `설계_한장.md` · 실행 순서: `직접실행_안내.md` · 필요한 설치: `내려받기_필요목록.md`.

@@ -1,5 +1,8 @@
 # [Claude 준비] 스크립트 공용 함수(Git Bash). 각 b*.sh가 source 한다.
 set -euo pipefail
+# 사용자 폴더에 푼 도구(UAC 없이 · 12-04): Go · Terraform · kind
+for _d in /c/DevRestore/_tools/go/bin /c/DevRestore/_tools/bin; do [ -d "$_d" ] && PATH="$_d:$PATH"; done
+export PATH GOTOOLCHAIN=local
 LAB="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REC="$LAB/기록"
 mkdir -p "$REC"
