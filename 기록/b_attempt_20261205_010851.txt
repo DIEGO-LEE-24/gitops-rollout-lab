@@ -1,0 +1,7 @@
+# B 시도 4 기록 (2026-12-05 · diego-c1) — 엔진이 뜨지 않아 멈춤
+- 01:08 diego-01 알림 4,068MB(seclab VM 종료 · 세션 하나 닫음) → 01:08:51 시작 직전 직접 측정 4,004MB(기준 4.0GB 충족)
+- 01:08:52 Docker Desktop 시작 → 4분 넘게 엔진 무응답. backend 로그: 「still waiting for linux/wsl init control API to respond after 4m35s」 · 01:13:18 vmmemWSL 296MB · docker-desktop 배포판 Running · 빈 메모리 2,815MB(Docker Desktop UI · 백엔드 프로세스 약 0.8GB)
+- 01:13~14 Docker Desktop 프로세스 종료 · seclab이 Stopped인 것을 확인하고 wsl --shutdown(이 시점 WSL 안에는 docker-desktop만 있었음)
+- 01:14:02 빈 메모리 3,619MB · 01:14:28 3,332MB → 다시 시작 기준(4.0GB) 미달이라 재시도하지 않음
+- 추정(미검증): 01:05 상한 적용과 연속 wsl --shutdown 뒤 docker-desktop 배포판의 init이 응답하지 않았을 수 있음. 원인은 확인하지 못함
+- B1~B4는 실행하지 않음
