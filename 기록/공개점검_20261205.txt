@@ -1,0 +1,11 @@
+# 업로드 전 점검 (2026-12-05 · diego-c1) — 비공개 GitHub 저장소용 · 공개 전환 때 다시 볼 것
+- 비밀값 패턴(ghp_ · github_pat_ · AKIA… · BEGIN … PRIVATE · sk-… · AIza… · password= · passwd): 추적 파일 전체 검색 → 해당 없음.
+  · 「passwd」 1건은 artifactcheck/manifest_test.go 58행 시험 자료 `/etc/passwd`(절대 경로 거절 시험의 입력값)라 비밀값 아님
+- 위험 파일(.env · tfstate · .terraform/ · kubeconfig · .pem · id_rsa): git ls-files에 없음(.gitignore가 tfstate · .terraform/ 제외)
+- 개인 정보: 추적 파일 본문 이메일 0건 · 전화번호 패턴 0건 · 주소 · 학번 없음. 커밋 작성자 표기는 17개 모두 「Diego Lee Sang Cheol <diegolee5494@gmail.com>」
+- 로컬 경로(C:\Users · /c/Users · C:/Users · PC이관): 추적 파일에서 0건 → 가릴 것 없음
+  · 스크립트의 /c/DevRestore/_tools 경로(도구 폴더 · 있을 때만 PATH에 더함)는 남김
+- 남의 것: 회사 · 팀 프로젝트 이름(지원 회사 · SafeLedger · HYMS 등) 0건 · 회사 내부 자료 없음 · 외부 코드는 공식 매니페스트를 URL로 받기만 함(Argo CD core-install · kindest/node 이미지)
+- 라이선스: 파일 없음(사용자 확인 항목 · 원하면 MIT 초안)
+- 워크플로 actions: checkout · setup-go · upload-artifact 모두 공식 저장소 태그 v7의 커밋 SHA로 고정(git ls-remote https://github.com/actions/<이름>.git refs/tags/v7)
+- 도구 주소 확인(HTTP 200): kind v0.33.0 sha256sum · kubectl v1.37.0 sha256 · terraform 1.17.3 SHA256SUMS · Argo CD v3.6.4 core-install.yaml
