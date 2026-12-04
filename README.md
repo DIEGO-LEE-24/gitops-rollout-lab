@@ -1,5 +1,10 @@
 # gitops-rollout-lab
 
+| 역할 | 누가 |
+|---|---|
+| 설계 · 구현 · 실행 | Claude Code(사용자 지시) |
+| 사용자 검토 일시 | (빈칸) |
+
 배포가 정말 끝났는지 판정하는 작은 Go CLI(`rolloutjudge`)와, 그 판정으로 Argo CD 자동 복구를 확인하는 개인 실습.
 
 - `rolloutjudge/` — `kubectl get deployment NAME -o json` 출력 → `READY`(0) · `PROGRESSING`(2) · `FAILED`(3). 표준 라이브러리만 사용.
