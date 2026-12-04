@@ -1,12 +1,12 @@
 # 올릴 파일 목록 (2026-12-05 · 비공개 저장소 DIEGO-LEE-24/gitops-rollout-lab)
-- 커밋 수 18 · 작성자 Diego Lee Sang Cheol <diegolee5494@gmail.com> 
-- 파일 수 84 · 합계 165357 바이트(이 목록 파일 제외)
+- 커밋 수 21(이 목록 커밋 포함) · 작성자 Diego Lee Sang Cheol <diegolee5494@gmail.com> 
+- 파일 수 85 · 합계 165683 바이트(이 목록 파일의 이전 판 포함)
 
 크기(바이트)  경로
         39  .gitattributes
       4616  .github/workflows/b-gitops.yml
        248  .gitignore
-      2170  README.md
+      2303  README.md
       8066  artifactcheck/README.md
       4138  artifactcheck/check.go
       8115  artifactcheck/cli_test.go
@@ -81,6 +81,7 @@
        360  기록/b_mem_20261205_012643.csv
        137  기록/tf_validate_20261204_230312.log
       1660  기록/공개점검_20261205.txt
+       303  기록/공개파일목록_20261205.txt
       2068  기록/채점_20261204_225032.md
       1072  기록/채점_20261204_225232.md
       3332  내려받기_필요목록.md
