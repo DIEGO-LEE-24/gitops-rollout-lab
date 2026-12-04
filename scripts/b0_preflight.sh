@@ -21,6 +21,6 @@ out="$REC/b0_preflight_$(ts).txt"
 	done
 	printf 'docker 엔진 '
 	if timeout 15 docker info --format '{{.ServerVersion}}' 2>/dev/null; then :; else echo "꺼짐(Docker Desktop을 켜야 함)"; fi
-	echo "빈 메모리 $(free_mb)MB (B1~B4 기준 1500MB)"
+	echo "빈 메모리 $(free_mb)MB (B1 시작 기준 1000MB · 700MB 아래면 종료 · 12-05 조정)"
 } | tee "$out"
 echo "기록: $out"
