@@ -1,0 +1,9 @@
+# B 시도 3 기록 (2026-12-05 · diego-c1) — WSL 상한 2GB 적용 뒤에도 클러스터를 띄우지 않고 멈춤
+- 01:05 사용자 승인으로 %USERPROFILE%\.wslconfig(memory=2GB · swap=2GB · autoMemoryReclaim=dropcache) 적용(총괄 · diego-01이 wsl --shutdown) — diego-c1은 설정을 바꾸지 않고 확인만 함
+- 01:05:44 시작 직전 빈 메모리 3,239MB · WSL 배포판 모두 Stopped
+- 01:06:08 엔진 응답(약 10초) · docker info MemTotal 1,992,478,720바이트(상한 2GB 적용 확인)
+- 01:06:19 엔진 기동 뒤 빈 메모리 782MB → 규칙(1,500MB 미만이면 끔)에 따라 kind 클러스터를 만들지 않고 종료
+- 종료 직전 프로세스 작업 집합: vmmemWSL 2,025MB · Docker Desktop(UI) 49+166+135+145MB · com.docker.backend 176+60MB · com.docker.build 34MB → 합계 약 2.8GB
+- 01:06:44 종료 뒤 빈 메모리 1,509MB · 01:07:11 1,805MB(다른 세션의 Ubuntu-24.04-seclab이 다시 Running이라 vmmemWSL 1,676MB 유지)
+- 판단: 상한 뒤 Docker 전체 점유는 약 2.8GB로 묶였고 kind · Argo CD는 그 2GB VM 안에서 돈다. 「기동 뒤 1,500MB」 규칙을 지키려면 시작 직전 약 4.3GB가 필요. 규칙 조정(상한이 생겨 더 늘지 않으니 기준을 낮출지)은 사용자 · 총괄 결정
+- B1~B4는 실행하지 않음
