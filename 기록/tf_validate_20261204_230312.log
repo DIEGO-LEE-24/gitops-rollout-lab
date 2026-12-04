@@ -1,0 +1,5 @@
+# terraform validate · 2026-12-04 23:03:18 KST · Terraform v1.17.3
+fmt -check rc=0
+Success! The configuration is valid.
+
+validate rc=0
