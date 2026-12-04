@@ -1,0 +1,9 @@
+시각 2026-12-04T17:05:02+0000
+go         go version go1.22.12 linux/amd64
+terraform  Terraform v1.17.3
+kind       kind v0.33.0 go1.26.7 linux/amd64
+kubectl    Client Version: v1.37.0
+docker     Docker version 28.0.4, build b8034c0
+git        git version 2.56.1
+docker 엔진 28.0.4
+빈 메모리 7034MB (B1 시작 기준 1000MB · 700MB 아래면 종료 · 12-05 조정)

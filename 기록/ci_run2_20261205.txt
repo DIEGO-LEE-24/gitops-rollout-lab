@@ -6,3 +6,5 @@
 - B4: 「deployment.apps/web scaled」(복제 수 0으로) → 「복구(spec 1 · ready 1) 시각: 2026-12-04T17:06:42+0000」 → 「최종 판정(rolloutjudge): READY lab-app/web: 새 판 1/1 모두 사용 가능(세대 3) · 종료코드 0」
 - 아티팩트: b-gitops-records-47383008764 · 21 KB · sha256:71b81d746cc7f9d2da803835be99e2435f09e0f86bb0bf36263fa17455daa902(1초 간격 CSV · 판정 JSON · b2/b3 로그 포함 · 내려받기 전)
 - 원본 로그: GitHub Actions 실행 #2의 작업 로그(544줄 · 비공개 저장소). 이 파일은 그 로그에서 옮겨 적은 요약. 초 단위 복구 시간은 아티팩트의 CSV에서 읽는다(practice_facts)
+- 12-05 02:10 아티팩트 내려받음(사용자 허락) · zip SHA-256이 GitHub 표시값 71b81d74…와 일치 · CI가 만든 b0~b4 파일 10개를 이 폴더에 그대로 복사(파일 이름의 시각은 UTC · 러너 경로 /home/runner/… 그대로)
+- b4 CSV(1초 간격 · 1회 실행): 변경 기록 0.8초(spec 0 · 이때 Argo CD 표시는 아직 Synced/Healthy) → 1.1초 OutOfSync/Progressing → 2.2초 spec 1(세대 3) → 3.3초 ready 1 · Synced/Healthy. 변경 기록 뒤 파드 준비까지 약 2.5초

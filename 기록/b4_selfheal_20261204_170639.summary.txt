@@ -1,0 +1,5 @@
+2026-12-04T17:06:39+0000 변경: kubectl scale --replicas=0 (의도한 장애)
+deployment.apps/web scaled
+복구(spec 1 · ready 1) 시각: 2026-12-04T17:06:42+0000
+최종 판정(rolloutjudge): READY lab-app/web: 새 판 1/1 모두 사용 가능(세대 3) · 종료코드 0
+CSV: /home/runner/work/gitops-rollout-lab/gitops-rollout-lab/기록/b4_selfheal_20261204_170639.csv

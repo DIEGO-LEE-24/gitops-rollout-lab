@@ -1,0 +1,7 @@
+time,elapsed_s,phase,generation,observedGeneration,spec_replicas,status_replicas,ready_replicas,argo_sync,argo_health
+2026-12-04T17:06:39+0000,0.2,before,1,1,1,1,1,Synced,Healthy
+2026-12-04T17:06:40+0000,0.8,after_change,2,2,0,,,Synced,Healthy
+2026-12-04T17:06:40+0000,1.1,watch,2,2,0,,,OutOfSync,Progressing
+2026-12-04T17:06:41+0000,2.2,watch,3,3,1,1,,Synced,Progressing
+2026-12-04T17:06:42+0000,3.3,watch,3,3,1,1,1,Synced,Healthy
+2026-12-04T17:06:42+0000,3.5,final,3,3,1,1,1,Synced,Healthy
