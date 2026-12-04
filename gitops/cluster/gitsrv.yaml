@@ -26,6 +26,8 @@ spec:
           args:
             - |
               set -e
+              # alpine/git 이미지에는 git daemon이 없다(Alpine은 git-daemon을 따로 나눔 · 이미지 Dockerfile 확인 12-04).
+              apk add --no-cache git-daemon
               git init --bare -b main /srv/git/app.git
               git -C /srv/git/app.git config daemon.receivepack true
               exec git daemon --reuseaddr --verbose --export-all --enable=receive-pack --base-path=/srv/git /srv/git

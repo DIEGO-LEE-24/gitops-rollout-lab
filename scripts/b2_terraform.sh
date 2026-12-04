@@ -4,12 +4,14 @@ source "$(dirname "$0")/lib.sh"
 need terraform kubectl
 TF="$LAB/gitops/terraform"
 out="$REC/b2_terraform_$(ts).log"
+# -chdir=/c/... 꼴은 Git Bash의 경로 변환이 확실하지 않아 폴더로 들어가서 실행한다.
+cd "$TF"
 {
 	echo "시각 $(now) · $(terraform version | head -1)"
-	terraform -chdir="$TF" init -input=false
-	terraform -chdir="$TF" apply -input=false -auto-approve
+	terraform init -input=false
+	terraform apply -input=false -auto-approve
 	set +e
-	terraform -chdir="$TF" plan -input=false -detailed-exitcode
+	terraform plan -input=false -detailed-exitcode
 	rc=$?
 	set -e
 	echo "plan 재실행 종료코드 = $rc (0 = 변경 없음 · 2 = 변경 있음 · 1 = 오류)"
