@@ -4,3 +4,5 @@ gitops/terraform/.terraform/
 gitops/terraform/terraform.tfstate
 gitops/terraform/terraform.tfstate.backup
 gitops/terraform/*.tfplan
+artifactcheck/artifactcheck.exe
+artifactcheck/artifactcheck

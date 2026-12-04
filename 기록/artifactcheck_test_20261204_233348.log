@@ -1,0 +1,160 @@
+# artifactcheck go vet · go test · 2026-12-04 23:33:48 KST · go version go1.27.4 windows/amd64 · Git Bash · 폴더 artifactcheck/
+$ go vet ./...
+vet rc=0
+
+$ go test -count=1 -v ./...
+=== RUN   TestExitOK
+--- PASS: TestExitOK (0.03s)
+=== RUN   TestExitMissing
+=== RUN   TestExitMissing/파일_없음
+=== RUN   TestExitMissing/하위_디렉터리째_없음
+=== RUN   TestExitMissing/상위_경로가_파일
+--- PASS: TestExitMissing (0.04s)
+    --- PASS: TestExitMissing/파일_없음 (0.01s)
+    --- PASS: TestExitMissing/하위_디렉터리째_없음 (0.02s)
+    --- PASS: TestExitMissing/상위_경로가_파일 (0.01s)
+=== RUN   TestExitMismatch
+--- PASS: TestExitMismatch (0.02s)
+=== RUN   TestMismatchWinsOverMissing
+--- PASS: TestMismatchWinsOverMissing (0.02s)
+=== RUN   TestExtraDoesNotChangeExitCode
+=== RUN   TestExtraDoesNotChangeExitCode/OK_+_EXTRA_→_0
+=== RUN   TestExtraDoesNotChangeExitCode/MISSING_+_EXTRA_→_2
+=== RUN   TestExtraDoesNotChangeExitCode/MISMATCH_+_EXTRA_→_3
+--- PASS: TestExtraDoesNotChangeExitCode (0.04s)
+    --- PASS: TestExtraDoesNotChangeExitCode/OK_+_EXTRA_→_0 (0.02s)
+    --- PASS: TestExtraDoesNotChangeExitCode/MISSING_+_EXTRA_→_2 (0.01s)
+    --- PASS: TestExtraDoesNotChangeExitCode/MISMATCH_+_EXTRA_→_3 (0.02s)
+=== RUN   TestUsage
+=== RUN   TestUsage/인자_없음
+=== RUN   TestUsage/-root_없음
+=== RUN   TestUsage/-run_없음
+=== RUN   TestUsage/-expect_없음
+=== RUN   TestUsage/-root_빈_값
+=== RUN   TestUsage/모르는_옵션
+=== RUN   TestUsage/남는_인자
+=== RUN   TestUsage/옵션_값_없음
+--- PASS: TestUsage (0.01s)
+    --- PASS: TestUsage/인자_없음 (0.00s)
+    --- PASS: TestUsage/-root_없음 (0.00s)
+    --- PASS: TestUsage/-run_없음 (0.00s)
+    --- PASS: TestUsage/-expect_없음 (0.00s)
+    --- PASS: TestUsage/-root_빈_값 (0.00s)
+    --- PASS: TestUsage/모르는_옵션 (0.00s)
+    --- PASS: TestUsage/남는_인자 (0.00s)
+    --- PASS: TestUsage/옵션_값_없음 (0.00s)
+=== RUN   TestHelp
+--- PASS: TestHelp (0.00s)
+=== RUN   TestBadRunID
+=== RUN   TestBadRunID/.
+=== RUN   TestBadRunID/..
+=== RUN   TestBadRunID/../run-1
+=== RUN   TestBadRunID/a/b
+=== RUN   TestBadRunID/a\b
+=== RUN   TestBadRunID/run_1
+=== RUN   TestBadRunID/run*
+=== RUN   TestBadRunID/실행1
+=== RUN   TestBadRunID/run-1_
+--- PASS: TestBadRunID (0.01s)
+    --- PASS: TestBadRunID/. (0.00s)
+    --- PASS: TestBadRunID/.. (0.00s)
+    --- PASS: TestBadRunID/../run-1 (0.00s)
+    --- PASS: TestBadRunID/a/b (0.00s)
+    --- PASS: TestBadRunID/a\b (0.00s)
+    --- PASS: TestBadRunID/run_1 (0.00s)
+    --- PASS: TestBadRunID/run* (0.00s)
+    --- PASS: TestBadRunID/실행1 (0.00s)
+    --- PASS: TestBadRunID/run-1_ (0.00s)
+=== RUN   TestNoInput
+=== RUN   TestNoInput/매니페스트_없음
+=== RUN   TestNoInput/매니페스트가_디렉터리
+=== RUN   TestNoInput/실행_디렉터리_없음
+=== RUN   TestNoInput/루트_없음
+=== RUN   TestNoInput/실행_경로가_파일
+--- PASS: TestNoInput (0.01s)
+    --- PASS: TestNoInput/매니페스트_없음 (0.00s)
+    --- PASS: TestNoInput/매니페스트가_디렉터리 (0.00s)
+    --- PASS: TestNoInput/실행_디렉터리_없음 (0.00s)
+    --- PASS: TestNoInput/루트_없음 (0.00s)
+    --- PASS: TestNoInput/실행_경로가_파일 (0.00s)
+=== RUN   TestManifestAccepted
+=== RUN   TestManifestAccepted/CRLF_+_UTF-8_BOM
+=== RUN   TestManifestAccepted/*_바이너리_표시
+=== RUN   TestManifestAccepted/공백_한_칸
+=== RUN   TestManifestAccepted/주석_·_빈_줄
+=== RUN   TestManifestAccepted/역슬래시_구분자
+=== RUN   TestManifestAccepted/./_접두
+=== RUN   TestManifestAccepted/대문자_해시
+=== RUN   TestManifestAccepted/마지막_줄바꿈_없음
+--- PASS: TestManifestAccepted (0.13s)
+    --- PASS: TestManifestAccepted/CRLF_+_UTF-8_BOM (0.03s)
+    --- PASS: TestManifestAccepted/*_바이너리_표시 (0.02s)
+    --- PASS: TestManifestAccepted/공백_한_칸 (0.01s)
+    --- PASS: TestManifestAccepted/주석_·_빈_줄 (0.02s)
+    --- PASS: TestManifestAccepted/역슬래시_구분자 (0.01s)
+    --- PASS: TestManifestAccepted/./_접두 (0.01s)
+    --- PASS: TestManifestAccepted/대문자_해시 (0.01s)
+    --- PASS: TestManifestAccepted/마지막_줄바꿈_없음 (0.02s)
+=== RUN   TestManifestRejected
+=== RUN   TestManifestRejected/경로_탈출_../
+=== RUN   TestManifestRejected/경로_탈출_중간_..
+=== RUN   TestManifestRejected/경로_탈출_역슬래시
+=== RUN   TestManifestRejected/절대_경로_/
+=== RUN   TestManifestRejected/절대_경로_\
+=== RUN   TestManifestRejected/절대_경로_UNC
+=== RUN   TestManifestRejected/절대_경로_드라이브
+=== RUN   TestManifestRejected/드라이브_기준_상대
+=== RUN   TestManifestRejected/경로_중복
+=== RUN   TestManifestRejected/구분자만_다른_중복
+=== RUN   TestManifestRejected/./_만_다른_중복
+=== RUN   TestManifestRejected/16진수_아닌_해시
+=== RUN   TestManifestRejected/해시_63자
+=== RUN   TestManifestRejected/해시_65자
+=== RUN   TestManifestRejected/해시_뒤_공백_없음
+=== RUN   TestManifestRejected/경로_없음
+=== RUN   TestManifestRejected/경로_앞_공백(세_칸)
+=== RUN   TestManifestRejected/경로가_._뿐
+=== RUN   TestManifestRejected/경로에_탭
+=== RUN   TestManifestRejected/빈_파일
+=== RUN   TestManifestRejected/주석과_빈_줄뿐
+=== RUN   TestManifestRejected/UTF-16LE(PowerShell_5.1_>)
+=== RUN   TestManifestRejected/UTF-16BE
+=== RUN   TestManifestRejected/BOM_없는_UTF-16
+=== RUN   TestManifestRejected/UTF-8_아님
+--- PASS: TestManifestRejected (0.26s)
+    --- PASS: TestManifestRejected/경로_탈출_../ (0.01s)
+    --- PASS: TestManifestRejected/경로_탈출_중간_.. (0.01s)
+    --- PASS: TestManifestRejected/경로_탈출_역슬래시 (0.01s)
+    --- PASS: TestManifestRejected/절대_경로_/ (0.01s)
+    --- PASS: TestManifestRejected/절대_경로_\ (0.01s)
+    --- PASS: TestManifestRejected/절대_경로_UNC (0.01s)
+    --- PASS: TestManifestRejected/절대_경로_드라이브 (0.01s)
+    --- PASS: TestManifestRejected/드라이브_기준_상대 (0.01s)
+    --- PASS: TestManifestRejected/경로_중복 (0.01s)
+    --- PASS: TestManifestRejected/구분자만_다른_중복 (0.01s)
+    --- PASS: TestManifestRejected/./_만_다른_중복 (0.01s)
+    --- PASS: TestManifestRejected/16진수_아닌_해시 (0.01s)
+    --- PASS: TestManifestRejected/해시_63자 (0.01s)
+    --- PASS: TestManifestRejected/해시_65자 (0.01s)
+    --- PASS: TestManifestRejected/해시_뒤_공백_없음 (0.01s)
+    --- PASS: TestManifestRejected/경로_없음 (0.01s)
+    --- PASS: TestManifestRejected/경로_앞_공백(세_칸) (0.01s)
+    --- PASS: TestManifestRejected/경로가_._뿐 (0.01s)
+    --- PASS: TestManifestRejected/경로에_탭 (0.01s)
+    --- PASS: TestManifestRejected/빈_파일 (0.01s)
+    --- PASS: TestManifestRejected/주석과_빈_줄뿐 (0.01s)
+    --- PASS: TestManifestRejected/UTF-16LE(PowerShell_5.1_>) (0.01s)
+    --- PASS: TestManifestRejected/UTF-16BE (0.01s)
+    --- PASS: TestManifestRejected/BOM_없는_UTF-16 (0.01s)
+    --- PASS: TestManifestRejected/UTF-8_아님 (0.01s)
+=== RUN   TestManifestEntryIsDirectory
+=== RUN   TestManifestEntryIsDirectory/sub
+=== RUN   TestManifestEntryIsDirectory/sub/
+--- PASS: TestManifestEntryIsDirectory (0.02s)
+    --- PASS: TestManifestEntryIsDirectory/sub (0.01s)
+    --- PASS: TestManifestEntryIsDirectory/sub/ (0.01s)
+=== RUN   TestParseManifestNormalizes
+--- PASS: TestParseManifestNormalizes (0.00s)
+PASS
+ok  	artifactcheck	1.016s
+test rc=0
