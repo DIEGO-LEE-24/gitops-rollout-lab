@@ -1,0 +1,8 @@
+# CI 2차 실행 기록 (GitHub Actions · 비공개 저장소 · 일회용 kind) — 성공
+- 실행: b-gitops-selfheal #2 · push로 자동 실행 · 커밋 0e79585(default AppProject 추가 · B3 실패 판정 추가) · runs-on ubuntu-24.04 · 2026-12-04T17:04:36Z ~ 17:06:47Z(KST 12-05 02:04 ~ 02:06) · 전체 2분 19초 · 작업 b 2분 15초 · 결과 success
+- 단계별(모두 success): checkout 1s · setup-go 9s · 시험 13s · 도구 설치 2s · B0 1s · B1 52s · B2 2s · B3 42s · B4 3s · 요약 0s · 기록 올리기 2s · 클러스터 삭제 2s
+- B2: 「plan 재실행 종료코드 = 0 (0 = 변경 없음 …)」
+- B3: app 매니페스트 커밋 72e8124를 클러스터 안 git 서버에 반영 → 「2026-12-04T17:06:39+0000 Synced Healthy」
+- B4: 「deployment.apps/web scaled」(복제 수 0으로) → 「복구(spec 1 · ready 1) 시각: 2026-12-04T17:06:42+0000」 → 「최종 판정(rolloutjudge): READY lab-app/web: 새 판 1/1 모두 사용 가능(세대 3) · 종료코드 0」
+- 아티팩트: b-gitops-records-47383008764 · 21 KB · sha256:71b81d746cc7f9d2da803835be99e2435f09e0f86bb0bf36263fa17455daa902(1초 간격 CSV · 판정 JSON · b2/b3 로그 포함 · 내려받기 전)
+- 원본 로그: GitHub Actions 실행 #2의 작업 로그(544줄 · 비공개 저장소). 이 파일은 그 로그에서 옮겨 적은 요약. 초 단위 복구 시간은 아티팩트의 CSV에서 읽는다(practice_facts)
