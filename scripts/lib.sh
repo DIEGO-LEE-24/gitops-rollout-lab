@@ -28,7 +28,12 @@ need() {
 }
 
 free_mb() {
-	powershell.exe -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -d '\r'
+	# Windows(Git Bash)는 PowerShell 값, Linux(CI 러너)는 /proc/meminfo의 MemAvailable(12-05 CI 초안용으로 나눔)
+	if command -v powershell.exe >/dev/null 2>&1; then
+		powershell.exe -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -d '\r'
+	else
+		awk '/^MemAvailable:/{printf "%d", $2/1024}' /proc/meminfo
+	fi
 }
 
 # 빈 메모리가 $1 MB 미만이면 멈춘다(클러스터 단계는 무겁다).

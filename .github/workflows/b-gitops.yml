@@ -1,0 +1,99 @@
+# [Claude Code 초안 · 12-05 · 미실행 · push 안 함] B 단계를 GitHub Actions 일회용 러너에서 돌리는 워크플로.
+# 로컬 PC는 메모리가 모자라 B를 6번 시도하고 멈췄다(기록/b_attempt_20261205_*.txt). 공개 저장소로 올리기로 정해지면 이 파일로 돌린다.
+# 하는 일: 시험(go vet · go test) → kind 노드 1개 → 클러스터 안 git 서버 → Terraform 네임스페이스 + plan 재실행
+#          → Argo CD core → 복제 수를 kubectl로 1 → 0 → Argo CD가 Git 값(1)으로 되돌리는지 1초 간격 기록 → rolloutjudge 최종 판정
+#          → 기록/ 전체를 아티팩트로 올림 → 클러스터 삭제.
+# push 전 확인할 것: ① actions 메이저 버전을 최신으로 맞추고 커밋 SHA로 고정 ② 도구 버전 · 체크섬 ③ 저장소 공개 여부(사용자 결정).
+name: b-gitops-selfheal
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "gitops/**"
+      - "scripts/**"
+      - "rolloutjudge/**"
+      - "artifactcheck/**"
+      - ".github/workflows/b-gitops.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: b-gitops
+  cancel-in-progress: true
+
+env:
+  KIND_VERSION: v0.33.0
+  KUBECTL_VERSION: v1.37.0
+  TERRAFORM_VERSION: 1.17.3
+
+jobs:
+  b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: rolloutjudge/go.mod
+
+      - name: 시험(rolloutjudge · artifactcheck)
+        run: |
+          bash run-tests.sh   # 저장소의 실행 비트가 644라 bash로 부른다
+          (cd artifactcheck && go vet ./... && go test -count=1 ./...)
+
+      - name: 도구 설치(kind · kubectl · terraform · 체크섬 확인)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLo kind "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          curl -fsSLo kind.sha256sum "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64.sha256sum"
+          echo "$(cut -d' ' -f1 kind.sha256sum)  kind" | sha256sum -c -
+          curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          curl -fsSLo kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          curl -fsSLo tf.zip "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -fsSLo tf.sums "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_SHA256SUMS"
+          echo "$(grep "_linux_amd64.zip" tf.sums | cut -d' ' -f1)  tf.zip" | sha256sum -c -
+          unzip -q tf.zip terraform
+          install -m 0755 kind kubectl terraform "$HOME/bin/"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: B0 점검
+        run: bash scripts/b0_preflight.sh
+
+      - name: B1 kind 클러스터 + 클러스터 안 git 서버
+        run: bash scripts/b1_cluster_up.sh
+
+      - name: B2 Terraform 네임스페이스 + plan 재실행
+        run: bash scripts/b2_terraform.sh
+
+      - name: B3 Argo CD core + Application(Synced · Healthy 대기)
+        run: bash scripts/b3_argocd.sh
+
+      - name: B4 의도한 장애(복제 수 1 → 0) → Git 값 복구 관찰
+        run: bash scripts/b4_selfheal.sh
+
+      - name: 요약(작업 요약 칸)
+        if: always()
+        run: |
+          {
+            echo "### B 실행 요약 ($(date -u +%Y-%m-%dT%H:%M:%SZ) · 커밋 ${GITHUB_SHA::7})"
+            grep -h "plan 재실행 종료코드" 기록/b2_terraform_*.log 2>/dev/null || echo "- B2 기록 없음"
+            grep -h "Synced Healthy" 기록/b3_argocd_*.log 2>/dev/null | tail -1 || echo "- B3 Synced Healthy 기록 없음"
+            cat 기록/b4_selfheal_*.summary.txt 2>/dev/null || echo "- B4 기록 없음"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 기록 올리기
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: b-gitops-records-${{ github.run_id }}
+          path: 기록/
+          retention-days: 30
+
+      - name: 클러스터 삭제
+        if: always()
+        run: kind delete cluster --name rollout-lab || true
