@@ -27,6 +27,7 @@ trap cleanup EXIT
 	git -C "$work" push -f git://127.0.0.1:19418/app.git main
 	echo "반영한 커밋: $(git -C "$work" rev-parse --short HEAD)"
 
+	"${KC[@]}" apply -f "$LAB/gitops/argocd/project.yaml"   # core 설치엔 default 프로젝트가 없음(12-05 CI 1차 실패 원인)
 	"${KC[@]}" apply -f "$LAB/gitops/argocd/application.yaml"
 	for i in $(seq 1 90); do
 		s=$("${KC[@]}" -n argocd get application web -o jsonpath='{.status.sync.status} {.status.health.status}' 2>/dev/null || true)
@@ -36,5 +37,6 @@ trap cleanup EXIT
 	done
 	"${KC[@]}" -n argocd get application web -o jsonpath='{.status.conditions}{"\n"}' || true
 	"${KC[@]}" -n "$NS_APP" get deploy,pods -o wide
+	if [ "$s" != "Synced Healthy" ]; then echo "Synced Healthy에 이르지 못함(마지막 상태: ${s:-없음})"; exit 1; fi
 } 2>&1 | tee "$out"
 echo "기록: $out"
