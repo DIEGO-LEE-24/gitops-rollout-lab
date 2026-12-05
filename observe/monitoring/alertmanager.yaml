@@ -1,0 +1,77 @@
+# [Claude Code 구현 · 12-06] Alertmanager 1개 — 경보를 클러스터 안 웹훅 수신기 하나로만 보낸다(외부 알림 서비스 연결 없음 · 비밀값 없음).
+# 이미지는 공식 quay.io/prometheus/alertmanager v0.35.1(GitHub releases/latest · 2026-11-24)을 digest로 고정.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager-config
+  namespace: monitoring
+data:
+  alertmanager.yml: |
+    route:
+      receiver: lab-webhook
+      group_by: ["alertname"]
+      group_wait: 1s        # 실습이라 짧게: 첫 경보를 1초만 모았다가 보냄
+      group_interval: 1s    # 해결(resolved) 알림도 1초 단위로 내보냄
+      repeat_interval: 1h
+    receivers:
+      - name: lab-webhook
+        webhook_configs:
+          - url: http://webhook.monitoring.svc:8080/alert
+            send_resolved: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alertmanager
+  namespace: monitoring
+  labels: { app: alertmanager }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: alertmanager }
+  template:
+    metadata:
+      labels: { app: alertmanager }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        fsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: alertmanager
+          image: quay.io/prometheus/alertmanager:v0.35.1@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09
+          args:
+            - --config.file=/etc/alertmanager-cfg/alertmanager.yml
+            - --storage.path=/alertmanager
+            - --cluster.listen-address=   # 1대라 클러스터(가십) 모드를 끔 — 켜 두면 알림 전 합의 대기가 생긴다
+          ports:
+            - { name: web, containerPort: 9093 }
+          readinessProbe:
+            httpGet: { path: /-/ready, port: web }
+            periodSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/alertmanager-cfg }
+            - { name: data, mountPath: /alertmanager }
+      volumes:
+        - name: config
+          configMap: { name: alertmanager-config }
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alertmanager
+  namespace: monitoring
+spec:
+  selector: { app: alertmanager }
+  ports:
+    - { name: web, port: 9093, targetPort: web }

@@ -1,0 +1,84 @@
+# [Claude Code 구현 · 12-06] 경보 수신기 — Alertmanager가 보낸 본문을 받은 시각과 함께 한 줄 JSON으로 표준 출력에 남긴다.
+# 외부로 아무것도 보내지 않는다. 이미지는 Docker 공식 python:3.14-alpine을 digest로 고정(12-06 Docker Hub 응답 헤더).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webhook-recv
+  namespace: monitoring
+data:
+  recv.py: |
+    import json, time
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            recv = time.time()  # 받은 시각(노드 시계 = 러너 시계)
+            raw = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+            try:
+                body = json.loads(raw)
+            except ValueError:
+                body = {"_raw": raw.decode("utf-8", "replace")}
+            print(json.dumps({"recv_unix": round(recv, 3), "path": self.path, "body": body}, ensure_ascii=False), flush=True)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def do_GET(self):  # 준비 확인용
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *args):
+            pass
+
+    HTTPServer(("", 8080), Handler).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webhook
+  namespace: monitoring
+  labels: { app: webhook }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: webhook }
+  template:
+    metadata:
+      labels: { app: webhook }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: webhook
+          image: python:3.14-alpine@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+          command: ["python", "-u", "-B", "/app/recv.py"]
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: 5m, memory: 16Mi }
+            limits: { memory: 64Mi }
+          volumeMounts:
+            - { name: app, mountPath: /app }
+      volumes:
+        - name: app
+          configMap: { name: webhook-recv }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: webhook
+  namespace: monitoring
+spec:
+  selector: { app: webhook }
+  ports:
+    - { name: http, port: 8080, targetPort: http }

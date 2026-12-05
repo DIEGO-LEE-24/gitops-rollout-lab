@@ -1,0 +1,117 @@
+# [Claude Code 구현 · 12-06] C: 경보 발화 · 전달 · 해결 + 자동 복구 반복 측정을 GitHub Actions 일회용 러너에서 돌린다.
+# B1~B3(kind · Terraform · Argo CD)를 그대로 다시 세운 뒤 observe/의 C1(관측 도구) · C2(반복 · 경보)를 실행한다.
+# 외부 알림 서비스 · 새 비밀값 없음. 경보는 클러스터 안 웹훅 수신기로만 간다.
+# 기록은 아티팩트와 별도로 ci-records/run-<실행 번호> 가지에 커밋한다(GITHUB_TOKEN으로 만든 push는 워크플로를 다시 부르지 않음).
+name: c-observe-alert-repeat
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "observe/**"
+      - ".github/workflows/c-observe.yml"
+
+permissions:
+  contents: write   # 기록 가지 push용(이 저장소 안만)
+
+concurrency:
+  group: c-observe
+  cancel-in-progress: false
+
+env:
+  KIND_VERSION: v0.33.0
+  KUBECTL_VERSION: v1.37.0
+  TERRAFORM_VERSION: 1.17.3
+
+jobs:
+  c:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: rolloutjudge/go.mod
+
+      - name: 러너 사양
+        run: |
+          nproc; free -m | head -2
+          echo "커밋 ${GITHUB_SHA::7} · 실행 ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+      - name: 도구 설치(kind · kubectl · terraform · 체크섬 확인)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLo kind "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          curl -fsSLo kind.sha256sum "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64.sha256sum"
+          echo "$(cut -d' ' -f1 kind.sha256sum)  kind" | sha256sum -c -
+          curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          curl -fsSLo kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          curl -fsSLo tf.zip "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -fsSLo tf.sums "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_SHA256SUMS"
+          echo "$(grep "_linux_amd64.zip" tf.sums | cut -d' ' -f1)  tf.zip" | sha256sum -c -
+          unzip -q tf.zip terraform
+          install -m 0755 kind kubectl terraform "$HOME/bin/"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: 관측 매니페스트 원본 대조(vendor SHA-256)
+        run: |
+          cd observe/vendor/kube-state-metrics-v2.20.0
+          grep -E '^[0-9a-f]{64}  ' SOURCE.txt | sha256sum -c -
+
+      - name: B0 점검
+        run: bash scripts/b0_preflight.sh
+
+      - name: B1 kind 클러스터 + 클러스터 안 git 서버
+        run: bash scripts/b1_cluster_up.sh
+
+      - name: B2 Terraform 네임스페이스 + plan 재실행
+        run: bash scripts/b2_terraform.sh
+
+      - name: B3 Argo CD core + Application(Synced · Healthy 대기)
+        run: bash scripts/b3_argocd.sh
+
+      - name: C1 관측 도구(kube-state-metrics · Prometheus · Alertmanager · 웹훅) + 전달 경로 점검
+        timeout-minutes: 6
+        run: bash observe/scripts/c1_observe_up.sh
+
+      - name: C2 기본 backoff 5회 + 배수 1 반복 20회 · 경보 관찰
+        timeout-minutes: 11
+        run: bash observe/scripts/c2_trials.sh
+
+      - name: 요약(작업 요약 칸)
+        if: always()
+        run: |
+          {
+            echo "### C 실행 ($(date -u +%Y-%m-%dT%H:%M:%SZ) · 커밋 ${GITHUB_SHA::7})"
+            cat 기록/c2_*.summary.md 2>/dev/null || echo "- C2 요약 없음(로그 확인)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 기록 올리기(아티팩트)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: c-observe-records-${{ github.run_id }}
+          path: 기록/
+          retention-days: 30
+
+      - name: 기록 가지에 커밋(ci-records/run-<실행 번호>)
+        if: always()
+        run: |
+          set -euo pipefail
+          br="ci-records/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$br"
+          git add -f 기록/
+          if git diff --cached --quiet; then echo "새 기록 없음"; exit 0; fi
+          git commit -q -m "CI 기록 ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (커밋 ${GITHUB_SHA::7})"
+          git push -q origin "$br"
+          echo "올린 가지: $br"
+
+      - name: 클러스터 삭제
+        if: always()
+        run: kind delete cluster --name rollout-lab || true

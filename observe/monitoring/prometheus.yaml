@@ -1,0 +1,94 @@
+# [Claude Code 구현 · 12-06] Prometheus 1개 — kube-state-metrics만 1초 간격으로 수집하고, 경보 규칙 1개를 1초마다 평가한다.
+# 이미지는 공식 quay.io/prometheus/prometheus v3.16.0(GitHub releases/latest · 2026-11-05)을 digest로 고정.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: monitoring
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 1s
+      scrape_timeout: 900ms
+      evaluation_interval: 1s
+    rule_files:
+      - /etc/prometheus-cfg/rules.yml
+    alerting:
+      alertmanagers:
+        - static_configs:
+            - targets: ["alertmanager.monitoring.svc:9093"]
+    scrape_configs:
+      - job_name: kube-state-metrics
+        static_configs:
+          - targets: ["kube-state-metrics.kube-system.svc:8080"]
+  rules.yml: |
+    groups:
+      - name: lab-app
+        interval: 1s
+        rules:
+          # 가용 복제가 0인 상태가 10초 이어지면 경보.
+          # for 10s = Argo CD가 몇 초 안에 스스로 되돌리는 짧은 장애는 알리지 않고, 자동 복구가 늦어질 때만 알린다(실습이라 짧게 둠).
+          - alert: WebUnavailable
+            expr: kube_deployment_status_replicas_available{namespace="lab-app",deployment="web"} < 1
+            for: 10s
+            labels:
+              severity: page
+            annotations:
+              summary: "lab-app/web 가용 복제 0이 10초 이상"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: monitoring
+  labels: { app: prometheus }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: prometheus }
+  template:
+    metadata:
+      labels: { app: prometheus }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        fsGroup: 65534
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: prometheus
+          image: quay.io/prometheus/prometheus:v3.16.0@sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd
+          args:
+            - --config.file=/etc/prometheus-cfg/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --storage.tsdb.retention.time=1h
+          ports:
+            - { name: web, containerPort: 9090 }
+          readinessProbe:
+            httpGet: { path: /-/ready, port: web }
+            periodSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          volumeMounts:
+            - { name: config, mountPath: /etc/prometheus-cfg }
+            - { name: data, mountPath: /prometheus }
+      volumes:
+        - name: config
+          configMap: { name: prometheus-config }
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  selector: { app: prometheus }
+  ports:
+    - { name: web, port: 9090, targetPort: web }
