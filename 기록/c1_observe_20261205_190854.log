@@ -1,0 +1,60 @@
+시각 2026-12-05T19:08:54+0000 · C1 관측 도구 설치
+serviceaccount/kube-state-metrics created
+clusterrole.rbac.authorization.k8s.io/kube-state-metrics created
+clusterrolebinding.rbac.authorization.k8s.io/kube-state-metrics created
+service/kube-state-metrics created
+deployment.apps/kube-state-metrics created
+namespace/monitoring created
+configmap/webhook-recv created
+deployment.apps/webhook created
+service/webhook created
+configmap/alertmanager-config created
+deployment.apps/alertmanager created
+service/alertmanager created
+configmap/prometheus-config created
+deployment.apps/prometheus created
+service/prometheus created
+Waiting for deployment "kube-state-metrics" rollout to finish: 0 of 1 updated replicas are available...
+deployment "kube-state-metrics" successfully rolled out
+deployment "webhook" successfully rolled out
+deployment "alertmanager" successfully rolled out
+deployment "prometheus" successfully rolled out
+NAMESPACE            NAME                                                READY   STATUS    RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+argocd               argocd-application-controller-0                     1/1     Running   0          53s   10.244.0.9    rollout-lab-control-plane   <none>           <none>
+argocd               argocd-applicationset-controller-84955b6657-5bn4l   1/1     Running   0          53s   10.244.0.8    rollout-lab-control-plane   <none>           <none>
+argocd               argocd-redis-7b9f7b78dd-ftjrs                       1/1     Running   0          53s   10.244.0.6    rollout-lab-control-plane   <none>           <none>
+argocd               argocd-repo-server-867cf7b956-nqvnr                 1/1     Running   0          53s   10.244.0.7    rollout-lab-control-plane   <none>           <none>
+gitsrv               gitsrv-788998b695-lnpt2                             1/1     Running   0          74s   10.244.0.3    rollout-lab-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-4c5lb                            1/1     Running   0          74s   10.244.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-4j8f9                            1/1     Running   0          74s   10.244.0.4    rollout-lab-control-plane   <none>           <none>
+kube-system          etcd-rollout-lab-control-plane                      1/1     Running   0          83s   172.18.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          kindnet-jjpqh                                       1/1     Running   0          74s   172.18.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          kube-apiserver-rollout-lab-control-plane            1/1     Running   0          83s   172.18.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          kube-controller-manager-rollout-lab-control-plane   1/1     Running   0          83s   172.18.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          kube-proxy-cw8w5                                    1/1     Running   0          74s   172.18.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          kube-scheduler-rollout-lab-control-plane            1/1     Running   0          83s   172.18.0.2    rollout-lab-control-plane   <none>           <none>
+kube-system          kube-state-metrics-68ff8cdcd4-qtttl                 1/1     Running   0          15s   10.244.0.11   rollout-lab-control-plane   <none>           <none>
+lab-app              web-fdff855db-wsxc5                                 1/1     Running   0          18s   10.244.0.10   rollout-lab-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-75f7fc7dc5-5khfs             1/1     Running   0          74s   10.244.0.5    rollout-lab-control-plane   <none>           <none>
+monitoring           alertmanager-6b4d75d98c-m2vg4                       1/1     Running   0          14s   10.244.0.13   rollout-lab-control-plane   <none>           <none>
+monitoring           prometheus-5784f75b99-2cvw2                         1/1     Running   0          14s   10.244.0.14   rollout-lab-control-plane   <none>           <none>
+monitoring           webhook-6c77fcb9dd-8std5                            1/1     Running   0          14s   10.244.0.12   rollout-lab-control-plane   <none>           <none>
+-- 실제로 돌고 있는 이미지(digest)
+alertmanager-6b4d75d98c-m2vg4  quay.io/prometheus/alertmanager@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09
+prometheus-5784f75b99-2cvw2  quay.io/prometheus/prometheus@sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd
+webhook-6c77fcb9dd-8std5  docker.io/library/python@sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67
+kube-state-metrics-68ff8cdcd4-qtttl  registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:42cfe3723a5f058171c627537fb57a3ea0f26e4380fa18555a95cb1a1b4cfc5b
+-- 확인 1: Prometheus가 kube-state-metrics를 읽는가(up == 1)
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"kube-state-metrics.kube-system.svc:8080","job":"kube-state-metrics"},"value":[1796497752.426,"1"]}]}}
+-- 확인 2: web의 가용 복제 지표가 보이는가
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"kube_deployment_status_replicas_available","deployment":"web","instance":"kube-state-metrics.kube-system.svc:8080","job":"kube-state-metrics","namespace":"lab-app"},"value":[1796497752.626,"1"]}]}}
+-- 확인 3: 규칙이 올라왔는가
+WebUnavailable 규칙 확인
+-- 확인 4: Prometheus가 Alertmanager를 찾았는가
+{"status":"success","data":{"activeAlertmanagers":[{"url":"http://alertmanager.monitoring.svc:9093/api/v2/alerts"}],"droppedAlertmanagers":[]}}
+-- 확인 5: 전달 경로 점검 — Alertmanager에 시험 경보(PathCheck)를 직접 넣어 웹훅까지 가는지(규칙과 무관)
+  넣은 시각 2026-12-05T19:09:12.000Z · 끝 2026-12-05T19:09:16.000Z
+-- 웹훅 수신기가 받은 것(지금까지)
+{"recv_unix": 1796497753.677, "path": "/alert", "body": {"receiver": "lab-webhook", "status": "firing", "alerts": [{"status": "firing", "labels": {"alertname": "PathCheck", "severity": "none"}, "annotations": {}, "startsAt": "2026-12-05T19:09:12Z", "endsAt": "0001-01-01T00:00:00Z", "generatorURL": "
+{"recv_unix": 1796497756.677, "path": "/alert", "body": {"receiver": "lab-webhook", "status": "resolved", "alerts": [{"status": "resolved", "labels": {"alertname": "PathCheck", "severity": "none"}, "annotations": {}, "startsAt": "2026-12-05T19:09:12Z", "endsAt": "2026-12-05T19:09:16Z", "generatorURL
+C1 끝 2026-12-05T19:09:22+0000
