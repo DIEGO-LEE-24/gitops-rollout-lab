@@ -1,0 +1,112 @@
+f8f8741 Kueue 우선순위: team-a urgent(1000) Job
+
+ experiments/kq-urgent/experiment.yaml     |  8 ++++++
+ experiments/kq-urgent/manifests/jobs.yaml | 43 +++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+899de97 Kueue 되찾기: team-b Job 1개
+
+ experiments/kq-reclaim/experiment.yaml     |  8 ++++++
+ experiments/kq-reclaim/manifests/jobs.yaml | 42 ++++++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ba8e5c1 Kueue 빌리기: team-b가 빈 동안 team-a 긴 Job 2개
+
+ experiments/kq-borrow/experiment.yaml     |  8 ++++
+ experiments/kq-borrow/manifests/jobs.yaml | 80 +++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
+fc55f45 Kueue 경합: GPU 2개짜리 Job 6개(team-a 3 · team-b 3)
+
+ experiments/kq-team-a/experiment.yaml     |   8 ++
+ experiments/kq-team-a/manifests/jobs.yaml | 118 ++++++++++++++++++++++++++++++
+ experiments/kq-team-b/experiment.yaml     |   8 ++
+ experiments/kq-team-b/manifests/jobs.yaml | 118 ++++++++++++++++++++++++++++++
+ 4 files changed, 252 insertions(+)
+dd0a8bf 실험 삭제: gpu-finetune
+
+ experiments/gpu-finetune/experiment.yaml    |  6 -----
+ experiments/gpu-finetune/manifests/job.yaml | 39 -----------------------------
+ 2 files changed, 45 deletions(-)
+32a1d98 에이전트 30개 추가
+
+ experiments/agent-01/experiment.yaml           |  7 +++++
+ experiments/agent-01/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-02/experiment.yaml           |  7 +++++
+ experiments/agent-02/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-03/experiment.yaml           |  7 +++++
+ experiments/agent-03/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-04/experiment.yaml           |  7 +++++
+ experiments/agent-04/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-05/experiment.yaml           |  7 +++++
+ experiments/agent-05/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-06/experiment.yaml           |  7 +++++
+ experiments/agent-06/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-07/experiment.yaml           |  7 +++++
+ experiments/agent-07/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-08/experiment.yaml           |  7 +++++
+ experiments/agent-08/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-09/experiment.yaml           |  7 +++++
+ experiments/agent-09/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-10/experiment.yaml           |  7 +++++
+ experiments/agent-10/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-11/experiment.yaml           |  7 +++++
+ experiments/agent-11/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-12/experiment.yaml           |  7 +++++
+ experiments/agent-12/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-13/experiment.yaml           |  7 +++++
+ experiments/agent-13/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-14/experiment.yaml           |  7 +++++
+ experiments/agent-14/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-15/experiment.yaml           |  7 +++++
+ experiments/agent-15/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-16/experiment.yaml           |  7 +++++
+ experiments/agent-16/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-17/experiment.yaml           |  7 +++++
+ experiments/agent-17/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-18/experiment.yaml           |  7 +++++
+ experiments/agent-18/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-19/experiment.yaml           |  7 +++++
+ experiments/agent-19/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-20/experiment.yaml           |  7 +++++
+ experiments/agent-20/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-21/experiment.yaml           |  7 +++++
+ experiments/agent-21/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-22/experiment.yaml           |  7 +++++
+ experiments/agent-22/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-23/experiment.yaml           |  7 +++++
+ experiments/agent-23/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-24/experiment.yaml           |  7 +++++
+ experiments/agent-24/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-25/experiment.yaml           |  7 +++++
+ experiments/agent-25/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-26/experiment.yaml           |  7 +++++
+ experiments/agent-26/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-27/experiment.yaml           |  7 +++++
+ experiments/agent-27/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-28/experiment.yaml           |  7 +++++
+ experiments/agent-28/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-29/experiment.yaml           |  7 +++++
+ experiments/agent-29/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ experiments/agent-30/experiment.yaml           |  7 +++++
+ experiments/agent-30/manifests/deployment.yaml | 40 ++++++++++++++++++++++++++
+ 60 files changed, 1410 insertions(+)
+e030456 가드레일 시험: GPU 할당량 초과 · toleration 없음
+
+ experiments/gpu-notoleration/experiment.yaml    |  6 +++++
+ experiments/gpu-notoleration/manifests/job.yaml | 26 +++++++++++++++++++++
+ experiments/gpu-overquota/experiment.yaml       |  6 +++++
+ experiments/gpu-overquota/manifests/job.yaml    | 31 +++++++++++++++++++++++++
+ 4 files changed, 69 insertions(+)
+5bf276b 실험 추가: cpu-sweep
+
+ experiments/cpu-sweep/experiment.yaml    |  6 ++++++
+ experiments/cpu-sweep/manifests/job.yaml | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+6a94403 실험 추가: gpu-finetune
+
+ experiments/gpu-finetune/experiment.yaml    |  6 +++++
+ experiments/gpu-finetune/manifests/job.yaml | 39 +++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ce436b2 초기 실험 목록: cpu-baseline
+
+ experiments/cpu-baseline/experiment.yaml    |  7 +++++++
+ experiments/cpu-baseline/manifests/job.yaml | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)

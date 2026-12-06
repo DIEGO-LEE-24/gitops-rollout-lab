@@ -1,0 +1,2 @@
+run=47677134288-1 sha=43dabe4e8624f0cf6345977408c35a060ae93775 ref=main job=success 기록시각=2026-12-06T17:11:44Z
+static=success cluster=success bootstrap=success launch=success guard=success scale=success cleanup=success kueue=success
