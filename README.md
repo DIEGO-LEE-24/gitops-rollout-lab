@@ -9,8 +9,8 @@
 - `artifacts-pipeline/` — P2 모델 아티팩트 저장 · 승격 · 재사용: S3 호환 저장소(Versity Gateway · PVC)에 모델 · 평가 · 데이터 해시 · 매니페스트를 올리고 `artifactcheck` 통과 뒤에만 포인터 승격 · 업로드 중단 · 손상 · 저장소 재시작 시험(`artifacts-pipeline/README.md`).
 - `nixos-host/` — P3 NixOS 검증 호스트 선언 관리: 설정 A → 고장 B → 세대 롤백 A를 NixOS VM 시험으로(`nixos-host/README.md`).
 - `experiment-launch/` — P6 실험 착수 자동화: 실험 폴더 하나를 push하면 Terraform이 네임스페이스 · 할당량 · 권한을, Argo CD ApplicationSet이 Job을 올리는 경로를 kind 3노드(가짜 GPU 확장 자원 4개)에서 재고, 할당량 · taint 가드레일과 Kueue(v0.20.9) GPU 경합 · 빌리기 · 되찾기 · 우선순위 선점을 1회 실행으로 확인(`experiment-launch/README.md`).
-- `search-cluster/` — P4 검색 클러스터 운영: kind 작업 노드 3대에 OpenSearch 3노드(복제본 1 · PDB)를 올리고, 검색을 계속 보내면서 노드 손실 · 순차 재시작 · S3 호환 저장소 스냅숏 → 인덱스 삭제 → 복원을 1회 실행으로 확인(`search-cluster/README.md`).
-- `hybrid-vpn/` — P5 온프레미스 ↔ 클라우드 사이트 간 VPN: 도커 망으로 만든 온프레미스(서비스 · 게이트웨이)와 kind 클러스터를 WireGuard로 잇고, 양방향 연결 · WAN 구간 암호화(캡처) · 출발 대역 방화벽 · 터널 장애와 복구 · 키 교체 · MTU를 1회 실행으로 확인(`hybrid-vpn/README.md`).
+- `search-cluster/` — P4 검색 클러스터 운영: kind 작업 노드 3대에 OpenSearch 3노드(복제본 1 · PDB)를 올리고, 검색을 계속 보내면서 OpenSearch 파드 삭제(노드 손실 가정) · 순차 재시작 · S3 호환 저장소 스냅숏 → 인덱스 삭제 → 복원을 1회 실행으로 확인(`search-cluster/README.md`).
+- `hybrid-vpn/` — P5 온프레미스 ↔ 클라우드 사이트 간 VPN: 도커 망으로 만든 온프레미스(서비스 · 게이트웨이)와 kind 클러스터를 WireGuard로 잇고, 양방향 연결 · WAN 캡처의 평문 표지 0회 · 출발 대역 방화벽 · 터널 장애와 복구 · 키 교체 · MTU를 1회 실행으로 확인(`hybrid-vpn/README.md`).
 - `scripts/` — 실행과 기록(b0 점검 · b1 클러스터 · b2 Terraform · b3 Argo CD · b4 복구 관찰 · b9 삭제).
 - `tools/grade.py` — 시험 · 소유 범위 · 관찰 증거를 한 장으로.
 - `기록/` — 실행 로그 · CSV · 채점 결과.
@@ -23,6 +23,6 @@
 - 2026-12-07 00:15~00:18(KST) P2 실행(run 47665813010 · `p2-artifacts.yml`): 기준선 정확도 0.968889 · 업로드 중단 실행은 승격 안 됨(포인터 그대로) · 승격된 모델 16바이트 손상 → 소비 Job artifactcheck 종료 3 · 추론 0건 → 재생산 C 승격 · 저장소 파드 재시작 뒤 같은 PV · 같은 예측. 요약 `기록/p2_artifacts_ci_20261207.txt`.
 - 2026-12-07 00:11~00:12(KST) P3 실행(run 47665348883 · `p3-nixos.yml`): A(1세대 · 서비스 active · 점검 ok) → B(2세대 · switch 종료 4 · 서비스 failed · curl rc 7) → `nix-env --rollback` → A(같은 시스템 경로 · active · ok). 요약 `기록/p3_nixos_ci_20261207.txt`.
 - 2026-12-07 01:56~02:02(KST) P6 실행(run 47676109755 · `p6-launch.yml`): 새 GPU 실험 push → 동기화 0.8초 · Job 완료까지 합계 15.7초 · 에이전트 30개 한 번에 terraform 시작부터 모두 Healthy 18.7초(재시도 0) · GPU 5개 요청은 할당량이 거부(파드 0) · Kueue 2 GPU Job 6개는 4개 한도에서 세 회차(대기 0 · 14 · 28초)로 허용 · 되찾기 · 우선순위 선점 각 허용 2초.
-- 2026-12-07 01:46~01:54(KST) P4 실행(run 47675095724 · `p4-search.yml`): 문서 200,000건 적재 실패 0 · 검색 5회/초 중 파드 1개 삭제 → yellow → green 27.55초 · 검색 238건 실패 0 · 순차 재시작 80.7초 동안 검색 404건 실패 0(두 번째 축출은 PDB가 거부) · 스냅숏 → 인덱스 삭제 → 복원 2.2초 뒤 green · 문서 수 · 표본 질의 체크섬 같음.
-- 2026-12-07 01:46~01:48(KST) P5 실행(run 47675049048 · `p5-vpn.yml`): 클라우드 파드 → 온프레미스 서비스 · 온프레미스 → NodePort 모두 성공, 터널을 지우면 둘 다 rc 7 · WAN 캡처 42프레임 중 UDP 51820 40개 · 표지 문자열 0회(LAN 4회) · 클라우드 → 9090과 대역 밖 출발지는 거부 · UDP 51820 20초 차단 때 첫 실패 0.444초 · 되살린 뒤 첫 성공 0.381초 · 준비 상태 NotReady → Ready.
+- 2026-12-07 01:46~01:54(KST) P4 실행(run 47675095724 · `p4-search.yml`): 문서 200,000건 적재 실패 0 · 검색 5회/초 중 파드 1개 삭제 → yellow → green 27.55초 · 검색 238건 실패 0 · 순차 재시작 80.7초 동안 검색 404건 실패 0(두 번째 축출 요청은 서버 dry-run으로 보내 PDB가 거부) · 스냅숏 → 인덱스 삭제 → 복원 2.2초 뒤 green · 문서 수 · 표본 질의 체크섬 같음.
+- 2026-12-07 01:46~01:48(KST) P5 실행(run 47675049048 · `p5-vpn.yml`): 클라우드 파드 → 온프레미스 서비스 · 온프레미스 → NodePort 모두 성공, 터널을 지우면 둘 다 rc 7 · WAN 캡처 42프레임 중 UDP 51820 40개 · 표지 문자열 0회(LAN 4회) · 클라우드 → 9090과 대역 밖 출발지는 거부 · UDP 51820 20초 차단 때 1초 간격 확인 기준 첫 실패 확인 시작 0.444초 · 되살린 뒤 첫 성공 확인 시작 0.381초(실패 확인은 0.8초 제한으로 끝남) · 준비 상태 NotReady → Ready.
 - 필요한 설치: `내려받기_필요목록.md`.
