@@ -69,6 +69,7 @@ for g in "$GW_ONPREM" "$GW_CLOUD"; do
 		fail gw-start "$g 준비 안 됨: $(tail -c 600 "$OUT/$g.log")"
 	fi
 done
+kv wan_ports_disable_ipv6 "$(wan_ports_no_ipv6)"
 note gateways "$GW_ONPREM LAN $ONPREM_GW · WAN $WAN_ONPREM · wg0 $WG_ONPREM / $GW_CLOUD 클라우드 $CLOUD_GW · WAN $WAN_CLOUD · wg0 $WG_CLOUD · UDP $WG_PORT · MTU $WG_MTU · keepalive 5s"
 docker logs "$GW_ONPREM" 2>&1 | grep -E 'mss clamp|firewall' | tr '\n' ' ' | sed 's/^/onprem: /' >"$OUT/gw_start_msgs.txt" || true
 docker logs "$GW_CLOUD" 2>&1 | grep -E 'mss clamp|firewall' | tr '\n' ' ' | sed 's/^/ cloud: /' >>"$OUT/gw_start_msgs.txt" || true

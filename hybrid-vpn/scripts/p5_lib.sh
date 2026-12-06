@@ -115,7 +115,20 @@ tunnel_ok() {
 # nft_counter 게이트웨이 주석 — 그 주석이 붙은 규칙의 packets 값
 nft_counter() {
 	dx "$1" nft list chain inet p5 forward 2>/dev/null |
-		awk -v c="\"$2\"" '$0 ~ c { for (i = 1; i <= NF; i++) if ($i == "packets") { print $(i + 1); exit } }'
+		awk -v c="\"$2\"" '!done && $0 ~ c { for (i = 1; i <= NF; i++) if ($i == "packets") { print $(i + 1); done = 1; break } }'
+	# awk가 중간에 끝나면 앞 명령이 SIGPIPE(141)로 끝나 pipefail에 걸리므로 입력을 끝까지 읽는다
+}
+
+# wan_ports_no_ipv6 — 러너 쪽 WAN 브리지 포트(veth)의 IPv6를 끈다(링크 로컬 RS가 WAN 캡처에 섞이지 않게)
+wan_ports_no_ipv6() {
+	local p n out=""
+	for p in /sys/class/net/br-p5wan/brif/*; do
+		[ -e "$p" ] || continue
+		n=$(basename "$p")
+		sudo sysctl -qw "net.ipv6.conf.$n.disable_ipv6=1" || true
+		out="$out $n=$(cat "/proc/sys/net/ipv6/conf/$n/disable_ipv6" 2>/dev/null || echo '?')"
+	done
+	echo "${out# }"
 }
 
 # gw_if 게이트웨이 주소 — 그 주소가 붙은 인터페이스 이름

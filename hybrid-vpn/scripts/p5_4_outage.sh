@@ -72,6 +72,7 @@ b_restore=$(ms)
 docker start "$GW_CLOUD" >/dev/null
 wait_until 30 dx "$GW_CLOUD" wg show wg0 || fail s4b-gw "다시 시작한 게이트웨이에 wg0 없음: $(docker logs --tail 20 "$GW_CLOUD" 2>&1 | tr '\n' ' ')"
 kv s4b_gw_wg0_ms "$(($(ms) - b_restore))"
+kv s4b_wan_ports_disable_ipv6 "$(wan_ports_no_ipv6)"
 wait_until 90 probe_ok_since "$b_restore" || fail s4b-recover "다시 시작한 뒤 90초 안에 확인 성공 없음: $("${KC[@]}" logs probe --tail=5 2>&1 | tr '\n' ' ')"
 wait_until 60 is_ready || fail s4b-ready "다시 시작한 뒤 60초 안에 onprem-dependent Ready 아님"
 sleep 5

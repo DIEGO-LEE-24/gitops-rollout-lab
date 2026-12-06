@@ -43,11 +43,11 @@ lan_total=$(pc /tmp/lan.pcap "")
 count_marker() { { grep -a -o "$MARKER" "$1" || true; } | wc -l | tr -d ' '; }
 wan_marker=$(count_marker "$OUT/s2_wan.pcap")
 lan_marker=$(count_marker "$OUT/s2_lan.pcap")
-dx "$GW_ONPREM" sh -c 'tcpdump -nn -r /tmp/wan.pcap 2>/dev/null' >"$OUT/s2_wan.txt" || true
+dx "$GW_ONPREM" sh -c 'tcpdump -nn -e -r /tmp/wan.pcap 2>/dev/null' >"$OUT/s2_wan.txt" || true
 dx "$GW_ONPREM" sh -c 'tcpdump -nn -A -r /tmp/lan.pcap 2>/dev/null' >"$OUT/s2_lan.txt" || true
 mss=$(dx "$GW_ONPREM" sh -c "tcpdump -nn -r /tmp/lan.pcap 'tcp[tcpflags] & tcp-syn != 0' 2>/dev/null" |
 	{ grep -o 'mss [0-9]*' || true; } | sort | uniq -c | awk '{printf "%s%s×%s", (NR>1?", ":""), $3, $1}')
-wan_sizes=$(awk '/UDP, length/ {print $NF}' "$OUT/s2_wan.txt" | sort -n | uniq -c | sort -rn | head -5 | awk '{printf "%s%s×%s", (NR>1?", ":""), $2, $1}')
+wan_sizes=$(awk '/UDP, length/ {print $NF}' "$OUT/s2_wan.txt" | sort -n | uniq -c | sort -rn | awk 'NR <= 5 {printf "%s%s×%s", (NR>1?", ":""), $2, $1}')
 
 for k in wan_total wan_wg wan_ip wan_other_ip wan_arp wan_ip6 lan_total wan_marker lan_marker; do kv "s2_$k" "${!k}"; done
 kv s2_lan_syn_mss "$mss"
