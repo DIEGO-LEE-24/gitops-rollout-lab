@@ -1,0 +1,46 @@
+## 2026-12-06T17:01:42.228Z _cluster/health
+{
+  "cluster_name" : "p4-search",
+  "status" : "green",
+  "timed_out" : false,
+  "number_of_nodes" : 3,
+  "number_of_data_nodes" : 3,
+  "discovered_master" : true,
+  "discovered_cluster_manager" : true,
+  "active_primary_shards" : 5,
+  "active_shards" : 12,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 0,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 0,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 0,
+  "active_shards_percent_as_number" : 100.0
+}
+## _cat/nodes
+name         ip         node.role heap.max heap.percent ram.percent cpu version
+opensearch-1 10.244.1.3 dimr         512mb           35          52  86 3.10.1
+opensearch-2 10.244.3.5 dimr         512mb           55          51  86 3.10.1
+opensearch-0 10.244.2.3 dimr         512mb           49          52  86 3.10.1
+## _cat/cluster_manager
+id                     host       ip         node
+Kb90V64CRjazNcvkuCU_7A 10.244.3.5 10.244.3.5 opensearch-2
+## _cat/shards/p4-events
+index     shard prirep state    docs store node         unassigned.reason
+p4-events 0     p      STARTED 66468 6.9mb opensearch-1 
+p4-events 0     r      STARTED 66468 6.9mb opensearch-2 
+p4-events 1     p      STARTED 66836 6.9mb opensearch-2 
+p4-events 1     r      STARTED 66836 6.9mb opensearch-0 
+p4-events 2     r      STARTED 66696 6.9mb opensearch-1 
+p4-events 2     p      STARTED 66696 6.9mb opensearch-0 
+## _cat/allocation
+shards disk.indices disk.used disk.avail disk.total disk.percent host       ip         node
+     4       14.1mb      75gb     69.1gb    144.2gb           52 10.244.1.3 10.244.1.3 opensearch-1
+     4       14.1mb      75gb     69.1gb    144.2gb           52 10.244.3.5 10.244.3.5 opensearch-2
+     4         14mb      75gb     69.1gb    144.2gb           52 10.244.2.3 10.244.2.3 opensearch-0
+## pods
+NAME           READY   STATUS    RESTARTS   AGE   IP           NODE                NOMINATED NODE   READINESS GATES
+opensearch-0   1/1     Running   0          72s   10.244.2.3   p4-search-worker3   <none>           <none>
+opensearch-1   1/1     Running   0          72s   10.244.1.3   p4-search-worker    <none>           <none>
+opensearch-2   1/1     Running   0          72s   10.244.3.5   p4-search-worker2   <none>           <none>

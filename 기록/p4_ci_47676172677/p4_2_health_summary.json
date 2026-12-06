@@ -1,0 +1,1 @@
+{"polls": 86, "errors": 0, "statuses": {"green": 41, "yellow": 45}, "min_nodes": 2, "transitions_text": "green@17:01:42.713(-10.0s,n=3) → yellow@17:01:53.213(+0.5s,n=2) → green@17:02:15.713(+23.0s,n=3)", "first_non_green": "2026-12-06T17:01:53.213Z", "first_non_green_s": 0.54, "green_again": "2026-12-06T17:02:15.713Z", "green_again_s": 23.04}

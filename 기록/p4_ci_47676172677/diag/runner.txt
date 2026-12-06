@@ -1,0 +1,15 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   76G   70G  53% /
+
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5024         347          84       11042       10959
+Swap:           3071           0        3071
+
+p4-opensearch:3.10.1-s3 1.74GB
+ghcr.io/github/gh-aw-firewall/squid:latest 57.3MB
+ghcr.io/github/gh-aw-firewall/agent:latest 1.04GB
+ghcr.io/github/gh-aw-firewall/api-proxy:latest 376MB
+ghcr.io/github/gh-aw-mcpg:latest 187MB
+ghcr.io/dependabot/dependabot-updater-core:latest 846MB
+ghcr.io/github/github-mcp-server:latest 51.1MB
+kindest/node:<none> 938MB

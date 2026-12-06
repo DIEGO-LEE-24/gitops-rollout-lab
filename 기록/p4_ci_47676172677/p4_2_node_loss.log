@@ -1,0 +1,6 @@
+pod "opensearch-0" deleted from p4-search namespace
+::notice title=P4 node-loss-start::2026-12-06T17:01:52.677Z 파드 opensearch-0 삭제(노드 p4-search-worker3 · 이 노드의 샤드 1r 2p · cluster manager opensearch-2 · 문서 수 200000)
+::notice title=P4 node-loss-health::green@17:01:42.713(-10.0s,n=3) → yellow@17:01:53.213(+0.5s,n=2) → green@17:02:15.713(+23.0s,n=3)
+::notice title=P4 node-loss-recovery::삭제 → 첫 비green 0.54초 · 감시가 본 green 복귀 23.04초(2026-12-06T17:02:15.713Z) · 새 파드 Ready 22.2초 · 노드 합류 22.4초 · wait_for_status=green 응답 22.8초 · 최소 노드 수 2 · 감시 86회 중 응답 오류 0회
+::notice title=P4 node-loss-queries::요청 214건(42.6초 · 5.02회/초) · 성공 214 · 일부 샤드 실패 0 · 실패 0 · 최장 연속 비정상 0건(0.0초) · 성공 지연 p50 17.4ms p95 57.4ms 최대 439.8ms · 오류 {}
+::notice title=P4 node-loss-docs::문서 수 전 200000 → 후 200000 · 파드 노드 p4-search-worker3 → p4-search-worker3(PVC 그대로)

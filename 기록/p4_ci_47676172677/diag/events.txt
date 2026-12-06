@@ -1,0 +1,72 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                    MESSAGE
+3m37s       Normal    ScalingReplicaSet       deployment/s3                             Scaled up replica set s3-6454bdfcdc from 0 to 1
+3m37s       Normal    WaitForFirstConsumer    persistentvolumeclaim/s3-data             waiting for first consumer to be created before binding
+3m37s       Normal    SuccessfulCreate        replicaset/s3-6454bdfcdc                  Created pod: s3-6454bdfcdc-kxzcq
+3m36s       Normal    Provisioning            persistentvolumeclaim/s3-data             External provisioner is provisioning volume for claim "p4-search/s3-data"
+3m32s       Normal    ExternalProvisioning    persistentvolumeclaim/s3-data             Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+3m30s       Normal    Scheduled               pod/s3-6454bdfcdc-kxzcq                   Successfully assigned p4-search/s3-6454bdfcdc-kxzcq to p4-search-worker2
+3m30s       Normal    ProvisioningSucceeded   persistentvolumeclaim/s3-data             Successfully provisioned volume pvc-0ee64c1a-3797-4154-9ada-c59709d195a7
+3m29s       Normal    Pulling                 pod/s3-6454bdfcdc-kxzcq                   Pulling image "docker.io/versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5"
+3m27s       Normal    Pulled                  pod/s3-6454bdfcdc-kxzcq                   Successfully pulled image "docker.io/versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5" in 1.671s (1.671s including waiting). Image size: 37986530 bytes.
+3m27s       Normal    Created                 pod/s3-6454bdfcdc-kxzcq                   Container created
+3m27s       Warning   Unhealthy               pod/s3-6454bdfcdc-kxzcq                   Readiness probe failed: Get "http://10.244.3.3:7070/health": dial tcp 10.244.3.3:7070: connect: connection refused
+3m27s       Normal    Started                 pod/s3-6454bdfcdc-kxzcq                   Container started
+3m25s       Normal    NoPods                  poddisruptionbudget/opensearch            No matching pods found
+3m25s       Normal    SuccessfulCreate        statefulset/opensearch                    Create Claim data-opensearch-1 Pod opensearch-1 in StatefulSet opensearch success
+3m25s       Normal    SuccessfulCreate        statefulset/opensearch                    Create Claim data-opensearch-2 Pod opensearch-2 in StatefulSet opensearch success
+3m25s       Normal    ExternalProvisioning    persistentvolumeclaim/data-opensearch-2   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+3m25s       Normal    WaitForFirstConsumer    persistentvolumeclaim/data-opensearch-2   waiting for first consumer to be created before binding
+3m25s       Normal    Provisioning            persistentvolumeclaim/data-opensearch-0   External provisioner is provisioning volume for claim "p4-search/data-opensearch-0"
+3m25s       Normal    Provisioning            persistentvolumeclaim/data-opensearch-1   External provisioner is provisioning volume for claim "p4-search/data-opensearch-1"
+3m25s       Normal    WaitForFirstConsumer    persistentvolumeclaim/data-opensearch-1   waiting for first consumer to be created before binding
+3m25s       Normal    WaitForFirstConsumer    persistentvolumeclaim/data-opensearch-0   waiting for first consumer to be created before binding
+3m25s       Normal    Provisioning            persistentvolumeclaim/data-opensearch-2   External provisioner is provisioning volume for claim "p4-search/data-opensearch-2"
+3m25s       Normal    ExternalProvisioning    persistentvolumeclaim/data-opensearch-1   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+3m25s       Normal    SuccessfulCreate        statefulset/opensearch                    Create Claim data-opensearch-0 Pod opensearch-0 in StatefulSet opensearch success
+3m25s       Normal    ExternalProvisioning    persistentvolumeclaim/data-opensearch-0   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+3m22s       Normal    ProvisioningSucceeded   persistentvolumeclaim/data-opensearch-2   Successfully provisioned volume pvc-1732f91a-a556-494a-8b67-bdae89d89259
+3m22s       Normal    ProvisioningSucceeded   persistentvolumeclaim/data-opensearch-1   Successfully provisioned volume pvc-8b17deed-091a-42b3-9daa-b44fc3d84273
+3m21s       Normal    Started                 pod/opensearch-2                          Container started
+3m21s       Normal    Scheduled               pod/opensearch-1                          Successfully assigned p4-search/opensearch-1 to p4-search-worker
+3m21s       Normal    Pulled                  pod/opensearch-1                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+3m21s       Normal    Created                 pod/opensearch-1                          Container created
+3m21s       Normal    Started                 pod/opensearch-1                          Container started
+3m21s       Normal    Scheduled               pod/opensearch-2                          Successfully assigned p4-search/opensearch-2 to p4-search-worker2
+3m21s       Normal    Pulled                  pod/opensearch-2                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+3m21s       Normal    Created                 pod/opensearch-2                          Container created
+3m20s       Normal    ProvisioningSucceeded   persistentvolumeclaim/data-opensearch-0   Successfully provisioned volume pvc-8d26797f-b4b1-4bcf-aafa-e2551074f39c
+3m19s       Normal    Created                 pod/opensearch-0                          Container created
+3m19s       Normal    Scheduled               pod/opensearch-0                          Successfully assigned p4-search/opensearch-0 to p4-search-worker3
+3m19s       Normal    Pulled                  pod/opensearch-0                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+3m18s       Normal    Started                 pod/opensearch-0                          Container started
+2m41s       Warning   Unhealthy               pod/opensearch-2                          Startup probe failed: Get "http://10.244.3.5:9200/_cluster/health?local=true": dial tcp 10.244.3.5:9200: connect: connection refused
+2m41s       Warning   Unhealthy               pod/opensearch-1                          Startup probe failed: Get "http://10.244.1.3:9200/_cluster/health?local=true": dial tcp 10.244.1.3:9200: connect: connection refused
+2m39s       Warning   Unhealthy               pod/opensearch-0                          Startup probe failed: Get "http://10.244.2.3:9200/_cluster/health?local=true": dial tcp 10.244.2.3:9200: connect: connection refused
+2m3s        Normal    Killing                 pod/opensearch-0                          Stopping container opensearch
+2m2s        Normal    Scheduled               pod/opensearch-0                          Successfully assigned p4-search/opensearch-0 to p4-search-worker3
+2m1s        Normal    Pulled                  pod/opensearch-0                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+2m1s        Normal    Started                 pod/opensearch-0                          Container started
+2m1s        Normal    Created                 pod/opensearch-0                          Container created
+103s        Warning   Unhealthy               pod/opensearch-0                          Startup probe failed: Get "http://10.244.2.4:9200/_cluster/health?local=true": dial tcp 10.244.2.4:9200: connect: connection refused
+84s         Normal    Killing                 pod/opensearch-0                          Stopping container opensearch
+84s         Normal    Scheduled               pod/opensearch-0                          Successfully assigned p4-search/opensearch-0 to p4-search-worker3
+84s         Normal    SuccessfulCreate        statefulset/opensearch                    Create Pod opensearch-0 in StatefulSet opensearch successful
+83s         Normal    Pulled                  pod/opensearch-0                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+83s         Normal    Created                 pod/opensearch-0                          Container created
+83s         Normal    Started                 pod/opensearch-0                          Container started
+65s         Warning   Unhealthy               pod/opensearch-0                          Startup probe failed: Get "http://10.244.2.5:9200/_cluster/health?local=true": dial tcp 10.244.2.5:9200: connect: connection refused
+61s         Normal    Killing                 pod/opensearch-1                          Stopping container opensearch
+60s         Normal    Scheduled               pod/opensearch-1                          Successfully assigned p4-search/opensearch-1 to p4-search-worker
+60s         Normal    SuccessfulCreate        statefulset/opensearch                    Create Pod opensearch-1 in StatefulSet opensearch successful
+59s         Normal    Pulled                  pod/opensearch-1                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+59s         Normal    Created                 pod/opensearch-1                          Container created
+59s         Normal    Started                 pod/opensearch-1                          Container started
+41s         Warning   Unhealthy               pod/opensearch-1                          Startup probe failed: Get "http://10.244.1.4:9200/_cluster/health?local=true": dial tcp 10.244.1.4:9200: connect: connection refused
+36s         Normal    Killing                 pod/opensearch-2                          Stopping container opensearch
+35s         Warning   Unhealthy               pod/opensearch-2                          Readiness probe failed: Get "http://10.244.3.5:9200/_cluster/health?local=true": dial tcp 10.244.3.5:9200: connect: connection refused
+34s         Normal    Started                 pod/opensearch-2                          Container started
+34s         Normal    Scheduled               pod/opensearch-2                          Successfully assigned p4-search/opensearch-2 to p4-search-worker2
+34s         Normal    Pulled                  pod/opensearch-2                          Container image "p4-opensearch:3.10.1-s3" already present on machine and can be accessed by the pod
+34s         Normal    Created                 pod/opensearch-2                          Container created
+34s         Normal    SuccessfulCreate        statefulset/opensearch                    Create Pod opensearch-2 in StatefulSet opensearch successful
+16s         Warning   Unhealthy               pod/opensearch-2                          Startup probe failed: Get "http://10.244.3.6:9200/_cluster/health?local=true": dial tcp 10.244.3.6:9200: connect: connection refused

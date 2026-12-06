@@ -1,0 +1,33 @@
+NAME                      READY   STATUS    RESTARTS   AGE     IP           NODE                NOMINATED NODE   READINESS GATES
+pod/opensearch-0          1/1     Running   0          84s     10.244.2.5   p4-search-worker3   <none>           <none>
+pod/opensearch-1          1/1     Running   0          60s     10.244.1.4   p4-search-worker    <none>           <none>
+pod/opensearch-2          1/1     Running   0          34s     10.244.3.6   p4-search-worker2   <none>           <none>
+pod/s3-6454bdfcdc-kxzcq   1/1     Running   0          3m37s   10.244.3.3   p4-search-worker2   <none>           <none>
+
+NAME                          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE     SELECTOR
+service/opensearch            NodePort    10.96.255.183   <none>        9200:30920/TCP      3m25s   app=opensearch
+service/opensearch-headless   ClusterIP   None            <none>        9200/TCP,9300/TCP   3m25s   app=opensearch
+service/s3                    ClusterIP   10.96.175.212   <none>        7070/TCP            3m37s   app=s3
+service/s3-nodeport           NodePort    10.96.57.29     <none>        7070:30707/TCP      3m36s   app=s3
+
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                                                        SELECTOR
+deployment.apps/s3   1/1     1            1           3m37s   versitygw    docker.io/versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5   app=s3
+
+NAME                            DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                                                                        SELECTOR
+replicaset.apps/s3-6454bdfcdc   1         1         1       3m37s   versitygw    docker.io/versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5   app=s3,pod-template-hash=6454bdfcdc
+
+NAME                          READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/opensearch   3/3     3m25s   opensearch   p4-opensearch:3.10.1-s3
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/data-opensearch-0   Bound    pvc-8d26797f-b4b1-4bcf-aafa-e2551074f39c   2Gi        RWO            standard       <unset>                 3m25s   Filesystem
+persistentvolumeclaim/data-opensearch-1   Bound    pvc-8b17deed-091a-42b3-9daa-b44fc3d84273   2Gi        RWO            standard       <unset>                 3m25s   Filesystem
+persistentvolumeclaim/data-opensearch-2   Bound    pvc-1732f91a-a556-494a-8b67-bdae89d89259   2Gi        RWO            standard       <unset>                 3m25s   Filesystem
+persistentvolumeclaim/s3-data             Bound    pvc-0ee64c1a-3797-4154-9ada-c59709d195a7   1Gi        RWO            standard       <unset>                 3m37s   Filesystem
+
+NAME                                    MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/opensearch   N/A             1                 1                     3m25s
+
+NAME                          DATA   AGE
+configmap/kube-root-ca.crt    1      3m37s
+configmap/opensearch-config   1      3m25s
