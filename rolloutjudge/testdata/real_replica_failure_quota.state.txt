@@ -1,0 +1,18 @@
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                    SELECTOR
+deployment.apps/web   0/3     2            0           6s    web          docker.io/rancher/mirrored-pause:3.10.2   app=web
+
+NAME                             DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                                    SELECTOR
+replicaset.apps/web-798cc557fb   3         2         0       6s    web          docker.io/rancher/mirrored-pause:3.10.2   app=web,pod-template-hash=798cc557fb
+
+NAME                       READY   STATUS    RESTARTS   AGE   IP       NODE      NOMINATED NODE   READINESS GATES
+pod/web-798cc557fb-8jzrn   0/1     Pending   0          6s    <none>   wsl-gpu   <none>           <none>
+pod/web-798cc557fb-pmgvr   0/1     Pending   0          6s    <none>   wsl-gpu   <none>           <none>
+
+7s          Warning   FailedCreate        replicaset/web-798cc557fb   Error creating: pods "web-798cc557fb-v5sl7" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2
+7s          Warning   FailedCreate        replicaset/web-798cc557fb   Error creating: pods "web-798cc557fb-j7sw4" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2
+7s          Normal    ScalingReplicaSet   deployment/web              Scaled up replica set web-798cc557fb from 0 to 3
+6s          Warning   FailedCreate        replicaset/web-798cc557fb   Error creating: pods "web-798cc557fb-vnlbq" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2
+6s          Warning   FailedCreate        replicaset/web-798cc557fb   Error creating: pods "web-798cc557fb-nlbnr" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2
+6s          Warning   FailedCreate        replicaset/web-798cc557fb   Error creating: pods "web-798cc557fb-x8vrs" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2
+4s          Warning   FailedCreate        replicaset/web-798cc557fb   Error creating: pods "web-798cc557fb-8zml8" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2
+2s          Warning   FailedCreate        replicaset/web-798cc557fb   (combined from similar events): Error creating: pods "web-798cc557fb-sh2lr" is forbidden: exceeded quota: lab-quota, requested: pods=1, used: pods=2, limited: pods=2

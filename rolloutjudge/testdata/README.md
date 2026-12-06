@@ -6,3 +6,6 @@
 - `14_paused_new_spec.json` · `15_paused_complete.json`(2026-12-06 추가 · 손으로 만든 입력): 일시 정지(`spec.paused`)된 배포. 14는 정지 중에 이미지를 바꾼 상태(새 판 0개 · 정지 중에는 새 롤아웃이 시작되지 않고 진행 기한도 검사하지 않음 — Kubernetes 문서 Deployments의 「Pausing and Resuming」 · 「Failed Deployment」 절), 15는 롤아웃이 끝난 뒤 정지만 한 상태. `Progressing` 조건의 `DeploymentPaused` · `Unknown`은 Kubernetes 배포 컨트롤러 소스의 값을 옮긴 것이다(문서에는 없음). 기대 판정은 14 FAILED · 15 READY이고, 이에 맞춰 `judge.go` 판정 순서 2-1이 추가됐다.
 - `bad_list.json`(이름 없이 받은 목록) · `bad_service.json`(Deployment 아님): Decode 오류 시험용.
 - B 단계에서 받은 실제 출력은 `real_<상황>.json`으로 여기에 더하고, 기대 판정을 시험 표에 추가하면 된다.
+- `real_replica_failure_quota.json` · `real_after_quota_raised.json`(2026-12-07 · **실제 출력** · WSL2 단일 노드 k3s v1.37.3 · 절차 `real_capture_quota.sh`): 할당량 `pods=2`인 네임스페이스에 replicas 3 Deployment를 올려 세 번째 파드 생성이 거부된 상태(`ReplicaFailure=True` · `FailedCreate` · `exceeded quota` · 새 판 2/3 · 사용 가능 0 · `Progressing=True`)와, 할당량을 3으로 올린 뒤 끝난 상태. 같은 때의 `kubectl get deploy,rs,pods` · 이벤트는 `real_replica_failure_quota.state.txt`.
+  - 받을 때의 판정(이 커밋 시점 `judge.go`): 앞의 것 `PROGRESSING 새 판 2/3 갱신`(종료 2 · 할당량 거부는 이유에 안 나옴 · 진행 기한 600초가 지나야 FAILED) · 뒤의 것 `READY`(종료 0).
+  - 기대 판정은 아직 `judge_test.go` 표에 넣지 않았다. 할당량 거부를 바로 FAILED로 볼지(할당량이 나중에 늘면 저절로 끝나는 배포도 실패가 됨), PROGRESSING으로 두되 이유에 거부를 적을지는 판정 기준을 정한 뒤 표와 `judge.go`에 반영한다.
