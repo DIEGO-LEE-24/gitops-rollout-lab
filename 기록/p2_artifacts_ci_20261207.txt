@@ -1,0 +1,63 @@
+# P2 실행 기록 요약 (GitHub Actions · p2-model-artifacts #1 · run 47665813010 · 커밋 2fc30cd)
+# 주소: https://github.com/DIEGO-LEE-24/gitops-rollout-lab/actions/runs/47665813010
+# 시각(runs API): created_at · run_started_at 2026-12-06T15:15:38Z ~ updated_at 15:18:18Z (KST 12-07 00:15:38 ~ 00:18:18) · 결론 success · 시도 1
+# 작업(jobs API): p2 15:15:40Z ~ 15:18:18Z
+# 값 출처: 실행이 낸 ::notice 주석(check-runs/146133384369/annotations · 비로그인 공개 API로 읽음).
+#          단계 로그 · results.env는 아티팩트 p2-artifacts-records-47665813010(로그인 필요 · 이 기록을 쓸 때 열어 보지 않음).
+# 구현 · 실행: Claude Code(지원자 지시) · 사용자 검토 전
+
+환경
+  러너 4 CPU · 15,701MB · go1.22.12 · kind v0.33.0 · 노드 kubelet v1.37.0
+  이미지 p2-artifacts:ci 401MB · python 3.12.16 · scikit-learn 1.9.1 · numpy 2.5.5 · minio-py 7.2.20 · 이미지 ID sha256:6b83240e087b(앞 12자)
+  저장소 Versity Gateway v1.11.0 · 실행 이미지 docker.io/versity/versitygw@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
+  PVC s3-data → pvc-ec9c4bca-ab99-4410-a833-9ca95f171ecc (StorageClass standard) · 버킷 ml-artifacts 새로 만듦
+  자체 시험(클러스터 없이 · 디렉터리 저장소): SELFTEST OK accA=0.968889 accC=0.98
+
+단계 시각(jobs API · UTC)
+  이미지 빌드 + 자체 시험 15:16:05 ~ 15:16:31
+  P2-0 kind + 저장소 + 버킷 15:16:31 ~ 15:17:21
+  P2-1 기준선 15:17:21 ~ 15:17:28
+  P2-a 업로드 중단 15:17:28 ~ 15:17:54
+  P2-b 손상 15:17:54 ~ 15:18:06
+  P2-c 저장소 재시작 15:18:06 ~ 15:18:12
+
+1 기준선(생산 A → 소비 1)
+  실행 A run-20261206T151721Z-a · 생산자 exit 0 · CHECK-LOCAL exit 0 · VERIFY(저장소 사본) exit 0 → 포인터 씀
+  홀드아웃 정확도 0.968889 (digits · 25% · stratify · random_state 1)
+  model_sha256    2de0932f666123cecb0d654008c382d91b9456f3799e0295849bbecd35a0f1cc
+  dataset_sha256  f6d9e39f37dc45d327f6db33428ee58970ccceabb2535a5c179de35886b70443
+  train_sha256    66fbc3a2032d07d7af2e47028516d0973fdebd97d3275438818653fe97ed74ba
+  manifest_sha256 57ad7ae2594f92d93c0e95d511362dbca7163daf42e63685cd6d7eafb9c2c3ea
+  소비자 1 exit 0 · 받은 실행 A · 모델 체크섬 A와 같음
+    예측 [0,4,1,7,4,8,2,2,4,4,1,9,7,3,2,1,2,5] · pred_sha256 87da4a417ae1a16a94df635b17c6bb60c891b4023aef25bbb95556603dc48a30
+
+2 장애 a · 업로드 중단
+  실행 B run-20261206T151728Z-b · 파일 사이 15초 대기 · UPLOADED 2/5 줄 직후 파드 삭제 2026-12-06T15:17:46Z
+  Job 조건 FailureTarget/BackoffLimitExceeded · Failed/BackoffLimitExceeded · 삭제 뒤 Job 파드 0개
+  저장소 runs/run-20261206T151728Z-b/ 객체 2개(metrics.json · model.joblib) · manifest.sha256 없음 · 소비자 2 뒤 다시 셈 2개
+  포인터 models/current.json run_id = run-20261206T151721Z-a (A 그대로 · B 승격 안 됨)
+  소비자 2 exit 0 · 받은 실행 run-20261206T151721Z-a · 모델 체크섬 A와 같음(2de0932f6661…) · 예측이 소비자 1과 같음
+
+3 장애 b · 승격된 모델 손상
+  대상 runs/run-20261206T151721Z-a/model.joblib · 크기 8137 → 8137바이트 · 4068바이트 위치부터 16바이트 뒤집음
+  sha256 2de0932f666123cecb0d654008c382d91b9456f3799e0295849bbecd35a0f1cc → a6ebcd4087fe579ec213c07840a5aed741c6109914186f684268d304f543357c
+  소비자 3 컨테이너 exit 3 · 「MISMATCH model.joblib expected 2de0932f6661 got a6ebcd4087fe」 · RESULT 줄 0개
+    「REFUSE exit=3 artifactcheck exit=3 — 모델을 읽지 않고 추론하지 않음」
+  생산자 재실행 C run-20261206T151758Z-c · exit 0 · VERIFY exit 0 · 정확도 0.98 (random_state 3) · 이전 포인터 run-20261206T151721Z-a
+    model_sha256    71ea1ca18173b9b491e9f7823f352ff352d5477191f1ec03d11176ea79edad22
+    train_sha256    22a8de7b3582ec60e37f97c456ce633ee88eff1d1d039723401ba4943bdaea14
+    manifest_sha256 71fdced843f35dae7545eff0f9ee375df7df5891fa8d64b11fd6a3bd9526ea77
+  소비자 4 exit 0 · 받은 실행 C · 모델 체크섬 C와 같음
+    예측 [0,4,1,7,4,8,2,2,4,4,1,9,7,3,2,1,2,5] · pred_sha256 87da4a417ae1a16a94df635b17c6bb60c891b4023aef25bbb95556603dc48a30
+
+4 장애 c · 저장소 파드 재시작
+  파드 s3-6454bdfcdc-ffs2q 삭제 15:18:06Z → 새 파드 s3-6454bdfcdc-g4m8m 준비 15:18:07Z · 새 파드 재시작 횟수 0
+  PV pvc-ec9c4bca-ab99-4410-a833-9ca95f171ecc → 같은 PV
+  소비자 5 exit 0 · 받은 실행 C(소비자 4와 같음 yes)
+    model_sha256 71ea1ca18173b9b491e9f7823f352ff352d5477191f1ec03d11176ea79edad22(소비자 4와 같음 yes)
+    pred_sha256 87da4a417ae1a16a94df635b17c6bb60c891b4023aef25bbb95556603dc48a30(소비자 4와 같음 yes)
+
+참고(관찰한 사실)
+  - A와 C의 고정 입력 18개 예측이 같았다(pred_sha256 같음). 두 실행은 RUN_ID와 모델 체크섬(2de0932f… · 71ea1ca1…)으로 구분된다.
+  - 장애 c의 두 시각은 date -u 초 단위라 1초 차이로만 찍혔다(정밀 측정 아님). 삭제 시각은 kubectl delete 명령 직전 값.
+  - 주석 외에 setup-go 캐시 복원 경고 1건(go.sum 없음)이 있었다. 결과와 무관.

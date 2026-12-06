@@ -39,6 +39,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: artifactcheck/go.mod
+          cache: false   # go.sum 없음(표준 라이브러리만) — 캐시 복원 경고 없애기
 
       - name: 시험(artifactcheck) + 정적 빌드
         run: |
