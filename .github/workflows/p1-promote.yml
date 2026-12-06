@@ -45,6 +45,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: promote/app/go.mod
+          cache: false   # 외부 의존성 없음(go.sum 없음) · 캐시 복원 경고 제거
 
       - name: 시험(rolloutjudge · verify 서비스)
         run: |
