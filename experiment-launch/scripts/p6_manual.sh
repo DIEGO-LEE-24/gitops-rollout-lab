@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # P6-8 측정 6: 같은 GPU 실험(scenarios/gpu-finetune)을 두 경로로 번갈아 N회씩 착수해 비교한다.
-#   수동: 자원 제출 kubectl 7개(네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job) — 표의 「작업자 명령 8」은 완료 확인 1을 더한 값
-#   완료 확인은 두 경로 모두 같은 자동 조회(wait_job_complete)라 제출 단계로 비교하면 7 ↔ 3
+#   수동: 자원 제출 kubectl 7개(네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job)
+#   완료 확인은 두 경로 모두 같은 자동 조회(wait_job_complete)라 표 · 요약은 자원 제출 단계(7 ↔ 3)만 적는다
+#   (run 47700223208 의 기록은 고치기 전 출력이라 수동에 완료 확인 1을 더한 「작업자 명령 8」로 남아 있다)
 #   GitOps: 실험 폴더 커밋 뒤 terraform apply → push → ApplicationSet(웹훅 대신 refresh 주석) → Argo CD가 Job 적용
 # 공통 조건: 같은 클러스터 · 같은 이미지(GPU 노드에 이미 있음) · 매니페스트/폴더는 시작 전에 준비 · 완료는 같은 0.5초 조회(wait_job_complete)
 # 시작(t0) = 첫 명령 직전(수동) · terraform apply 직전(GitOps, 측정 1과 같은 기준). 서버 시각은 1초 단위라 ±1초 오차.
@@ -65,7 +66,7 @@ manual_run() {
 	"${KC[@]}" -n "$ns" create rolebinding experiment-read --role=experiment-read --serviceaccount="$ns:runner" >/dev/null
 	"${KC[@]}" -n "$ns" apply -f "$P6/scenarios/gpu-finetune/manifests/job.yaml" >/dev/null
 	wait_job_complete "$ns" train 1 180 || { fail_note "측정 6 수동 $i" "Job 미완료"; exit 1; }
-	row 수동 "$i" "$ns" 8 "$t0"
+	row 수동 "$i" "$ns" "7(kubectl)" "$t0"
 }
 
 gitops_run() {
@@ -92,7 +93,7 @@ med() { # 경로 열번호 → 중앙값(최소~최대 · n회) · mawk에도 �
 main() {
 	trap gitpf_stop EXIT
 	echo "시각 $(utc) · 측정 6(수동 절차 대비 · 각 ${N}회 번갈아)"
-	printf '경로\t회차\t네임스페이스\t작업자 명령\t시작→Job 생성(초 · 서버)\t시작→컨테이너 시작(초 · 서버)\t시작→Job 완료(초 · 관찰)\n' >"$ROWS"
+	printf '경로\t회차\t네임스페이스\t자원 제출 단계\t시작→Job 생성(초 · 서버)\t시작→컨테이너 시작(초 · 서버)\t시작→Job 완료(초 · 관찰)\n' >"$ROWS"
 	prep_manual
 	wait_gpu_idle
 	for i in $(seq 1 "$N"); do
@@ -107,6 +108,6 @@ main() {
 	res M6_GIT_START "$(med GitOps 6)"
 	res M6_MAN_CREATED "$(med 수동 5)"
 	res M6_GIT_CREATED "$(med GitOps 5)"
-	note "측정 6 수동 대비" "각 ${N}회 번갈아 · 시작→Job 완료(관찰) 중앙값 수동 $(med 수동 7)초 · GitOps $(med GitOps 7)초 · 시작→컨테이너 시작(서버) 수동 $(med 수동 6)초 · GitOps $(med GitOps 6)초 · 작업자 명령 수동 8 · GitOps 3"
+	note "측정 6 수동 대비" "각 ${N}회 번갈아 · 시작→Job 완료(관찰) 중앙값 수동 $(med 수동 7)초 · GitOps $(med GitOps 7)초 · 시작→컨테이너 시작(서버) 수동 $(med 수동 6)초 · GitOps $(med GitOps 6)초 · 자원 제출 단계 수동 7 · GitOps 3(완료 확인은 양쪽 같은 자동 조회)"
 }
 main 2>&1 | tee "$REC/p6_manual.log"
