@@ -8,6 +8,7 @@
 - `promote/` — P1 실제 판 승격: Go 검증 서비스 v1 → 불량 v2 승격 → 실패 판정 → `git revert` 복구를 Argo CD로 · Terraform 할당량 드리프트 복구(plan 2 → apply → 0) · 서비스 계정 권한 확인(`kubectl auth can-i`)(`promote/README.md`).
 - `artifacts-pipeline/` — P2 모델 아티팩트 저장 · 승격 · 재사용: S3 호환 저장소(Versity Gateway · PVC)에 모델 · 평가 · 데이터 해시 · 매니페스트를 올리고 `artifactcheck` 통과 뒤에만 포인터 승격 · 업로드 중단 · 손상 · 저장소 재시작 시험(`artifacts-pipeline/README.md`).
 - `nixos-host/` — P3 NixOS 검증 호스트 선언 관리: 설정 A → 고장 B → 세대 롤백 A를 NixOS VM 시험으로(`nixos-host/README.md`).
+- `hybrid-vpn/` — P5 온프레미스 ↔ 클라우드 사이트 간 VPN: 도커 망으로 만든 온프레미스(서비스 · 게이트웨이)와 kind 클러스터를 WireGuard로 잇고, 양방향 연결 · WAN 구간 암호화(캡처) · 출발 대역 방화벽 · 터널 장애와 복구 · 키 교체 · MTU를 1회 실행으로 확인(`hybrid-vpn/README.md`).
 - `scripts/` — 실행과 기록(b0 점검 · b1 클러스터 · b2 Terraform · b3 Argo CD · b4 복구 관찰 · b9 삭제).
 - `tools/grade.py` — 시험 · 소유 범위 · 관찰 증거를 한 장으로.
 - `기록/` — 실행 로그 · CSV · 채점 결과.
@@ -19,4 +20,5 @@
 - 2026-12-07 00:09~00:12(KST) P1 실행(GitHub Actions run 47665221550 · `.github/workflows/p1-promote.yml`): Terraform plan 0 → 드리프트 뒤 2 → apply 뒤 0 · v2 승격 뒤 rolloutjudge PROGRESSING → FAILED(3)(그동안 `/version`은 옛 v1 응답 · v2 성공으로 세지 않음) · `git revert` 뒤 READY(0). 요약 `기록/p1_promote_ci_20261207.txt`.
 - 2026-12-07 00:15~00:18(KST) P2 실행(run 47665813010 · `p2-artifacts.yml`): 기준선 정확도 0.968889 · 업로드 중단 실행은 승격 안 됨(포인터 그대로) · 승격된 모델 16바이트 손상 → 소비 Job artifactcheck 종료 3 · 추론 0건 → 재생산 C 승격 · 저장소 파드 재시작 뒤 같은 PV · 같은 예측. 요약 `기록/p2_artifacts_ci_20261207.txt`.
 - 2026-12-07 00:11~00:12(KST) P3 실행(run 47665348883 · `p3-nixos.yml`): A(1세대 · 서비스 active · 점검 ok) → B(2세대 · switch 종료 4 · 서비스 failed · curl rc 7) → `nix-env --rollback` → A(같은 시스템 경로 · active · ok). 요약 `기록/p3_nixos_ci_20261207.txt`.
+- 2026-12-07 01:46~01:48(KST) P5 실행(run 47675049048 · `p5-vpn.yml`): 클라우드 파드 → 온프레미스 서비스 · 온프레미스 → NodePort 모두 성공, 터널을 지우면 둘 다 rc 7 · WAN 캡처 42프레임 중 UDP 51820 40개 · 표지 문자열 0회(LAN 4회) · 클라우드 → 9090과 대역 밖 출발지는 거부 · UDP 51820 20초 차단 때 첫 실패 0.444초 · 되살린 뒤 첫 성공 0.381초 · 준비 상태 NotReady → Ready.
 - 필요한 설치: `내려받기_필요목록.md`.
