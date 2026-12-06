@@ -109,15 +109,15 @@ jobs:
         id: cleanup
         run: bash experiment-launch/scripts/p6_cleanup.sh
 
+      - name: P6-6b 측정 6 수동 절차(kubectl 8개) 대비 GitOps 착수 · 각 5회 번갈아(Kueue 설치 전 · GPU 노드 빈 때)
+        id: manual
+        timeout-minutes: 12
+        run: bash experiment-launch/scripts/p6_manual.sh
+
       - name: P6-7 측정 5 Kueue GPU 경합(대기열 · 빌리기 · 되찾기 · 우선순위 선점)
         id: kueue
         timeout-minutes: 15
         run: bash experiment-launch/scripts/p6_kueue.sh
-
-      - name: P6-8 측정 6 수동 절차(kubectl 8개) 대비 GitOps 착수 · 각 5회 번갈아
-        id: manual
-        timeout-minutes: 12
-        run: bash experiment-launch/scripts/p6_manual.sh
 
       - name: 요약(작업 요약 칸)
         if: always()
