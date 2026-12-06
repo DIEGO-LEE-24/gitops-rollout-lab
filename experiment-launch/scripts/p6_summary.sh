@@ -30,7 +30,7 @@ v() { local x; x=$(grep -E "^$1=" "$RES" 2>/dev/null | tail -1 | cut -d= -f2-); 
 	echo "- 폴더 삭제(gpu-finetune): push→Job 삭제 $(v R_PUSH_TO_JOB_GONE_S)초 · Application 삭제 $(v R_PUSH_TO_APP_GONE_S)초 → terraform apply $(v R_TF_APPLY_S)초($(v R_TF_SUMMARY)) → $(v R_NAMESPACE_AFTER) · Application 수 $(v R_APPS)"
 	echo
 	echo "#### 측정 4 할당량 드리프트"
-	echo "- requests.nvidia.com/gpu $(v D_QUOTA) · plan 종료코드 $(v D_PLAN_CODES) · 차이 $(v D_DIFF) · 드리프트 시각 $(v D_TIME)"
+	echo "- requests.nvidia.com/gpu $(v D_QUOTA) · plan 종료코드 $(v D_PLAN_CODES) · $(v D_DIFF) · 드리프트 시각 $(v D_TIME)"
 	echo
 	echo "#### 측정 5 Kueue GPU 경합(Kueue $(v K_VERSION) · 가짜 GPU 4)"
 	if [ -s "$REC/kueue_contention.tsv" ]; then

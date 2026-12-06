@@ -58,17 +58,20 @@ main() {
 	"${KC[@]}" -n exp-cpu-baseline patch resourcequota experiment-quota --type=merge -p '{"spec":{"hard":{"requests.nvidia.com/gpu":"2"}}}'
 	q1=$(q)
 	rc1=$(tf_plan drift)
-	line=$(grep -E 'nvidia.com/gpu' "$REC/tf_drift.plan.txt" | head -1 | sed -E 's/^ +//; s/ +/ /g' || true)
+	# plan 전문의 두 블록을 나눠 읽는다: 「Terraform 밖에서 바뀐 것」(감지된 외부 변경)과 「적용할 변경」(선언값으로 되돌림)
+	ext=$(awk '/changed outside of Terraform/{f=1} /will perform the following actions/{f=0} f && /nvidia\.com\/gpu/' "$REC/tf_drift.plan.txt" | head -1 | sed -E 's/^ +//; s/ +/ /g' || true)
+	act=$(awk '/will perform the following actions/{f=1} f && /nvidia\.com\/gpu/' "$REC/tf_drift.plan.txt" | head -1 | sed -E 's/^ +//; s/ +/ /g' || true)
+	line="감지된 외부 변경 ${ext:-없음} · 적용 예정 ${act:-없음}"
 	grep -E '^Plan:|No changes' "$REC/tf_drift.plan.txt" || true
 	tf_apply drift_fix >/dev/null
 	q2=$(q)
 	rc2=$(tf_plan drift_after)
-	echo "$tdrift requests.nvidia.com/gpu $q0 → $q1(kubectl) · plan 종료코드 $rc0 → $rc1 → apply 뒤 $rc2 · 되돌린 값 $q2 · 차이 ${line:-없음}"
+	echo "$tdrift requests.nvidia.com/gpu $q0 → $q1(kubectl) · plan 종료코드 $rc0 → $rc1 → apply 뒤 $rc2 · 되돌린 값 $q2 · ${line}"
 	res D_PLAN_CODES "$rc0 → $rc1 → $rc2"
 	res D_QUOTA "$q0 → $q1 → $q2"
-	res D_DIFF "${line:-없음}"
+	res D_DIFF "${line}"
 	res D_TIME "$tdrift"
-	note "TF 드리프트" "exp-cpu-baseline requests.nvidia.com/gpu $q0→$q1(kubectl · $tdrift) · plan -detailed-exitcode $rc0 → $rc1 → apply 뒤 $rc2(기대 0 · 2 · 0) · 차이 ${line:-없음} · 되돌린 값 $q2"
+	note "TF 드리프트" "exp-cpu-baseline requests.nvidia.com/gpu $q0→$q1(kubectl · $tdrift) · plan -detailed-exitcode $rc0 → $rc1 → apply 뒤 $rc2(기대 0 · 2 · 0) · ${line} · 되돌린 값 $q2"
 	if [ "$rc0" != 0 ] || [ "$rc1" != 2 ] || [ "$rc2" != 0 ] || [ "$q2" != 0 ]; then
 		fail_note "TF 드리프트" "기대(0 · 2 · 0 · 값 0)와 다름: $rc0 · $rc1 · $rc2 · $q2"$'\n'"$(grep -E '^ +[-+~]' "$REC/tf_drift_base.plan.txt" | head -n 20)"
 		exit 1

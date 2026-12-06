@@ -57,6 +57,8 @@ GitHub Actions [run 47676109755](https://github.com/DIEGO-LEE-24/gitops-rollout-
 - 초기 실험 cpu-baseline: terraform apply 1.1초(6 added) · push→동기화 2.1초 · Job 완료까지 11.9초(AppProject · ApplicationSet 적용 포함)
 
 ### 측정 1 · 새 실험 하나 착수(커밋 뒤 terraform apply 시작 → Job 완료)
+Git 변경 감지: 웹훅 대신 push 직후 ApplicationSet에 refresh 주석을 단다(Argo CD 기본 폴링으로 감지한 시간이 아님).
+
 | 실험 | terraform apply | push | push→Application 생성 | push→동기화 | 동기화→Job 완료 | **합계** | 서버: PodScheduled→Job 완료 | 서버: 컨테이너 실행 | 노드 |
 |---|---|---|---|---|---|---|---|---|---|
 | gpu-finetune(GPU 2개 · 1초×10회) | 1.2초(6 added) | 0.7초 | 0.7초 | 0.8초 | 13.1초 | **15.7초** | 13초 | 10초 | p6-launch-worker2(GPU 노드) |
@@ -67,6 +69,8 @@ GitHub Actions [run 47676109755](https://github.com/DIEGO-LEE-24/gitops-rollout-
 - 손으로 할 때의 절차(시간은 재지 않음): 실험 하나에 `kubectl create namespace` → ResourceQuota → LimitRange → ServiceAccount → Role → RoleBinding → Job 적용(GPU면 nodeSelector · toleration을 손으로) → `kubectl wait` = 명령 8개. 생성 명령 7개는 이 실행에서 실험 하나당 Terraform이 만든 자원 6개 + Argo CD가 만든 Job 1개에 해당한다. 자동화 경로는 커밋 · push 1번 + `terraform apply` 1번
 
 ### 측정 2 · 에이전트 30개 한 커밋 · 한 번의 push로
+Git 변경 감지: push 직후 ApplicationSet에 refresh 주석 · 새로 보인 Application에 `refresh=hard` 주석(웹훅 대신).
+
 | 항목 | 값 |
 |---|---|
 | terraform apply | 4.0초(`Resources: 180 added`) · push 0.7초 |
@@ -89,7 +93,7 @@ GitHub Actions [run 47676109755](https://github.com/DIEGO-LEE-24/gitops-rollout-
 | 실험 폴더 삭제(gpu-finetune) | push → Job 삭제 0.8초 · Application 삭제 0.8초(관찰) → terraform apply 8.4초 `Resources: 0 added, 0 changed, 6 destroyed.` → `namespaces "exp-gpu-finetune" not found` · Application 35 → 34 |
 
 ### 측정 4 · 할당량 드리프트
-- 16:59:55Z kubectl로 exp-cpu-baseline의 `requests.nvidia.com/gpu` 0 → 2 → `terraform plan -detailed-exitcode` 종료코드 0 → 2 → `apply` 뒤 0 · 차이 `~ "requests.nvidia.com/gpu" = "0" -> "2"` · 되돌린 값 0
+- 16:59:55Z kubectl로 exp-cpu-baseline의 `requests.nvidia.com/gpu` 0 → 2 → `terraform plan -detailed-exitcode` 종료코드 0 → 2 → `apply` 뒤 0 · plan이 감지한 외부 변경 `~ "requests.nvidia.com/gpu" = "0" -> "2"` · 적용 예정 변경 `"2" -> "0"`(선언값으로 되돌림) · 되돌린 값 0
 
 ### 측정 5 · Kueue GPU 경합(Kueue v0.20.9 · 가짜 GPU 4)
 Kueue 설치(릴리스 manifests.yaml SHA-256 확인 · 큐 구성 적용) 19.7초. Job 제출은 모두 ApplicationSet 경로(kubectl로 Job을 직접 만들지 않음).

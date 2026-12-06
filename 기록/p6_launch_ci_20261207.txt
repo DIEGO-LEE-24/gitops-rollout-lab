@@ -38,7 +38,7 @@
     → Error from server (NotFound): namespaces "exp-gpu-finetune" not found · Application 35 → 34
 
 측정 4 할당량 드리프트
-  16:59:55Z kubectl로 exp-cpu-baseline requests.nvidia.com/gpu 0 → 2 → plan -detailed-exitcode 0 → 2 → apply 뒤 0 · 차이 ~ "requests.nvidia.com/gpu" = "0" -> "2" · 되돌린 값 0
+  16:59:55Z kubectl로 exp-cpu-baseline requests.nvidia.com/gpu 0 → 2 → plan -detailed-exitcode 0 → 2 → apply 뒤 0 · plan이 감지한 외부 변경 ~ "requests.nvidia.com/gpu" = "0" -> "2" · 적용 예정 변경 "2" -> "0" · 되돌린 값 0  [12-07 문구 정정: 원문 tf_drift.plan.txt의 두 블록 구분 · 값 변경 없음]
 
 측정 5 Kueue GPU 경합(Kueue v0.20.9 · manifests.yaml SHA-256 41d05d71…84b6 확인 · 설치 19.7초)
   구성: ResourceFlavor fake-gpu(GPU 노드 nodeSelector · toleration 주입) · ClusterQueue team-a · team-b(cohort gpu-pool · GPU 명목 2씩 · reclaimWithinCohort Any · withinClusterQueue LowerPriority)
