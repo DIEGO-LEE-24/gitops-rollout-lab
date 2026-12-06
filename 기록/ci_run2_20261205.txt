@@ -1,5 +1,5 @@
 # CI 2차 실행 기록 (GitHub Actions · 비공개 저장소 · 일회용 kind) — 성공
-- 실행: b-gitops-selfheal #2 · push로 자동 실행 · 커밋 0e79585(default AppProject 추가 · B3 실패 판정 추가) · runs-on ubuntu-24.04 · 2026-12-04T17:04:36Z ~ 17:06:47Z(KST 12-05 02:04 ~ 02:06) · 전체 2분 19초 · 작업 b 2분 15초 · 결과 success
+- 실행: b-gitops-selfheal #2 · push로 자동 실행 · 커밋 0e79585(default AppProject 추가 · B3 실패 판정 추가) · runs-on ubuntu-24.04 · 실행 2026-12-04T17:04:32Z ~ 17:06:51Z(전체 2분 19초 · KST 12-05 02:04 ~ 02:06) · 작업 b 17:04:35Z ~ 17:06:50Z(2분 15초) · 단계 17:04:36Z ~ 17:06:47Z(2분 11초) · 결과 success
 - 단계별(모두 success): checkout 1s · setup-go 9s · 시험 13s · 도구 설치 2s · B0 1s · B1 52s · B2 2s · B3 42s · B4 3s · 요약 0s · 기록 올리기 2s · 클러스터 삭제 2s
 - B2: 「plan 재실행 종료코드 = 0 (0 = 변경 없음 …)」
 - B3: app 매니페스트 커밋 72e8124를 클러스터 안 git 서버에 반영 → 「2026-12-04T17:06:39+0000 Synced Healthy」
