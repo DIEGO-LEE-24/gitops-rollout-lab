@@ -1,0 +1,73 @@
+experiment_count = 34
+gpu_quota = {
+  "exp-agent-01" = "0"
+  "exp-agent-02" = "0"
+  "exp-agent-03" = "0"
+  "exp-agent-04" = "0"
+  "exp-agent-05" = "0"
+  "exp-agent-06" = "0"
+  "exp-agent-07" = "0"
+  "exp-agent-08" = "0"
+  "exp-agent-09" = "0"
+  "exp-agent-10" = "0"
+  "exp-agent-11" = "0"
+  "exp-agent-12" = "0"
+  "exp-agent-13" = "0"
+  "exp-agent-14" = "0"
+  "exp-agent-15" = "0"
+  "exp-agent-16" = "0"
+  "exp-agent-17" = "0"
+  "exp-agent-18" = "0"
+  "exp-agent-19" = "0"
+  "exp-agent-20" = "0"
+  "exp-agent-21" = "0"
+  "exp-agent-22" = "0"
+  "exp-agent-23" = "0"
+  "exp-agent-24" = "0"
+  "exp-agent-25" = "0"
+  "exp-agent-26" = "0"
+  "exp-agent-27" = "0"
+  "exp-agent-28" = "0"
+  "exp-agent-29" = "0"
+  "exp-agent-30" = "0"
+  "exp-cpu-baseline" = "0"
+  "exp-cpu-sweep" = "0"
+  "exp-gpu-notoleration" = "4"
+  "exp-gpu-overquota" = "4"
+}
+namespaces = tolist([
+  "exp-agent-01",
+  "exp-agent-02",
+  "exp-agent-03",
+  "exp-agent-04",
+  "exp-agent-05",
+  "exp-agent-06",
+  "exp-agent-07",
+  "exp-agent-08",
+  "exp-agent-09",
+  "exp-agent-10",
+  "exp-agent-11",
+  "exp-agent-12",
+  "exp-agent-13",
+  "exp-agent-14",
+  "exp-agent-15",
+  "exp-agent-16",
+  "exp-agent-17",
+  "exp-agent-18",
+  "exp-agent-19",
+  "exp-agent-20",
+  "exp-agent-21",
+  "exp-agent-22",
+  "exp-agent-23",
+  "exp-agent-24",
+  "exp-agent-25",
+  "exp-agent-26",
+  "exp-agent-27",
+  "exp-agent-28",
+  "exp-agent-29",
+  "exp-agent-30",
+  "exp-cpu-baseline",
+  "exp-cpu-sweep",
+  "exp-gpu-notoleration",
+  "exp-gpu-overquota",
+])
