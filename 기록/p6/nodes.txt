@@ -1,0 +1,8 @@
+NODE                      GPU_CAP   GPU_ALLOC   CPU   MEM          TAINTS
+p6-launch-control-plane   <none>    <none>      4     16367500Ki   node-role.kubernetes.io/control-plane
+p6-launch-worker          <none>    <none>      4     16367500Ki   <none>
+p6-launch-worker2         4         4           4     16367500Ki   nvidia.com/gpu
+NAME                      STATUS   ROLES           AGE   VERSION   LABELS
+p6-launch-control-plane   Ready    control-plane   44s   v1.37.0   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=p6-launch-control-plane,kubernetes.io/os=linux,node-role.kubernetes.io/control-plane=,node.kubernetes.io/exclude-from-external-load-balancers=
+p6-launch-worker          Ready    <none>          29s   v1.37.0   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=p6-launch-worker,kubernetes.io/os=linux
+p6-launch-worker2         Ready    <none>          29s   v1.37.0   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=p6-launch-worker2,kubernetes.io/os=linux,lab/gpu=fake,nvidia.com/gpu.present=true

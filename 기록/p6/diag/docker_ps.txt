@@ -1,0 +1,4 @@
+CONTAINER ID   IMAGE                  COMMAND                  CREATED         STATUS         PORTS                       NAMES
+5c3c7a75c9f2   kindest/node:v1.37.0   "/usr/local/bin/entr…"   7 minutes ago   Up 7 minutes                               p6-launch-worker
+4eb60bb24577   kindest/node:v1.37.0   "/usr/local/bin/entr…"   7 minutes ago   Up 7 minutes   127.0.0.1:40623->6443/tcp   p6-launch-control-plane
+510b848641d1   kindest/node:v1.37.0   "/usr/local/bin/entr…"   7 minutes ago   Up 7 minutes                               p6-launch-worker2

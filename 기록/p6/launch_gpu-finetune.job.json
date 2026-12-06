@@ -1,0 +1,129 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "annotations": {
+            "argocd.argoproj.io/tracking-id": "exp-gpu-finetune:batch/Job:exp-gpu-finetune/train",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/tracking-id\":\"exp-gpu-finetune:batch/Job:exp-gpu-finetune/train\"},\"labels\":{\"lab/type\":\"training\"},\"name\":\"train\",\"namespace\":\"exp-gpu-finetune\"},\"spec\":{\"backoffLimit\":0,\"template\":{\"metadata\":{\"labels\":{\"lab/gpu\":\"true\",\"lab/type\":\"training\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"echo \\\"node $NODE_NAME · nvidia.com/gpu 2 요청(가짜 확장 자원 · 장치 없음)\\\"; for e in 1 2 3 4 5 6 7 8 9 10; do echo \\\"epoch $e/10\\\"; sleep 1; done; echo done\"],\"command\":[\"sh\",\"-c\"],\"env\":[{\"name\":\"NODE_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"spec.nodeName\"}}}],\"image\":\"busybox:1.37.0\",\"name\":\"train\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"64Mi\",\"nvidia.com/gpu\":\"2\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"32Mi\"}}}],\"nodeSelector\":{\"nvidia.com/gpu.present\":\"true\"},\"restartPolicy\":\"Never\",\"serviceAccountName\":\"runner\",\"tolerations\":[{\"effect\":\"NoSchedule\",\"key\":\"nvidia.com/gpu\",\"operator\":\"Exists\"}]}}}}\n"
+        },
+        "creationTimestamp": "2026-12-06T20:43:56Z",
+        "generation": 1,
+        "labels": {
+            "lab/type": "training"
+        },
+        "name": "train",
+        "namespace": "exp-gpu-finetune",
+        "resourceVersion": "1047",
+        "uid": "740724c3-768a-48f8-8097-da8d9cdd2a7f"
+    },
+    "spec": {
+        "backoffLimit": 0,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "740724c3-768a-48f8-8097-da8d9cdd2a7f"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "labels": {
+                    "batch.kubernetes.io/controller-uid": "740724c3-768a-48f8-8097-da8d9cdd2a7f",
+                    "batch.kubernetes.io/job-name": "train",
+                    "controller-uid": "740724c3-768a-48f8-8097-da8d9cdd2a7f",
+                    "job-name": "train",
+                    "lab/gpu": "true",
+                    "lab/type": "training"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "echo \"node $NODE_NAME · nvidia.com/gpu 2 요청(가짜 확장 자원 · 장치 없음)\"; for e in 1 2 3 4 5 6 7 8 9 10; do echo \"epoch $e/10\"; sleep 1; done; echo done"
+                        ],
+                        "command": [
+                            "sh",
+                            "-c"
+                        ],
+                        "env": [
+                            {
+                                "name": "NODE_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "spec.nodeName"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "busybox:1.37.0",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "train",
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "64Mi",
+                                "nvidia.com/gpu": "2"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "32Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "nodeSelector": {
+                    "nvidia.com/gpu.present": "true"
+                },
+                "restartPolicy": "Never",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "runner",
+                "serviceAccountName": "runner",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoSchedule",
+                        "key": "nvidia.com/gpu",
+                        "operator": "Exists"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "completionTime": "2026-12-06T20:44:10Z",
+        "conditions": [
+            {
+                "lastProbeTime": "2026-12-06T20:44:10Z",
+                "lastTransitionTime": "2026-12-06T20:44:10Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "SuccessCriteriaMet"
+            },
+            {
+                "lastProbeTime": "2026-12-06T20:44:10Z",
+                "lastTransitionTime": "2026-12-06T20:44:10Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "Complete"
+            }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-06T20:43:56Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}

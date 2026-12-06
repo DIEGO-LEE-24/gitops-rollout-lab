@@ -1,0 +1,100 @@
+[528] Connection from 10.244.2.1:53510
+fatal: the remote end hung up unexpectedly
+[17] [528] Disconnected (with error)
+[529] Connection from 10.244.2.1:53512
+fatal: the remote end hung up unexpectedly
+[17] [529] Disconnected (with error)
+[530] Connection from 10.244.2.1:39984
+fatal: the remote end hung up unexpectedly
+[17] [530] Disconnected (with error)
+[531] Connection from 10.244.2.1:39994
+fatal: the remote end hung up unexpectedly
+[17] [531] Disconnected (with error)
+[532] Connection from 10.244.2.1:40002
+fatal: the remote end hung up unexpectedly
+[17] [532] Disconnected (with error)
+[533] Connection from 10.244.2.1:40014
+fatal: the remote end hung up unexpectedly
+[17] [533] Disconnected (with error)
+[534] Connection from 10.244.2.1:40030
+fatal: the remote end hung up unexpectedly
+[17] [534] Disconnected (with error)
+[535] Connection from 10.244.2.1:36438
+fatal: the remote end hung up unexpectedly
+[17] [535] Disconnected (with error)
+[536] Connection from 10.244.2.1:36440
+fatal: the remote end hung up unexpectedly
+[17] [536] Disconnected (with error)
+[537] Connection from 10.244.2.1:36442
+fatal: the remote end hung up unexpectedly
+[17] [537] Disconnected (with error)
+[538] Connection from 10.244.2.1:36448
+fatal: the remote end hung up unexpectedly
+[17] [538] Disconnected (with error)
+[539] Connection from 10.244.2.1:36454
+fatal: the remote end hung up unexpectedly
+[17] [539] Disconnected (with error)
+[540] Connection from 10.244.2.1:33056
+fatal: the remote end hung up unexpectedly
+[17] [540] Disconnected (with error)
+[541] Connection from 10.244.2.1:33058
+fatal: the remote end hung up unexpectedly
+[17] [541] Disconnected (with error)
+[542] Connection from 10.244.2.1:33068
+fatal: the remote end hung up unexpectedly
+[17] [542] Disconnected (with error)
+[543] Connection from 10.244.2.1:33074
+fatal: the remote end hung up unexpectedly
+[17] [543] Disconnected (with error)
+[544] Connection from 10.244.2.1:33088
+fatal: the remote end hung up unexpectedly
+[17] [544] Disconnected (with error)
+[545] Connection from 10.244.2.1:51474
+fatal: the remote end hung up unexpectedly
+[17] [545] Disconnected (with error)
+[546] Connection from 10.244.2.1:51490
+fatal: the remote end hung up unexpectedly
+[17] [546] Disconnected (with error)
+[547] Connection from 10.244.2.1:51506
+fatal: the remote end hung up unexpectedly
+[17] [547] Disconnected (with error)
+[548] Connection from 10.244.2.5:60004
+[548] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[548] Request upload-pack for '/experiments.git'
+[17] [548] Disconnected
+[550] Connection from 10.244.2.1:51512
+fatal: the remote end hung up unexpectedly
+[17] [550] Disconnected (with error)
+[551] Connection from 10.244.2.1:51526
+fatal: the remote end hung up unexpectedly
+[17] [551] Disconnected (with error)
+[552] Connection from 10.244.2.1:36360
+fatal: the remote end hung up unexpectedly
+[17] [552] Disconnected (with error)
+[553] Connection from 10.244.2.1:36370
+fatal: the remote end hung up unexpectedly
+[17] [553] Disconnected (with error)
+[554] Connection from 10.244.2.1:36384
+fatal: the remote end hung up unexpectedly
+[17] [554] Disconnected (with error)
+[555] Connection from 10.244.2.1:36400
+fatal: the remote end hung up unexpectedly
+[17] [555] Disconnected (with error)
+[556] Connection from 10.244.2.1:36404
+fatal: the remote end hung up unexpectedly
+[17] [556] Disconnected (with error)
+[557] Connection from 10.244.2.1:35436
+fatal: the remote end hung up unexpectedly
+[17] [557] Disconnected (with error)
+[558] Connection from 10.244.2.1:35440
+fatal: the remote end hung up unexpectedly
+[17] [558] Disconnected (with error)
+[559] Connection from 10.244.2.1:35456
+fatal: the remote end hung up unexpectedly
+[17] [559] Disconnected (with error)
+[560] Connection from 10.244.2.1:35464
+fatal: the remote end hung up unexpectedly
+[17] [560] Disconnected (with error)
+[561] Connection from 10.244.2.1:35470
+fatal: the remote end hung up unexpectedly
+[17] [561] Disconnected (with error)
