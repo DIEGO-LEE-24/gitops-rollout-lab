@@ -1,0 +1,12 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] verify Service — 준비(Ready)된 파드만 엔드포인트에 들어간다.
+# 그래서 불량판 v2 파드는 요청을 받지 않고, 확인 파드의 /version 응답은 옛 v1 파드에서 온다(이것을 v2 성공으로 세지 않는다).
+apiVersion: v1
+kind: Service
+metadata:
+  name: verify
+  namespace: lab-app
+  labels: { app: verify }
+spec:
+  selector: { app: verify }
+  ports:
+    - { name: http, port: 80, targetPort: http }

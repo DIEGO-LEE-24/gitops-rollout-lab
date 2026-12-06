@@ -1,0 +1,48 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1 검증 서비스 — Argo CD만 관리한다(클러스터 안 git 서버 promote.git으로 반영).
+# 승격은 이 파일의 image 태그 한 줄을 바꾸는 커밋이다(v1 = 정상판 · v2 = /healthz가 항상 503인 불량판).
+# 네임스페이스 · ResourceQuota · ServiceAccount · Role은 Terraform 몫이라 여기 두지 않는다.
+# - progressDeadlineSeconds 30: 새 판이 30초 동안 진척 없으면 Deployment가 ProgressDeadlineExceeded를 단다(rolloutjudge FAILED 근거).
+# - maxUnavailable 0 · maxSurge 1: 새 판이 준비되기 전에는 옛 판 파드를 줄이지 않는다 → 불량판이어도 옛 v1이 계속 응답한다.
+# - imagePullPolicy Never: kind load로 넣은 이미지만 쓴다(레지스트리에서 받지 않음).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: verify
+  namespace: lab-app
+  labels: { app: verify }
+spec:
+  replicas: 2
+  progressDeadlineSeconds: 30
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app: verify }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  template:
+    metadata:
+      labels: { app: verify }
+    spec:
+      serviceAccountName: verify
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: verify
+          image: promote-verify:v1
+          imagePullPolicy: Never
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 32Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }

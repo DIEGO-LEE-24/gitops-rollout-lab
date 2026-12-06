@@ -1,0 +1,41 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] 확인 파드 — 클러스터 안에서 Service 주소로 /version을 부르는 쪽(사용자 자리).
+# Argo CD가 관리하지 않는 시험 도구라 앱과 다른 네임스페이스(p1-probe · 할당량 없음)에 둔다.
+# 이미지는 정상판 verify:v1을 재사용하고, kubectl exec로 같은 실행 파일의 -get 모드를 부른다.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: p1-probe
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prober
+  namespace: p1-probe
+  labels: { app: prober }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: prober }
+  template:
+    metadata:
+      labels: { app: prober }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: prober
+          image: promote-verify:v1
+          imagePullPolicy: Never
+          args: ["-addr", ":8080"]
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 32Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }

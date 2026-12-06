@@ -1,0 +1,107 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1: 실제 판 승격을 GitOps로 — GitHub Actions 일회용 러너에서 끝까지 돌린다.
+# 하는 일: 시험 → kind 노드 1개 + 클러스터 안 git 서버(B1 재사용) → verify 이미지 v1(정상) · v2(불량) 빌드 · kind load
+#          → Terraform 네임스페이스 + ResourceQuota + RBAC · 드리프트 시험(plan 2 → apply → plan 0)
+#          → Argo CD core + Application verify(v1) → v2 승격 커밋 → 실패 판정(rolloutjudge FAILED) → git revert 복구
+#          → 결과 표를 notice 주석 · 작업 요약 칸 · 아티팩트(기록/)로 남김 → 클러스터 삭제.
+# B 워크플로(b-gitops.yml)는 고치지 않는다. 공용 스크립트도 그대로 쓰고 P1 전용은 scripts/p1_*.sh.
+# actions는 b-gitops.yml과 같은 커밋 SHA(v7)로 고정. 도구는 체크섬 확인 뒤 설치. 비밀값 없음 · 저장소 쓰기 권한 없음.
+name: p1-gitops-promote
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - lab/p1-gitops-promote
+      - main
+    paths:
+      - "promote/**"
+      - "scripts/p1_*.sh"
+      - "scripts/lib.sh"
+      - "scripts/b1_cluster_up.sh"
+      - "gitops/terraform/**"
+      - "gitops/cluster/**"
+      - "rolloutjudge/**"
+      - ".github/workflows/p1-promote.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p1-promote-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KIND_VERSION: v0.33.0
+  KUBECTL_VERSION: v1.37.0
+  TERRAFORM_VERSION: 1.17.3
+
+jobs:
+  p1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: promote/app/go.mod
+
+      - name: 시험(rolloutjudge · verify 서비스)
+        run: |
+          bash run-tests.sh
+          (cd promote/app && go vet ./... && go test -count=1 ./...)
+
+      - name: 도구 설치(kind · kubectl · terraform · 체크섬 확인)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLo kind "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          curl -fsSLo kind.sha256sum "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64.sha256sum"
+          echo "$(cut -d' ' -f1 kind.sha256sum)  kind" | sha256sum -c -
+          curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          curl -fsSLo kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          curl -fsSLo tf.zip "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -fsSLo tf.sums "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_SHA256SUMS"
+          echo "$(grep "_linux_amd64.zip" tf.sums | cut -d' ' -f1)  tf.zip" | sha256sum -c -
+          unzip -q tf.zip terraform
+          install -m 0755 kind kubectl terraform "$HOME/bin/"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: B0 점검
+        run: bash scripts/b0_preflight.sh
+
+      - name: B1 kind 클러스터 + 클러스터 안 git 서버
+        run: bash scripts/b1_cluster_up.sh
+
+      - name: P1-1 verify 이미지 v1 · v2 빌드 + kind load
+        run: bash scripts/p1_images.sh
+
+      - name: P1-2 Terraform 네임스페이스 · ResourceQuota · RBAC + 드리프트 시험
+        run: bash scripts/p1_terraform.sh
+
+      - name: P1-3 Argo CD core + Application verify(v1)
+        run: bash scripts/p1_argocd.sh
+
+      - name: P1-4 v2 승격 → 실패 판정 → git revert 복구
+        run: bash scripts/p1_promote.sh
+
+      - name: 요약(작업 요약 칸)
+        if: always()
+        run: bash scripts/p1_summary.sh
+
+      - name: 실패 진단(주석)
+        if: failure()
+        run: bash scripts/p1_diag.sh
+
+      - name: 기록 올리기
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: p1-promote-records-${{ github.run_id }}
+          path: 기록/
+          retention-days: 30
+
+      - name: 클러스터 삭제
+        if: always()
+        run: kind delete cluster --name rollout-lab || true
