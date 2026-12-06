@@ -1,0 +1,13 @@
+NAME                                     AGE
+resourceflavor.kueue.x-k8s.io/fake-gpu   92s
+
+NAME                                 COHORT     STRATEGY         PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+clusterqueue.kueue.x-k8s.io/team-a   gpu-pool   BestEffortFIFO   1                   1                    True     Ready
+clusterqueue.kueue.x-k8s.io/team-b   gpu-pool   BestEffortFIFO   0                   1                    True     Ready
+
+NAMESPACE        NAME                            CLUSTERQUEUE   PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+exp-kq-borrow    localqueue.kueue.x-k8s.io/gpu   team-a         1                   1                    True     Ready
+exp-kq-reclaim   localqueue.kueue.x-k8s.io/gpu   team-b         0                   1                    True     Ready
+exp-kq-team-a    localqueue.kueue.x-k8s.io/gpu   team-a         0                   0                    True     Ready
+exp-kq-team-b    localqueue.kueue.x-k8s.io/gpu   team-b         0                   0                    True     Ready
+exp-kq-urgent    localqueue.kueue.x-k8s.io/gpu   team-a         0                   0                    True     Ready

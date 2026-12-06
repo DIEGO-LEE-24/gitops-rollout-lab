@@ -1,0 +1,13 @@
+시각 2026-12-06T21:15:03Z · 측정 2(에이전트 30개 한 번에 착수)
+30
+21:15:03.432Z 시작 · terraform apply 3.8초(Apply complete! Resources: 180 added, 0 changed, 0 destroyed.) · push 0.7초 → 3157f7a
+21:15:19.285Z Application 30개 모두 생성(push +11.4초)
+21:15:20.383Z 30개 모두 동기화(push +12.5초)
+21:15:20.388Z 30개 모두 Healthy(push +12.5초)
+서버 시각: 첫 Application 생성 2026-12-06T21:15:08Z · 마지막 동기화 완료 2026-12-06T21:15:18Z · 마지막 Deployment Available 2026-12-06T21:15:19Z
+Ready 파드 30/30 · 재시작 합계 0 · Running 아닌 파드 0 · 동기화 재시도 합계 0 · 노드 분포 p6-launch-worker×30
+::notice title=P6 규모 30개::terraform apply 3.8초(Apply complete! Resources: 180 added, 0 changed, 0 destroyed.) · push→Application 30개 생성 11.4초 · →모두 동기화 12.5초 · →모두 Healthy 12.5초 · 합계(동기화 · Healthy 모두) 17.0초 · Ready 30/30 · 재시작 0 · 동기화 재시도 0 · 실패 없음
+::notice title=P6 수작업 대비 규모::Terraform이 만든 자원 180개 + Argo CD Application 30개(각 Deployment 1개) → 손으로 하면 kubectl 생성 명령 210개 · 자동화 경로는 git push 1번 + terraform apply 1번
+배치(exp-* 파드): GPU 요청 없음 34개 중 GPU 노드 0개 · GPU 요청 파드 GPU 노드 1개 · 다른 노드 0개 · 미배치 1개
+GPU 노드의 모든 파드: exp-gpu-finetune/train-nft4q kube-system/kindnet-4ht9j kube-system/kube-proxy-xpd5b 
+::notice title=P6 가드레일 배치::GPU를 요청하지 않은 exp-* 파드 34개 중 GPU 노드에 놓인 것 0개 · GPU 요청 파드는 GPU 노드 1개 · 다른 노드 0개 · 미배치 1개 · GPU 노드의 전체 파드 exp-gpu-finetune/train-nft4q kube-system/kindnet-4ht9j kube-system/kube-proxy-xpd5b 

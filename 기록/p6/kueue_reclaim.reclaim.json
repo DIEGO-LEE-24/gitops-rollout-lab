@@ -1,0 +1,147 @@
+{
+  "apiVersion": "kueue.x-k8s.io/v1beta2",
+  "kind": "Workload",
+  "metadata": {
+    "creationTimestamp": "2026-12-06T21:19:30Z",
+    "finalizers": [
+      "kueue.x-k8s.io/resource-in-use"
+    ],
+    "generation": 1,
+    "labels": {
+      "kueue.x-k8s.io/job-uid": "b3f08bf9-bc9d-4d87-ab92-16253d94d0ef"
+    },
+    "name": "job-reclaim-20983",
+    "namespace": "exp-kq-reclaim",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "reclaim",
+        "uid": "b3f08bf9-bc9d-4d87-ab92-16253d94d0ef"
+      }
+    ],
+    "resourceVersion": "4731",
+    "uid": "c468e84a-9a15-4351-9340-33f5b6772829"
+  },
+  "spec": {
+    "active": true,
+    "podSets": [
+      {
+        "count": 1,
+        "name": "main",
+        "template": {
+          "metadata": {
+            "labels": {
+              "batch.kubernetes.io/job-name": "reclaim",
+              "lab/gpu": "true",
+              "lab/type": "training"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "args": [
+                  "trap 'echo \"SIGTERM $(date -u +%T)\"; exit 143' TERM\necho \"start $(date -u +%T) node $NODE_NAME\"\ni=0\nwhile [ $i -lt 600 ]; do sleep 1; i=$((i + 1)); done\necho \"done $(date -u +%T)\"\n"
+                ],
+                "command": [
+                  "sh",
+                  "-c"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  }
+                ],
+                "image": "busybox:1.37.0",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "train",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "64Mi",
+                    "nvidia.com/gpu": "2"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "32Mi",
+                    "nvidia.com/gpu": "2"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Never",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "serviceAccount": "runner",
+            "serviceAccountName": "runner",
+            "terminationGracePeriodSeconds": 5
+          }
+        },
+        "topologyRequest": {
+          "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+        }
+      }
+    ],
+    "priority": 0,
+    "queueName": "gpu"
+  },
+  "status": {
+    "admission": {
+      "clusterQueue": "team-b",
+      "podSetAssignments": [
+        {
+          "count": 1,
+          "flavors": {
+            "cpu": "fake-gpu",
+            "memory": "fake-gpu",
+            "nvidia.com/gpu": "fake-gpu"
+          },
+          "name": "main",
+          "resourceUsage": {
+            "cpu": "100m",
+            "memory": "32Mi",
+            "nvidia.com/gpu": "2"
+          }
+        }
+      ]
+    },
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-06T21:19:31Z",
+        "message": "Quota reserved in ClusterQueue team-b",
+        "observedGeneration": 1,
+        "reason": "QuotaReserved",
+        "status": "True",
+        "type": "QuotaReserved"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T21:19:31Z",
+        "message": "The workload is admitted",
+        "observedGeneration": 1,
+        "reason": "Admitted",
+        "status": "True",
+        "type": "Admitted"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T21:19:32Z",
+        "message": "All pods reached readiness and the workload is running",
+        "observedGeneration": 1,
+        "reason": "Started",
+        "status": "True",
+        "type": "PodsReady"
+      }
+    ]
+  }
+}
