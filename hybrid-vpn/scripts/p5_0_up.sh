@@ -9,6 +9,9 @@ docker network create --driver bridge --subnet "$ONPREM_NET" --gateway 10.10.0.1
 	-o com.docker.network.bridge.name=br-p5onprem p5-onprem >/dev/null
 docker network create --driver bridge --subnet "$WAN_NET" --gateway 203.0.113.1 \
 	-o com.docker.network.bridge.name=br-p5wan p5-wan >/dev/null
+# WAN 구간에는 터널(UDP 51820)과 ARP만 지나게 한다: 러너 쪽 WAN 브리지의 IPv6(링크 로컬 RS 등)를 끈다.
+sudo sysctl -qw net.ipv6.conf.br-p5wan.disable_ipv6=1 || true
+kv wan_bridge_disable_ipv6 "$(cat /proc/sys/net/ipv6/conf/br-p5wan/disable_ipv6 2>/dev/null || echo '?')"
 # 클라우드 망: 동적 배정은 .0/25 안에서만(kind 노드) → 게이트웨이 .200은 고정 주소로 겹치지 않음
 docker network create --driver bridge --subnet "$KIND_NET" --ip-range "$KIND_RANGE" --gateway 172.30.0.1 \
 	-o com.docker.network.bridge.name=br-p5cloud p5-cloud >/dev/null
@@ -40,6 +43,7 @@ kv pub_cloud "$(cat "$KEYS/cloud/public.key")"
 # 4) 게이트웨이. 망 둘에 붙인 뒤 시작해야 entry가 두 인터페이스를 본다.
 docker create --name "$GW_ONPREM" --hostname gw-onprem --cap-add NET_ADMIN \
 	--sysctl net.ipv4.ip_forward=1 \
+	--sysctl net.ipv6.conf.all.disable_ipv6=1 --sysctl net.ipv6.conf.default.disable_ipv6=1 \
 	--network p5-onprem --ip "$ONPREM_GW" -v "$KEYS/onprem:/keys:ro" \
 	-e ROLE=onprem -e WG_ADDR="$WG_ONPREM/24" -e WG_PORT="$WG_PORT" -e WG_MTU="$WG_MTU" -e KEEPALIVE=5 \
 	-e PEER_ENDPOINT="$WAN_CLOUD:$WG_PORT" -e PEER_ALLOWED="$KIND_NET,$POD_NET,$WG_CLOUD/32" \
@@ -50,6 +54,7 @@ docker network connect --ip "$WAN_ONPREM" p5-wan "$GW_ONPREM"
 
 docker create --name "$GW_CLOUD" --hostname gw-cloud --cap-add NET_ADMIN \
 	--sysctl net.ipv4.ip_forward=1 \
+	--sysctl net.ipv6.conf.all.disable_ipv6=1 --sysctl net.ipv6.conf.default.disable_ipv6=1 \
 	--network p5-cloud --ip "$CLOUD_GW" -v "$KEYS/cloud:/keys:ro" \
 	-e ROLE=cloud -e WG_ADDR="$WG_CLOUD/24" -e WG_PORT="$WG_PORT" -e WG_MTU="$WG_MTU" -e KEEPALIVE=5 \
 	-e PEER_ENDPOINT="$WAN_ONPREM:$WG_PORT" -e PEER_ALLOWED="$ONPREM_NET,$WG_ONPREM/32" \

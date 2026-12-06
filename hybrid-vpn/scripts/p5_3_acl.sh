@@ -37,5 +37,5 @@ for k in a1_rc a1_out a2_rc a2_out a3_rc a3_out a4_src a4_rc a4_out allow0 allow
 [ "$a4_rc" != 0 ] || fail s3-a4 "클라우드 대역 밖 출발지가 허용됨 $a4_out"
 note s3_allowed "A1 클라우드 파드 → $SVC_IP:$SVC_PORT rc=$a1_rc $a1_out · A3(대조군) 온프레미스 LAN → :$ADMIN_PORT rc=$a3_rc $a3_out"
 note s3_denied "A2 클라우드 파드 → :$ADMIN_PORT rc=$a2_rc 「$a2_out」 · A4 gw-cloud($a4_src) → :$SVC_PORT rc=$a4_rc 「$a4_out」"
-note s3_counters "허용 규칙 $allow0 → $allow1(+$((allow1 - allow0)) · 준비 상태 점검 2초 간격 포함) · 거부 규칙 $deny0 → $deny1(+$((deny1 - deny0)))"
+note s3_counters "규칙 카운터(시험 앞 → 뒤 · 누적 패킷) 허용 $allow0 → $allow1(+$((allow1 - allow0))) · 거부 $deny0 → $deny1(+$((deny1 - deny0)))"
 kv s3_end "$(now)"

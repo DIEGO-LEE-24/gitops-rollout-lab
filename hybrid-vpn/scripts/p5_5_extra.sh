@@ -64,11 +64,13 @@ for k in d_code d_size d_time d_hdr d_sum u_code u_size u_time u_hdr u_sum rx0 t
 
 mtu=$(dx "$GW_CLOUD" cat /sys/class/net/wg0/mtu)
 try dx "$GW_CLOUD" ping -c 2 -W 1 -M do -s 1392 "$WG_ONPREM"
+printf 'rc=%s\n%s\n' "$RC" "$RC_OUT" >"$OUT/s5b_ping_df_1392.txt"
 p_ok_rc=$RC
-p_ok=$(printf '%s' "$RC_OUT" | grep -E 'packets transmitted' | head -1)
+p_ok=$(printf '%s' "$RC_OUT" | grep -E 'packets transmitted' | head -1 || true)
 try dx "$GW_CLOUD" ping -c 1 -W 1 -M do -s 1393 "$WG_ONPREM"
+printf 'rc=%s\n%s\n' "$RC" "$RC_OUT" >"$OUT/s5b_ping_df_1393.txt"
 p_big_rc=$RC
-p_big=$(printf '%s' "$RC_OUT" | grep -iE 'too long|mtu|transmitted' | head -1)
+p_big=$({ printf '%s\n' "$RC_OUT" | grep -iE 'too long|mtu' || printf '%s\n' "$RC_OUT" | grep -E 'transmitted'; } | head -1 || true)
 for k in mtu p_ok_rc p_ok p_big_rc p_big; do kv "s5b_$k" "${!k}"; done
 [ "$mtu" = "$WG_MTU" ] || fail s5b-mtu "wg0 MTU $mtu"
 [ "$p_ok_rc" = 0 ] || fail s5b-ping "1392바이트(DF) ping 실패: $p_ok"
