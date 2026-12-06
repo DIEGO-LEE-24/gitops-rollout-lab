@@ -1,0 +1,8 @@
+# Kueue 시나리오 실험. queue: team-b → Terraform이 LocalQueue gpu(→ ClusterQueue team-b)를 만든다.
+# 네임스페이스 할당량 GPU 4는 cohort 전체(가짜 GPU 4)와 같다 — 동시에 몇 개를 돌릴지는 Kueue가 정한다.
+type: training
+gpu: 4
+cpu: "2"
+memory: 512Mi
+pods: 6
+queue: team-b

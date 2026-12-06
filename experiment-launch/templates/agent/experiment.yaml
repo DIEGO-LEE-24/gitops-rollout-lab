@@ -1,0 +1,7 @@
+# 「에이전트」 실험 틀 — p6_gen_agents.sh가 이 폴더를 agent-01 … agent-NN으로 복사한다(내용은 그대로).
+# 에이전트마다 네임스페이스 exp-agent-NN · 작은 할당량(GPU 0)을 Terraform이 만들고, Deployment 1개를 Argo CD가 배포한다.
+type: agent
+gpu: 0
+cpu: 100m
+memory: 64Mi
+pods: 2

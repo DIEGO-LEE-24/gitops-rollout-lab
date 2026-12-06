@@ -1,0 +1,7 @@
+# 실험 명세 한 장 — Terraform(네임스페이스 · 할당량 · 권한)과 Argo CD ApplicationSet(files 생성기)이 같이 읽는다.
+# type: training(Job) | agent(Deployment) · gpu: requests.nvidia.com/gpu 할당량 · cpu · memory: 요청 · 한도 합계 할당량 · pods: 파드 수 할당량
+type: training
+gpu: 0
+cpu: "1"
+memory: 512Mi
+pods: 4

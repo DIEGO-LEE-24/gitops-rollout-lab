@@ -1,0 +1,31 @@
+# GPU 5개 요청(할당량 4 초과). nodeSelector · toleration은 정상이라 막는 것은 할당량뿐이다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train
+  labels:
+    lab/type: training
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        lab/type: training
+        lab/gpu: "true"
+    spec:
+      restartPolicy: Never
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: train
+          image: busybox:1.37.0
+          command: ["sh", "-c", "echo should-not-run"]
+          resources:
+            requests: { cpu: 100m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 64Mi, nvidia.com/gpu: "5" }

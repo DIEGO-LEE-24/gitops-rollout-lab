@@ -1,0 +1,14 @@
+# P6 일회용 kind 클러스터 — control-plane 1 + worker 2.
+# worker2를 「GPU 노드」로 쓴다: 스크립트(p6_cluster.sh)가 라벨 · taint(nvidia.com/gpu=present:NoSchedule)를 붙이고
+# 노드 status에 가짜 확장 자원 nvidia.com/gpu: 4를 써 넣는다. 실제 GPU · NVIDIA device plugin은 없다.
+# 노드 이미지는 gitops/cluster/kind-config.yaml과 같은 kind v0.33.0 기본 이미지(digest 고정).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: p6-launch
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5

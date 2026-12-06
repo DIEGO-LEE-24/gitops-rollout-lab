@@ -1,0 +1,71 @@
+# P6 실행 기록 요약 (GitHub Actions · p6-experiment-launch · run 47676109755 · 커밋 bc0d25f)
+# 실행 주소: https://github.com/DIEGO-LEE-24/gitops-rollout-lab/actions/runs/47676109755
+# 시각(Actions API runs): 2026-12-06T16:56:58Z ~ 17:02:04Z (KST 12-07 01:56 ~ 02:02) · 결론 success · runs-on ubuntu-24.04
+# 출처: 기록 가지 ci-records/p6-47676109755-1의 기록/p6/(results.env · summary.md · p6_*.log · *.json · diag/)와 공개 API runs/47676109755 1회 조회(결론 · 시각).
+# GPU는 가짜다: GPU 노드 status에 써 넣은 확장 자원 nvidia.com/gpu 4(device plugin · 실제 GPU 없음). 스케줄러 · ResourceQuota · Kueue의 개수 계산만 실제.
+
+단계 시작 시각(각 스크립트 기록의 첫 줄 · 모두 success)
+  P6-1 kind · GPU 노드 16:57:07Z · P6-2 Argo CD + ApplicationSet 16:58:15Z · P6-3 측정 1 16:58:51Z · P6-4 가드레일 16:59:18Z
+  P6-5 측정 2 16:59:21Z · P6-6 폴더 삭제 · 드리프트 16:59:43Z · P6-7 Kueue 17:00:01Z · 기록 가지 커밋 17:01:56Z
+  steps.txt: static=success cluster=success bootstrap=success launch=success guard=success scale=success cleanup=success kueue=success
+
+준비
+  kind control-plane 1 + worker 2 생성 43.8초 · p6-launch-worker2 nvidia.com/gpu capacity/allocatable 4/4(15초 뒤 다시 읽음)
+  Argo CD v3.6.4 core-install(ApplicationSet 컨트롤러 포함) · busybox:1.37.0을 두 worker에 미리 받음
+  초기 실험 cpu-baseline: terraform apply 1.1초(6 added) · push→동기화 2.1초 · Job 완료까지 11.9초
+
+측정 1 새 실험 착수(커밋 뒤 terraform apply 시작 → Job 완료 · 관찰 시각 0.5초 간격 · 서버 시각 1초 단위)
+  실험          terraform apply  push  push→Application  push→동기화  동기화→Job 완료  합계   서버 PodScheduled→완료  서버 컨테이너  노드                 할당량 GPU 사용 최대
+  gpu-finetune  1.2초(6 added)   0.7   0.7               0.8          13.1             15.7초  13초                    10초           p6-launch-worker2×1  2/4
+  cpu-sweep     1.2초(6 added)   0.7   0.8               0.9          8.1              10.9초  8초                     5초            p6-launch-worker×3   0
+  gpu-finetune 실행 중 GPU 노드 describe: Allocated nvidia.com/gpu 2 (기록/p6/exp-gpu-finetune.gpu_node.txt)
+  실험 하나당 Terraform 자원 6 + Argo CD 자원(Job) 1 → 손으로 하면 kubectl 생성 7 + 완료 확인 1 = 명령 8개(시간은 재지 않음)
+
+측정 2 에이전트 30개(네임스페이스 30 · Deployment 30) 한 커밋 · 한 번의 push
+  terraform apply 4.0초(Resources: 180 added) · push 0.7초
+  push → Application 30개 생성 11.5초 · 30개 동기화(Succeeded) 13.9초 · 30개 Healthy 13.9초 · terraform 시작부터 18.7초
+  서버: 첫 Application 생성 16:59:26Z · 마지막 동기화 완료 16:59:39Z · 마지막 Deployment Available 16:59:39Z
+  Ready 30/30 · Healthy 아님 0 · 동기화 재시도 0 · 재시작 0 · Running 아닌 파드 0 · 노드 p6-launch-worker×30
+  손으로 하면 kubectl 생성 명령 210개(180 + 30)
+
+측정 3 가드레일
+  GPU 5개 요청(할당량 4): Job/train: Error creating: pods "train-9zqnh" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+    파드 0개 · 할당량 사용/한도 0/4 · Argo CD Synced/Progressing
+  toleration 없는 GPU Job: Pod/train-2d9xd: 0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+    Pending · nodeName 없음 · Argo CD Synced/Progressing
+  배치: GPU 요청 없는 exp-* 파드 34개 중 GPU 노드 0 · GPU 노드의 파드 = exp-gpu-finetune/train-qntzg · kube-system/kindnet-p5j98 · kube-system/kube-proxy-mwwrm
+  폴더 삭제(gpu-finetune): push → Job 삭제 0.8초 · Application 삭제 0.8초 → terraform apply 8.4초(0 added, 0 changed, 6 destroyed)
+    → Error from server (NotFound): namespaces "exp-gpu-finetune" not found · Application 35 → 34
+
+측정 4 할당량 드리프트
+  16:59:55Z kubectl로 exp-cpu-baseline requests.nvidia.com/gpu 0 → 2 → plan -detailed-exitcode 0 → 2 → apply 뒤 0 · 차이 ~ "requests.nvidia.com/gpu" = "0" -> "2" · 되돌린 값 0
+
+측정 5 Kueue GPU 경합(Kueue v0.20.9 · manifests.yaml SHA-256 41d05d71…84b6 확인 · 설치 19.7초)
+  구성: ResourceFlavor fake-gpu(GPU 노드 nodeSelector · toleration 주입) · ClusterQueue team-a · team-b(cohort gpu-pool · GPU 명목 2씩 · reclaimWithinCohort Any · withinClusterQueue LowerPriority)
+        · WorkloadPriorityClass urgent(1000) · LocalQueue gpu는 Terraform(kubernetes_manifest)
+  Job 제출: 실험 폴더 커밋 → terraform apply → push → ApplicationSet → Argo CD(kubectl로 Job을 직접 만들지 않음)
+  경합(GPU 2개짜리 Job 6개 · 1초×10회 · push 17:00:25.9Z · Workload 생성 17:00:26Z)
+    회차  Job      대기(서버 Workload 생성→Admitted)  push→Admitted(관찰)  실행(서버)
+    1     a2 · b1  0초 · 0초                          1.7초                13초 · 13초
+    2     a1 · b3  14초 · 14초                        15.0초               13초 · 13초
+    3     a3 · b2  28초 · 28초                        29.0초               13초 · 13초
+    같은 회차의 두 Job은 같은 조회에서 함께 보임(순서 구분 못 함) · 모두 p6-launch-worker2
+    전체 소요 서버 41초(17:00:26Z → 17:01:07Z) · 관찰 42.0초 · GPU 사용 최대 Kueue 4/4(team-a 2 · team-b 2 · 빌림 0) · 노드 Running 4/4
+    Kueue가 붙인 배치 조건: nodeSelector {"nvidia.com/gpu.present":"true"} · toleration [{"effect":"NoSchedule","key":"nvidia.com/gpu","operator":"Exists"}]
+  빌리기: push 17:01:14.1Z → long-1 · long-2 push+1.5초 Admitted · team-a=4(빌림 2) team-b=0(빌림 0)
+  되찾기: push 17:01:21.4Z(team-b reclaim) → exp-kq-borrow/long-2(job-long-2-36be5) Preempted True · InCohortReclamation · 17:01:21Z
+    메시지: Preempted to accommodate a workload (UID: 7d795808-4ec4-4685-9614-0a9bddd85755, JobUID: 74ef6de2-2133-4fab-89c6-28db9f0e6acf) due to reclamation within the cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a
+    reclaim 생성 17:01:21Z → Admitted 17:01:23Z(2초) · 관찰 push+2.1초 · 뒤 team-a=2(빌림 0) team-b=2(빌림 0)
+  우선순위: push 17:01:29.5Z(team-a urgent 1000) → exp-kq-borrow/long-1(job-long-1-c7d9d · 우선순위 0) Preempted True · InClusterQueue · 17:01:29Z
+    메시지: Preempted to accommodate a workload (UID: f21e2ddf-19df-4ad3-bfe8-012f2b81703b, JobUID: c83e7732-ef1c-4e00-9f2f-9570c86a6e92) due to prioritization in the ClusterQueue; preemptor path: /gpu-pool/team-a; preemptee path: /gpu-pool/team-a
+    urgent 생성 17:01:29Z → Admitted 17:01:31Z(2초) · 관찰 push+2.1초 · 이벤트 job/long-1 Deleted pod · pod Killing · Suspended
+    urgent 완료 관찰 17:01:49.2Z → long-2 다시 Admitted 17:01:50.6Z(두 번째 허용 · 새 파드 long-2-8zrs2) · 2초 뒤 team-a=2 team-b=2
+
+같은 브랜치의 앞선 실행(같은 측정 포함 · 기록 가지의 steps.txt 기준 job=success · 공개 API로는 확인하지 않음)
+  run 47674253811(커밋 b9389bb · Kueue 없음 · ci-records/p6-47674253811-1): gpu-finetune 합계 15.3초 · cpu-sweep 10.3초 · 30개 Healthy push+12.8초
+  run 47675381382(커밋 f3cf591 · Kueue 첫 실행 · ci-records/p6-47675381382-1): gpu-finetune 14.7초 · cpu-sweep 9.7초 · 30개 Healthy push+14.1초
+    이 실행에서는 30개 루프가 Healthy에서 멈춰 「모두 동기화」 값이 비었고, Kueue 허용 순서를 회차로 묶지 않았다 → bc0d25f에서 기록 방식만 고침
+
+한계
+  가짜 GPU(장치 없음) · kind 1개 · busybox 대역 · 이미지 미리 받음 · 로컬 Terraform state · webhook 대신 refresh 주석 · 1회 실행 값.
+  관찰 시각은 조회 루프 기준이라 실제 전환보다 늦을 수 있다. NetworkPolicy는 쓰지 않았다. 할당량 초과 실험은 Argo CD에서 실패로 보이지 않는다(이벤트로 확인).

@@ -1,0 +1,49 @@
+# P6 ApplicationSet "experiments" — experiments.git의 experiments/<이름>/experiment.yaml 하나당 Application 하나.
+# 같은 experiment.yaml을 Terraform(네임스페이스 · 할당량 · 권한)도 읽는다(terraform/main.tf). 실험 목록은 이 폴더 구조 하나뿐이다.
+# Application은 experiments/<이름>/manifests/를 exp-<이름> 네임스페이스에 배포한다(네임스페이스는 만들지 않음).
+# 폴더를 지우면 Application이 지워지고, finalizer 때문에 Argo CD가 배포한 Job · Deployment도 같이 지운다.
+# Git webhook 대신 push 직후 application-set-refresh 주석으로 즉시 다시 읽게 한다(scripts/p6_lib.sh). 30초 주기 조회는 예비.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: experiments
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        revision: main
+        requeueAfterSeconds: 30
+        files:
+          - path: "experiments/*/experiment.yaml"
+  template:
+    metadata:
+      name: "exp-{{.path.basename}}"
+      labels:
+        lab/experiment: "{{.path.basename}}"
+        lab/type: "{{.type}}"
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+    spec:
+      project: experiments
+      source:
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+        path: "{{.path.path}}/manifests"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "exp-{{.path.basename}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=false
+        retry:
+          limit: 5
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m

@@ -1,0 +1,43 @@
+# Kueue가 관리하는 GPU Job — 라벨 kueue.x-k8s.io/queue-name: gpu(이 네임스페이스의 LocalQueue). 만들 때 Kueue가 suspend하고,
+# 할당량이 나면 ResourceFlavor fake-gpu의 nodeSelector · toleration을 붙여 풀어 준다(매니페스트에는 둘 다 없다).
+# GPU 2개 = 가짜 확장 자원(장치 없음). SIGTERM(선점)을 받으면 1초 안에 끝난다.
+# 우선순위 시나리오: 자리가 다 찬 상태에서 team-a에 urgent(1000) Job → team-a의 우선순위 0 워크로드가 선점돼야 한다
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: urgent
+  labels:
+    lab/type: training
+    kueue.x-k8s.io/queue-name: gpu
+    kueue.x-k8s.io/priority-class: urgent
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      labels:
+        lab/type: training
+        lab/gpu: "true"
+    spec:
+      restartPolicy: Never
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: train
+          image: busybox:1.37.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 15 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef: { fieldPath: spec.nodeName }
+          resources:
+            requests: { cpu: 100m, memory: 32Mi, nvidia.com/gpu: "2" }
+            limits: { cpu: 500m, memory: 64Mi, nvidia.com/gpu: "2" }

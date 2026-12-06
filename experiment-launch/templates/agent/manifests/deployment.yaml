@@ -1,0 +1,40 @@
+# 「에이전트」 대역 — busybox httpd가 /healthz에 답하는 작은 상주 프로세스(실제 AI 에이전트가 아님).
+# 준비(Ready) 판정은 readinessProbe(HTTP 200). 에이전트 이름은 네임스페이스에서 받는다(파일 내용은 모든 에이전트가 같다).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+  labels:
+    lab/type: agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent
+  template:
+    metadata:
+      labels:
+        app: agent
+        lab/type: agent
+        lab/gpu: "false"
+    spec:
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      containers:
+        - name: agent
+          image: busybox:1.37.0
+          command: ["sh", "-c"]
+          args:
+            - mkdir -p /www && echo "ok $AGENT" > /www/healthz && exec httpd -f -p 8080 -h /www
+          env:
+            - name: AGENT
+              valueFrom:
+                fieldRef: { fieldPath: metadata.namespace }
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 50m, memory: 32Mi }
