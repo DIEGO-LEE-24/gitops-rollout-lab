@@ -1,0 +1,3 @@
+error: context "kind-p4-search" does not exist
+
+aws: [ERROR]: Partial credentials found in env, missing: AWS_SECRET_ACCESS_KEY
