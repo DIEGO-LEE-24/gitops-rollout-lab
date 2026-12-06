@@ -1,0 +1,52 @@
+grep: /home/runner/work/gitops-rollout-lab/gitops-rollout-lab/기록/p5_ci_47674757269/results.env: No such file or directory
+Creating cluster "p5-cloud" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+WARNING: Overriding docker network due to KIND_EXPERIMENTAL_DOCKER_NETWORK
+WARNING: Here be dragons! This is not supported currently.
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 16s 💚
+Set kubectl context to "kind-p5-cloud"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-p5-cloud
+
+Have a nice day! 👋
+Image: "p5-net:ci" with ID "sha256:6d91fa38a41cdfe71a65e9b20ad8a79f65d4a35bc45716ec7ff51b91aac58f5d" not yet present on node "p5-cloud-control-plane", loading...
+::notice title=P5 node::kind v0.33.0 · 노드 p5-cloud-control-plane 172.30.0.2 · kubelet v1.37.0
+::notice title=P5 gateways::p5-gw-onprem LAN 10.10.0.2 · WAN 203.0.113.10 · wg0 10.99.0.1 / p5-gw-cloud 클라우드 172.30.0.200 · WAN 203.0.113.20 · wg0 10.99.0.2 · UDP 51820 · MTU 1420 · keepalive 5s
+deployment.apps/cloud-api created
+service/cloud-api created
+deployment.apps/onprem-dependent created
+pod/toolbox created
+Waiting for deployment "cloud-api" rollout to finish: 0 of 1 updated replicas are available...
+deployment "cloud-api" successfully rolled out
+pod/toolbox condition met
+deployment "onprem-dependent" successfully rolled out
+::notice title=P5 setup::터널 양방향 확인까지 154ms · 핸드셰이크 3초 전 · onprem-dependent Ready
+::notice title=P5 s1_cloud_to_onprem::toolbox 파드 → 10.10.0.10:8080 rc=0 · 응답 「onprem-svc m=cloud-to-onprem client=172.30.0.2:44898」
+::notice title=P5 s1_onprem_to_cloud::onprem-client 10.10.0.20 → 172.30.0.2:30080 rc=0 · 응답 「cloud-api m=onprem-to-cloud client=10.244.0.1:65149」
+::notice title=P5 s1_paths::클라우드→온프레미스 홉 [10.244.0.1 172.30.0.200 10.99.0.1] · 온프레미스→클라우드 홉 [10.10.0.2 10.99.0.2 172.30.0.2] · pmtu 1420
+p5gw[onprem] 16:44:17 wg0 down
+p5gw[cloud] 16:44:17 wg0 down
+::notice title=P5 s1_tunnel_down::양쪽 wg0 삭제 뒤 클라우드→온프레미스 rc=7 「curl: (7) Failed to connect to 10.10.0.10:8080 after 0 ms: Could not connect to server」 · 온프레미스→클라우드 rc=7 「curl: (7) Failed to connect to 172.30.0.2:30080 after 0 ms: Could not connect to server」 · 경로 조회 gw-onprem 「RTNETLINK answers: Host is unreachable」 · gw-cloud 「RTNETLINK answers: Host is unreachable」
+p5gw[onprem] 16:44:17 wg0 up (10.99.0.1/24 mtu 1420 peer 203.0.113.20:51820)
+p5gw[cloud] 16:44:17 wg0 up (10.99.0.2/24 mtu 1420 peer 203.0.113.10:51820)
+::notice title=P5 s1_tunnel_up::wg0 다시 만든 뒤 양방향 성공까지 271ms(0.5초 간격 확인) · onprem-dependent 다시 Ready
+::notice title=P5 s2_wan::WAN(eth0) 패킷 41개 = UDP 51820 40개 + 그 밖의 IPv4 0개 + ARP 0개 + IPv6 1개 · 표지 0회 · UDP 길이 상위 [96×30, 240×4, 192×2, 176×2, 144×2]
+::notice title=P5 s2_lan::LAN(eth1 · tcp 8080/30080) 패킷 40개 · 표지 4회 · 터널을 지난 SYN의 MSS [1380×4, 1460×4]
+::error title=P5 p5_3_acl.sh line 30::rc=141 allow1=$(nft_counter "$GW_ONPREM" cloud-to-svc-allow)
+::error title=P5 debug results::ERR p5_3_acl.sh:30 rc=141 cmd=allow1=$(nft_counter "$GW_ONPREM" cloud-to-svc-allow)
+::error title=P5 debug steps::::notice title=P5 s1_onprem_to_cloud::onprem-client 10.10.0.20 → 172.30.0.2:30080 rc=0 · 응답 「cloud-api m=onprem-to-cloud client=10.244.0.1:65149」 ::notice title=P5 s1_paths::클라우드→온프레미스 홉 [10.244.0.1 172.30.0.200 10.99.0.1] · 온프레미스→클라우드 홉 [10.10.0.2 10.99.0.2 172.30.0.2] · pmtu 1420 p5gw[onprem] 16:44:17 wg0 down p5gw[cloud] 16:44:17 wg0 down ::notice title=P5 s1_tunnel_down::양쪽 wg0 삭제 뒤 클라우드→온프레미스 rc=7 「curl: (7) Failed to connect to 10.10.0.10:8080 after 0 ms: Could not connect to server」 · 온프레미 p5gw[onprem] 16:44:17 wg0 up (10.99.0.1/24 mtu 1420 peer 203.0.113.20:51820) p5gw[cloud] 16:44:17 wg0 up (10.99.0.2/24 mtu 1420 peer 203.0.113.10:51820) ::notice title=P5 s1_tunnel_up::wg0 다시 만든 뒤 양방향 성공까지 271ms(0.5초 간격 확인) · onprem-dependent 다시 Ready ::notice title=P5 s2_wan::WAN(eth0) 패킷 41개 = UDP 51820 40개 + 그 밖의 IPv4 0개 + ARP 0개 + IPv6 1개 · 표지 0회 · UDP 길이 상위 [96×30, 240×4, 192×2, 176×2, 144×2] ::notice title=P5 s2_lan::LAN(eth1 · tcp 8080/30080) 패킷 40개 · 표지 4회 · 터널을 지난 SYN의 MSS [1380×4, 1460×4] ::error title=P5 p5_3_acl.sh line 30::rc=141 allow1=$(nft_counter "$GW_ONPREM" cloud-to-svc-allow) ::error title=P5 debug results::ERR p5_3_acl.sh:30 rc=141 cmd=allow1=$(nft_counter "$GW_ONPREM" cloud-to-svc-allow)
+개인키 유출 확인: 없음

@@ -1,0 +1,13 @@
+onprem-svc listening [8080, 9090]
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /echo?m=cloud-to-onprem HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /echo?m=P5MARK-9b56b0da0727 HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /healthz HTTP/1.1" 200 -
+onprem-svc 172.30.0.2 "GET /echo?m=acl HTTP/1.1" 200 -
+onprem-svc 10.10.0.20 "GET / HTTP/1.1" 200 -

@@ -1,0 +1,6 @@
+nf_tables ok
+nft_ct ok
+nft_reject_inet ok
+nft_rt 불러오기 실패(내장일 수 있음)
+nft_exthdr 불러오기 실패(내장일 수 있음)
+nf_conntrack ok

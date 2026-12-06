@@ -1,0 +1,287 @@
+16:44:20.412293 IP 172.30.0.2.50860 > 10.10.0.10.8080: Flags [S], seq 3416705161, win 64240, options [mss 1380,sackOK,TS val 1233003053 ecr 0,nop,wscale 10], length 0
+E..<r.@.=..n....
+
+.
+.......................d...
+I~"-.......
+
+16:44:20.412318 IP 10.10.0.10.8080 > 172.30.0.2.50860: Flags [S.], seq 2683676726, ack 3416705162, win 65160, options [mss 1460,sackOK,TS val 1817462179 ecr 1233003053,nop,wscale 10], length 0
+E..<..@.@...
+
+.
+...........6.........b.........
+lTE.I~"-...
+
+16:44:20.412506 IP 172.30.0.2.50860 > 10.10.0.10.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1233003053 ecr 1817462179], length 0
+E..4r.@.=..u....
+
+.
+...........7...?.......
+I~"-lTE.
+16:44:20.412546 IP 172.30.0.2.50860 > 10.10.0.10.8080: Flags [P.], seq 1:87, ack 1, win 63, options [nop,nop,TS val 1233003053 ecr 1817462179], length 86: HTTP: GET /healthz HTTP/1.1
+E...r.@.=.......
+
+.
+...........7...?.......
+I~"-lTE.GET /healthz HTTP/1.1
+Host: 10.10.0.10:8080
+User-Agent: curl/8.23.0
+Accept: */*
+
+
+16:44:20.412560 IP 10.10.0.10.8080 > 172.30.0.2.50860: Flags [.], ack 87, win 64, options [nop,nop,TS val 1817462179 ecr 1233003053], length 0
+E..44@@.@.PP
+
+.
+...........7.......@.Z.....
+lTE.I~"-
+16:44:20.413079 IP 10.10.0.10.8080 > 172.30.0.2.50860: Flags [P.], seq 1:147, ack 87, win 64, options [nop,nop,TS val 1817462180 ecr 1233003053], length 146: HTTP: HTTP/1.0 200 OK
+E...4A@.@.O.
+
+.
+...........7.......@.......
+lTE.I~"-HTTP/1.0 200 OK
+Server: p5svc Python/3.14.10
+Date: Sun, 06 Dec 2026 16:44:20 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 3
+
+
+16:44:20.413147 IP 10.10.0.10.8080 > 172.30.0.2.50860: Flags [FP.], seq 147:150, ack 87, win 64, options [nop,nop,TS val 1817462180 ecr 1233003053], length 3: HTTP
+E..74B@.@.PK
+
+.
+...................@.].....
+lTE.I~"-ok
+
+16:44:20.413361 IP 172.30.0.2.50860 > 10.10.0.10.8080: Flags [.], ack 147, win 63, options [nop,nop,TS val 1233003054 ecr 1817462180], length 0
+E..4r.@.=..s....
+
+.
+...............?.!.....
+I~".lTE.
+16:44:20.413394 IP 172.30.0.2.50860 > 10.10.0.10.8080: Flags [F.], seq 87, ack 151, win 63, options [nop,nop,TS val 1233003054 ecr 1817462180], length 0
+E..4r.@.=..r....
+
+.
+...............?.......
+I~".lTE.
+16:44:20.413410 IP 10.10.0.10.8080 > 172.30.0.2.50860: Flags [.], ack 88, win 64, options [nop,nop,TS val 1817462180 ecr 1233003054], length 0
+E..44C@.@.PM
+
+.
+...................@.Z.....
+lTE.I~".
+16:44:20.554706 IP 172.30.0.2.42324 > 10.10.0.10.8080: Flags [S], seq 3714615987, win 64240, options [mss 1380,sackOK,TS val 548408827 ecr 0,nop,wscale 10], length 0
+E..<4.@.=.R.....
+
+.
+.T...h..........;|.....d...
+ ..........
+
+16:44:20.554729 IP 10.10.0.10.8080 > 172.30.0.2.42324: Flags [S.], seq 956811087, ack 3714615988, win 65160, options [mss 1460,sackOK,TS val 2406159447 ecr 548408827,nop,wscale 10], length 0
+E..<..@.@...
+
+.
+.......T9..O.h.......b.........
+.k.W ......
+
+16:44:20.554897 IP 172.30.0.2.42324 > 10.10.0.10.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 548408828 ecr 2406159447], length 0
+E..44.@.=.R.....
+
+.
+.T...h..9..P...?.......
+ ....k.W
+16:44:20.555160 IP 172.30.0.2.42324 > 10.10.0.10.8080: Flags [P.], seq 1:106, ack 1, win 63, options [nop,nop,TS val 548408828 ecr 2406159447], length 105: HTTP: GET /echo?m=P5MARK-9b56b0da0727 HTTP/1.1
+E...4.@.=.Rv....
+
+.
+.T...h..9..P...?.'.....
+ ....k.WGET /echo?m=P5MARK-9b56b0da0727 HTTP/1.1
+Host: 10.10.0.10:8080
+User-Agent: curl/8.23.0
+Accept: */*
+
+
+16:44:20.555177 IP 10.10.0.10.8080 > 172.30.0.2.42324: Flags [.], ack 106, win 64, options [nop,nop,TS val 2406159447 ecr 548408828], length 0
+E..4..@.@.w.
+
+.
+.......T9..P.h.....@.Z.....
+.k.W ..
+16:44:20.555497 IP 10.10.0.10.8080 > 172.30.0.2.42324: Flags [P.], seq 1:148, ack 106, win 64, options [nop,nop,TS val 2406159447 ecr 548408828], length 147: HTTP: HTTP/1.0 200 OK
+E.....@.@.v.
+
+.
+.......T9..P.h.....@.......
+.k.W ...HTTP/1.0 200 OK
+Server: p5svc Python/3.14.10
+Date: Sun, 06 Dec 2026 16:44:20 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 57
+
+
+16:44:20.555602 IP 10.10.0.10.8080 > 172.30.0.2.42324: Flags [FP.], seq 148:205, ack 106, win 64, options [nop,nop,TS val 2406159447 ecr 548408828], length 57: HTTP
+E..m..@.@.wT
+
+.
+.......T9....h.....@.......
+.k.W ...onprem-svc m=P5MARK-9b56b0da0727 client=172.30.0.2:42324
+
+16:44:20.555690 IP 172.30.0.2.42324 > 10.10.0.10.8080: Flags [.], ack 148, win 63, options [nop,nop,TS val 548408828 ecr 2406159447], length 0
+E..44.@.=.R.....
+
+.
+.T...h..9......?.......
+ ....k.W
+16:44:20.555876 IP 172.30.0.2.42324 > 10.10.0.10.8080: Flags [F.], seq 106, ack 206, win 63, options [nop,nop,TS val 548408829 ecr 2406159447], length 0
+E..44.@.=.R.....
+
+.
+.T...h..9......?.I.....
+ ....k.W
+16:44:20.555898 IP 10.10.0.10.8080 > 172.30.0.2.42324: Flags [.], ack 107, win 64, options [nop,nop,TS val 2406159448 ecr 548408829], length 0
+E..4..@.@.w.
+
+.
+.......T9....h.....@.Z.....
+.k.X ..
+16:44:20.615123 IP 10.10.0.20.46750 > 172.30.0.2.30080: Flags [S], seq 3063999247, win 64240, options [mss 1460,sackOK,TS val 527383824 ecr 0,nop,wscale 10], length 0
+E..<..@.@...
+
+........u..............l.........
+.o=........
+
+16:44:20.616368 IP 172.30.0.2.30080 > 10.10.0.20.46750: Flags [S.], seq 1927168519, ack 3063999248, win 65160, options [mss 1380,sackOK,TS val 117318940 ecr 527383824,nop,wscale 10], length 0
+E..<..@.=..~....
+
+..u...r.B..........&.....d...
+..%..o=....
+
+16:44:20.616400 IP 10.10.0.20.46750 > 172.30.0.2.30080: Flags [.], ack 1, win 63, options [nop,nop,TS val 527383825 ecr 117318940], length 0
+E..4..@.@...
+
+........u.....r.B....?.d.....
+.o=...%.
+16:44:20.616585 IP 10.10.0.20.46750 > 172.30.0.2.30080: Flags [P.], seq 1:107, ack 1, win 63, options [nop,nop,TS val 527383825 ecr 117318940], length 106
+E.....@.@..'
+
+........u.....r.B....?.......
+.o=...%.GET /echo?m=P5MARK-9b56b0da0727 HTTP/1.1
+Host: 172.30.0.2:30080
+User-Agent: curl/8.23.0
+Accept: */*
+
+
+16:44:20.617043 IP 172.30.0.2.30080 > 10.10.0.20.46750: Flags [.], ack 107, win 64, options [nop,nop,TS val 117318942 ecr 527383825], length 0
+E..4..@.=.......
+
+..u...r.B....z...@.......
+..%..o=.
+16:44:20.617443 IP 172.30.0.2.30080 > 10.10.0.20.46750: Flags [P.], seq 1:148, ack 107, win 64, options [nop,nop,TS val 117318942 ecr 527383825], length 147
+E.....@.=..A....
+
+..u...r.B....z...@.......
+..%..o=.HTTP/1.0 200 OK
+Server: p5svc Python/3.14.10
+Date: Sun, 06 Dec 2026 16:44:20 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 56
+
+
+16:44:20.617466 IP 10.10.0.20.46750 > 172.30.0.2.30080: Flags [.], ack 148, win 63, options [nop,nop,TS val 527383826 ecr 117318942], length 0
+E..4..@.@...
+
+........u....zr.B....?.d.....
+.o=...%.
+16:44:20.617781 IP 172.30.0.2.30080 > 10.10.0.20.46750: Flags [FP.], seq 148:204, ack 107, win 64, options [nop,nop,TS val 117318942 ecr 527383825], length 56
+E..l..@.=.......
+
+..u...r.B....z...@{s.....
+..%..o=.cloud-api m=P5MARK-9b56b0da0727 client=10.244.0.1:60786
+
+16:44:20.617842 IP 10.10.0.20.46750 > 172.30.0.2.30080: Flags [F.], seq 107, ack 205, win 63, options [nop,nop,TS val 527383827 ecr 117318942], length 0
+E..4..@.@...
+
+........u....zr.B....?.d.....
+.o=...%.
+16:44:20.618037 IP 172.30.0.2.30080 > 10.10.0.20.46750: Flags [.], ack 108, win 64, options [nop,nop,TS val 117318943 ecr 527383827], length 0
+E..4..@.=.......
+
+..u...r.B....{...@.......
+..%..o=.
+16:44:22.411927 IP 172.30.0.2.50872 > 10.10.0.10.8080: Flags [S], seq 4214722741, win 64240, options [mss 1380,sackOK,TS val 396141084 ecr 0,nop,wscale 10], length 0
+E..<.2@.=.hV....
+
+.
+.....7..........k9.....d...
+...........
+
+16:44:22.411950 IP 10.10.0.10.8080 > 172.30.0.2.50872: Flags [S.], seq 540371719, ack 4214722742, win 65160, options [mss 1460,sackOK,TS val 2432219946 ecr 396141084,nop,wscale 10], length 0
+E..<..@.@...
+
+.
+........ 5k..7.......b.........
+...*.......
+
+16:44:22.412091 IP 172.30.0.2.50872 > 10.10.0.10.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 396141084 ecr 2432219946], length 0
+E..4.3@.=.h]....
+
+.
+.....7.. 5k....?.......
+.......*
+16:44:22.412187 IP 172.30.0.2.50872 > 10.10.0.10.8080: Flags [P.], seq 1:87, ack 1, win 63, options [nop,nop,TS val 396141084 ecr 2432219946], length 86: HTTP: GET /healthz HTTP/1.1
+E....4@.=.h.....
+
+.
+.....7.. 5k....?.......
+.......*GET /healthz HTTP/1.1
+Host: 10.10.0.10:8080
+User-Agent: curl/8.23.0
+Accept: */*
+
+
+16:44:22.412201 IP 10.10.0.10.8080 > 172.30.0.2.50872: Flags [.], ack 87, win 64, options [nop,nop,TS val 2432219946 ecr 396141084], length 0
+E..4..@.@..q
+
+.
+........ 5k..7.....@.Z.....
+...*....
+16:44:22.412676 IP 10.10.0.10.8080 > 172.30.0.2.50872: Flags [P.], seq 1:147, ack 87, win 64, options [nop,nop,TS val 2432219947 ecr 396141084], length 146: HTTP: HTTP/1.0 200 OK
+E.....@.@...
+
+.
+........ 5k..7.....@.......
+...+....HTTP/1.0 200 OK
+Server: p5svc Python/3.14.10
+Date: Sun, 06 Dec 2026 16:44:22 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 3
+
+
+16:44:22.412742 IP 10.10.0.10.8080 > 172.30.0.2.50872: Flags [FP.], seq 147:150, ack 87, win 64, options [nop,nop,TS val 2432219947 ecr 396141084], length 3: HTTP
+E..7. @.@..l
+
+.
+........ 5k..7.....@.].....
+...+....ok
+
+16:44:22.412889 IP 172.30.0.2.50872 > 10.10.0.10.8080: Flags [.], ack 147, win 63, options [nop,nop,TS val 396141085 ecr 2432219947], length 0
+E..4.5@.=.h[....
+
+.
+.....7.. 5k....?.......
+.......+
+16:44:22.413012 IP 172.30.0.2.50872 > 10.10.0.10.8080: Flags [F.], seq 87, ack 151, win 63, options [nop,nop,TS val 396141085 ecr 2432219947], length 0
+E..4.6@.=.hZ....
+
+.
+.....7.. 5k....?.
+.....
+.......+
+16:44:22.413028 IP 10.10.0.10.8080 > 172.30.0.2.50872: Flags [.], ack 88, win 64, options [nop,nop,TS val 2432219947 ecr 396141085], length 0
+E..4.!@.@..n
+
+.
+........ 5k..7.....@.Z.....
+...+....

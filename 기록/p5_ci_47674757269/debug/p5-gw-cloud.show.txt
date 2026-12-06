@@ -1,0 +1,58 @@
+## ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+eth0@if25        UP             172.30.0.200/24 
+eth1@if26        UP             203.0.113.20/24 
+wg0              UNKNOWN        10.99.0.2/24 
+## ip route
+default via 172.30.0.1 dev eth0 
+10.10.0.0/24 dev wg0 scope link 
+unreachable 10.10.0.0/24 metric 1000 
+10.99.0.0/24 dev wg0 proto kernel scope link src 10.99.0.2 
+10.244.0.0/16 via 172.30.0.2 dev eth0 
+172.30.0.0/24 dev eth0 proto kernel scope link src 172.30.0.200 
+203.0.113.0/24 dev eth1 proto kernel scope link src 203.0.113.20 
+## wg show
+interface: wg0
+  public key: Sbxl4kv8vFqRK6+yHrYko+06as+cRMHGb9JYHrQLHgM=
+  private key: (hidden)
+  listening port: 51820
+
+peer: JgXoF9+BiljSbCaVJDv8G7+ufPneTWGxmFAjr5Zu5QE=
+  endpoint: 203.0.113.10:51820
+  allowed ips: 10.10.0.0/24, 10.99.0.1/32
+  latest handshake: 8 seconds ago
+  transfer: 5.82 KiB received, 5.47 KiB sent
+  persistent keepalive: every 5 seconds
+## nft list ruleset
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain DOCKER_OUTPUT {
+		ip daddr 127.0.0.11 tcp dport 53 counter packets 0 bytes 0 xt target "DNAT"
+		ip daddr 127.0.0.11 udp dport 53 counter packets 0 bytes 0 xt target "DNAT"
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr 127.0.0.11 counter packets 0 bytes 0 jump DOCKER_OUTPUT
+	}
+
+	chain DOCKER_POSTROUTING {
+		ip saddr 127.0.0.11 tcp sport 33075 counter packets 0 bytes 0 xt target "SNAT"
+		ip saddr 127.0.0.11 udp sport 60555 counter packets 0 bytes 0 xt target "SNAT"
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip daddr 127.0.0.11 counter packets 0 bytes 0 jump DOCKER_POSTROUTING
+	}
+}
+table inet p5 {
+	chain forward {
+		type filter hook forward priority filter; policy accept;
+		tcp flags & (syn | rst) == syn tcp option maxseg size set rt mtu comment "mss-clamp"
+		iifname "wg0" counter packets 79 bytes 8846 comment "from-onprem"
+		oifname "wg0" counter packets 79 bytes 9179 comment "to-onprem"
+	}
+}
+## sysctl
+ip_forward=1 rp_filter(all)=2

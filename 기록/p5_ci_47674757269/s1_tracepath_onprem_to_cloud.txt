@@ -1,0 +1,8 @@
+rc=0
+ 1?: [LOCALHOST]                      pmtu 1500
+ 1:  10.10.0.2                                             0.074ms 
+ 1:  10.10.0.2                                             0.028ms 
+ 2:  10.10.0.2                                             0.037ms pmtu 1420
+ 2:  10.99.0.2                                             0.224ms 
+ 3:  172.30.0.2                                            0.258ms reached
+     Resume: pmtu 1420 hops 3 back 3 
