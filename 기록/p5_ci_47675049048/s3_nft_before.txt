@@ -1,0 +1,11 @@
+table inet p5 {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		tcp flags & (syn | rst) == syn tcp option maxseg size set rt mtu comment "mss-clamp"
+		ct state established,related counter packets 129 bytes 11476 accept comment "established"
+		iifname "wg0" ip saddr @cloud_nets ip daddr 10.10.0.10 tcp dport 8080 ct state new counter packets 10 bytes 600 accept comment "cloud-to-svc-allow"
+		iifname "wg0" counter packets 1 bytes 1420 reject with icmpx admin-prohibited comment "cloud-other-deny"
+		oifname "wg0" ip saddr 10.10.0.0/24 counter packets 7 bytes 3140 accept comment "onprem-to-cloud-allow"
+		counter packets 0 bytes 0 comment "default-drop"
+	}
+}

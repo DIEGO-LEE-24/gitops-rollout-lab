@@ -1,0 +1,243 @@
+NAMESPACE            NAME                                             READY   STATUS    RESTARTS   AGE    IP           NODE                     NOMINATED NODE   READINESS GATES
+kube-system          coredns-559f6c778d-9w2lg                         1/1     Running   0          95s    10.244.0.4   p5-cloud-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-fdm6x                         1/1     Running   0          95s    10.244.0.3   p5-cloud-control-plane   <none>           <none>
+kube-system          etcd-p5-cloud-control-plane                      1/1     Running   0          104s   172.30.0.2   p5-cloud-control-plane   <none>           <none>
+kube-system          kindnet-8xzc4                                    1/1     Running   0          95s    172.30.0.2   p5-cloud-control-plane   <none>           <none>
+kube-system          kube-apiserver-p5-cloud-control-plane            1/1     Running   0          104s   172.30.0.2   p5-cloud-control-plane   <none>           <none>
+kube-system          kube-controller-manager-p5-cloud-control-plane   1/1     Running   0          104s   172.30.0.2   p5-cloud-control-plane   <none>           <none>
+kube-system          kube-proxy-hz4z5                                 1/1     Running   0          95s    172.30.0.2   p5-cloud-control-plane   <none>           <none>
+kube-system          kube-scheduler-p5-cloud-control-plane            1/1     Running   0          105s   172.30.0.2   p5-cloud-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-75f7fc7dc5-d8hmc          1/1     Running   0          95s    10.244.0.2   p5-cloud-control-plane   <none>           <none>
+p5                   cloud-api-5669f87896-vmmfj                       1/1     Running   0          78s    10.244.0.5   p5-cloud-control-plane   <none>           <none>
+p5                   onprem-dependent-79c485f6-ddzmt                  1/1     Running   0          78s    10.244.0.6   p5-cloud-control-plane   <none>           <none>
+p5                   probe                                            1/1     Running   0          67s    10.244.0.8   p5-cloud-control-plane   <none>           <none>
+p5                   toolbox                                          1/1     Running   0          78s    10.244.0.7   p5-cloud-control-plane   <none>           <none>
+## events
+LAST SEEN   TYPE      REASON              OBJECT                                 MESSAGE
+79s         Normal    Started             pod/onprem-dependent-79c485f6-ddzmt    Container started
+79s         Normal    Pulled              pod/onprem-dependent-79c485f6-ddzmt    Container image "p5-net:ci" already present on machine and can be accessed by the pod
+79s         Normal    Created             pod/cloud-api-5669f87896-vmmfj         Container created
+79s         Normal    Started             pod/cloud-api-5669f87896-vmmfj         Container started
+79s         Warning   Unhealthy           pod/cloud-api-5669f87896-vmmfj         Readiness probe failed: Get "http://10.244.0.5:8080/healthz": dial tcp 10.244.0.5:8080: connect: connection refused
+79s         Normal    SuccessfulCreate    replicaset/cloud-api-5669f87896        Created pod: cloud-api-5669f87896-vmmfj
+79s         Normal    ScalingReplicaSet   deployment/cloud-api                   Scaled up replica set cloud-api-5669f87896 from 0 to 1
+79s         Normal    Started             pod/toolbox                            Container started
+79s         Normal    Created             pod/toolbox                            Container created
+79s         Normal    Created             pod/onprem-dependent-79c485f6-ddzmt    Container created
+79s         Normal    Pulled              pod/cloud-api-5669f87896-vmmfj         Container image "p5-net:ci" already present on machine and can be accessed by the pod
+79s         Normal    Scheduled           pod/cloud-api-5669f87896-vmmfj         Successfully assigned p5/cloud-api-5669f87896-vmmfj to p5-cloud-control-plane
+79s         Normal    Scheduled           pod/onprem-dependent-79c485f6-ddzmt    Successfully assigned p5/onprem-dependent-79c485f6-ddzmt to p5-cloud-control-plane
+79s         Normal    SuccessfulCreate    replicaset/onprem-dependent-79c485f6   Created pod: onprem-dependent-79c485f6-ddzmt
+79s         Normal    ScalingReplicaSet   deployment/onprem-dependent            Scaled up replica set onprem-dependent-79c485f6 from 0 to 1
+79s         Normal    Pulled              pod/toolbox                            Container image "p5-net:ci" already present on machine and can be accessed by the pod
+79s         Normal    Scheduled           pod/toolbox                            Successfully assigned p5/toolbox to p5-cloud-control-plane
+68s         Normal    Created             pod/probe                              Container created
+68s         Normal    Started             pod/probe                              Container started
+68s         Normal    Pulled              pod/probe                              Container image "p5-net:ci" already present on machine and can be accessed by the pod
+68s         Normal    Scheduled           pod/probe                              Successfully assigned p5/probe to p5-cloud-control-plane
+28s         Warning   Unhealthy           pod/onprem-dependent-79c485f6-ddzmt    Readiness probe failed: curl: (28) Connection timed out after 1000 milliseconds
+20s         Warning   Unhealthy           pod/onprem-dependent-79c485f6-ddzmt    Readiness probe failed: curl: (28) Connection timed out after 1001 milliseconds
+## describe
+Name:             cloud-api-5669f87896-vmmfj
+Namespace:        p5
+Priority:         0
+Service Account:  default
+Node:             p5-cloud-control-plane/172.30.0.2
+Start Time:       Sun, 06 Dec 2026 16:47:11 +0000
+Labels:           app=cloud-api
+                  pod-template-hash=5669f87896
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.5
+IPs:
+  IP:           10.244.0.5
+Controlled By:  ReplicaSet/cloud-api-5669f87896
+Containers:
+  api:
+    Container ID:  containerd://08d3b1d5b1fbcd73cdec0f9f02551c6bb735f118df2c781d83e3d12d8192f630
+    Image:         p5-net:ci
+    Image ID:      docker.io/library/import-2026-12-06@sha256:bba2308ef15b8c6cc6eb806221c542bb162dc0dea185c4f1264576ff9f41daf1
+    Port:          8080/TCP
+    Host Port:     0/TCP
+    Command:
+      python3
+      -u
+      /opt/p5/p5svc.py
+      --name
+      cloud-api
+      --port
+      8080
+    State:          Running
+      Started:      Sun, 06 Dec 2026 16:47:11 +0000
+    Ready:          True
+    Restart Count:  0
+    Readiness:      http-get http://:8080/healthz delay=0s timeout=1s period=2s successThreshold=1 failureThreshold=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-k4w2l (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-k4w2l:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             onprem-dependent-79c485f6-ddzmt
+Namespace:        p5
+Priority:         0
+Service Account:  default
+Node:             p5-cloud-control-plane/172.30.0.2
+Start Time:       Sun, 06 Dec 2026 16:47:11 +0000
+Labels:           app=onprem-dependent
+                  pod-template-hash=79c485f6
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:           10.244.0.6
+Controlled By:  ReplicaSet/onprem-dependent-79c485f6
+Containers:
+  app:
+    Container ID:   containerd://f0d0a27cbb0588c7c9572e16e872f740079d6013ee3226cdb97f1c67b06a01c8
+    Image:          p5-net:ci
+    Image ID:       docker.io/library/import-2026-12-06@sha256:bba2308ef15b8c6cc6eb806221c542bb162dc0dea185c4f1264576ff9f41daf1
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Sun, 06 Dec 2026 16:47:11 +0000
+    Ready:          True
+    Restart Count:  0
+    Readiness:      exec [curl -fsS -m 1 -o /dev/null http://10.10.0.10:8080/healthz] delay=0s timeout=3s period=2s successThreshold=1 failureThreshold=2
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-c5xlc (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-c5xlc:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             probe
+Namespace:        p5
+Priority:         0
+Service Account:  default
+Node:             p5-cloud-control-plane/172.30.0.2
+Start Time:       Sun, 06 Dec 2026 16:47:22 +0000
+Labels:           app=probe
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.8
+IPs:
+  IP:  10.244.0.8
+Containers:
+  probe:
+    Container ID:  containerd://b89a845fe38cf95f05e61c06c6bcc879acd313837192a737415b1f1f862d8d0c
+    Image:         p5-net:ci
+    Image ID:      docker.io/library/import-2026-12-06@sha256:bba2308ef15b8c6cc6eb806221c542bb162dc0dea185c4f1264576ff9f41daf1
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python3
+      -u
+      /opt/p5/p5probe.py
+      http://10.10.0.10:8080/probe
+      1.0
+      0.8
+    State:          Running
+      Started:      Sun, 06 Dec 2026 16:47:22 +0000
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-t6nw8 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-t6nw8:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             toolbox
+Namespace:        p5
+Priority:         0
+Service Account:  default
+Node:             p5-cloud-control-plane/172.30.0.2
+Start Time:       Sun, 06 Dec 2026 16:47:11 +0000
+Labels:           app=toolbox
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.7
+IPs:
+  IP:  10.244.0.7
+Containers:
+  tools:
+    Container ID:   containerd://1e7947c1b25e362eea9880ead39a5d3ccaf0a6a5fb5b61e255213ed94738bac2
+    Image:          p5-net:ci
+    Image ID:       docker.io/library/import-2026-12-06@sha256:bba2308ef15b8c6cc6eb806221c542bb162dc0dea185c4f1264576ff9f41daf1
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Sun, 06 Dec 2026 16:47:11 +0000
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-b5lkf (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-b5lkf:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s

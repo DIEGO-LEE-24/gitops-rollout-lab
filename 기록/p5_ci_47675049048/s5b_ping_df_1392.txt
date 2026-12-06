@@ -1,0 +1,8 @@
+rc=0
+PING 10.99.0.1 (10.99.0.1) 1392(1420) bytes of data.
+1400 bytes from 10.99.0.1: icmp_seq=1 ttl=64 time=0.262 ms
+1400 bytes from 10.99.0.1: icmp_seq=2 ttl=64 time=0.198 ms
+
+--- 10.99.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1043ms
+rtt min/avg/max/mdev = 0.198/0.230/0.262/0.032 ms
