@@ -1,4 +1,4 @@
-// [Claude 준비] Judge 판정 시험 — 입력 13개. 사용자가 judge.go를 쓰기 전에는 전부 빨강.
+// [Claude 준비] Judge 판정 시험 — 입력 15개(14 · 15는 12-06 일시 정지 경계 · Claude Code 추가). 사용자가 judge.go를 쓰기 전에는 전부 빨강.
 // 입력은 kubectl 출력 모양을 본떠 손으로 만든 JSON이다(testdata/README.md).
 package main
 
@@ -23,6 +23,8 @@ func TestJudge(t *testing.T) {
 		{"11_selfheal_restoring.json", Progressing, "Argo CD가 복제 수를 1로 되돌렸지만 파드가 아직 준비 전"},
 		{"12_selfheal_restored.json", Ready, "되돌린 1개가 준비 완료"},
 		{"13_just_created_no_status.json", Progressing, "막 만들어져 status가 아직 없음(observedGeneration 0 < 1)"},
+		{"14_paused_new_spec.json", Failed, "일시 정지 중 이미지 변경 — 재개 전에는 새 롤아웃도 진행 기한 검사도 없어 PROGRESSING이면 영원히 기다림"},
+		{"15_paused_complete.json", Ready, "롤아웃이 끝난 뒤 정지만 함 — 새 판 3/3 모두 사용 가능"},
 	}
 	for _, c := range cases {
 		c := c
