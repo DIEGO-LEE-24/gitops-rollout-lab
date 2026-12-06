@@ -1,0 +1,26 @@
+{
+  "index_patterns": ["p4-events*"],
+  "priority": 100,
+  "template": {
+    "settings": {
+      "index.number_of_shards": 3,
+      "index.number_of_replicas": 1,
+      "index.refresh_interval": "1s"
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "@timestamp": {"type": "date"},
+        "seq": {"type": "long"},
+        "service": {"type": "keyword"},
+        "level": {"type": "keyword"},
+        "region": {"type": "keyword"},
+        "status": {"type": "short"},
+        "latency_ms": {"type": "integer"},
+        "user_id": {"type": "keyword"},
+        "message": {"type": "text"}
+      }
+    }
+  },
+  "_meta": {"description": "P4 실습: 합성 이벤트 문서 · 주 샤드 3 · 복제 1"}
+}

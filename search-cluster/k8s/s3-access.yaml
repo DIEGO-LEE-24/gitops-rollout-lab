@@ -1,0 +1,12 @@
+# P2 저장소(../../artifacts-pipeline/k8s/storage.yaml · Versity Gateway)를 네임스페이스만 바꿔 그대로 쓰고,
+# 러너에서 버킷을 만들고 객체를 세기 위한 NodePort만 더한다. OpenSearch는 클러스터 안 주소 s3.p4-search.svc:7070을 쓴다.
+apiVersion: v1
+kind: Service
+metadata:
+  name: s3-nodeport
+  namespace: p4-search
+spec:
+  type: NodePort
+  selector: {app: s3}
+  ports:
+    - {name: s3, port: 7070, targetPort: 7070, nodePort: 30707}
