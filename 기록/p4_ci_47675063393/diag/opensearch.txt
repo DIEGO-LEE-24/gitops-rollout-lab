@@ -1,0 +1,35 @@
+## GET /_cluster/health?pretty
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/nodes?v
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/cluster_manager?v
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/indices?v
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/shards?v
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/allocation?v
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/recovery?v&active_only=false&h=index,shard,time,type,stage,source_node,target_node,files_percent,bytes_percent
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cluster/settings?pretty
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_cat/plugins?v
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_snapshot/_all?pretty
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## GET /_snapshot/p4-s3/_all?pretty
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server
+
+## _cluster/allocation/explain(미할당 샤드가 있을 때만 의미 있음)
+curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server

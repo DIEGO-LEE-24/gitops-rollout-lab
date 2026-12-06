@@ -1,0 +1,3 @@
+::error title=P4 debug pods::error: context "kind-p4-search" does 
+::error title=P4 debug events::error: context "kind-p4-search" does not exist
+::error title=P4 debug health::curl: (7) Failed to connect to 127.0.0.1 port 30920 after 0 ms: Couldn't connect to server

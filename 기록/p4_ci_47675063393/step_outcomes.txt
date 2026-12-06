@@ -1,0 +1,1 @@
+image=skipped up=skipped load=skipped loss=skipped rolling=skipped snapshot=skipped job=cancelled

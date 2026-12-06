@@ -1,0 +1,13 @@
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   48G   97G  33% /
+
+               total        used        free      shared  buff/cache   available
+Mem:           15701         832       14237          45         954       14869
+Swap:              0           0           0
+
+ghcr.io/github/gh-aw-firewall/squid:latest 57.3MB
+ghcr.io/github/gh-aw-firewall/agent:latest 1.04GB
+ghcr.io/github/gh-aw-firewall/api-proxy:latest 376MB
+ghcr.io/github/gh-aw-mcpg:latest 187MB
+ghcr.io/dependabot/dependabot-updater-core:latest 846MB
+ghcr.io/github/github-mcp-server:latest 51.1MB
