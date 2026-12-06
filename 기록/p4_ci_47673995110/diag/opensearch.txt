@@ -1,0 +1,223 @@
+## GET /_cluster/health?pretty
+{
+  "cluster_name" : "p4-search",
+  "status" : "green",
+  "timed_out" : false,
+  "number_of_nodes" : 3,
+  "number_of_data_nodes" : 3,
+  "discovered_master" : true,
+  "discovered_cluster_manager" : true,
+  "active_primary_shards" : 5,
+  "active_shards" : 12,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 0,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 0,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 0,
+  "active_shards_percent_as_number" : 100.0
+}
+
+## GET /_cat/nodes?v
+ip         heap.percent ram.percent cpu load_1m load_5m load_15m node.role node.roles                                        cluster_manager name
+10.244.1.4           41          49  48    5.23    5.08     2.63 dimr      cluster_manager,data,ingest,remote_cluster_client -               opensearch-0
+10.244.4.7           30          53  48    5.23    5.08     2.63 dimr      cluster_manager,data,ingest,remote_cluster_client -               opensearch-1
+10.244.2.4           63          53  48    5.23    5.08     2.63 dimr      cluster_manager,data,ingest,remote_cluster_client *               opensearch-2
+
+## GET /_cat/cluster_manager?v
+id                     host       ip         node
+oh3gsi4aT26eKoaeKk61CQ 10.244.2.4 10.244.2.4 opensearch-2
+
+## GET /_cat/indices?v
+health status index              uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+green  open   .plugins-ml-config 01eOv56NSCypTozd6DtPkQ   1   2          1            0     14.4kb          4.8kb
+green  open   p4-events          koDJSBPdTsSMOlz3wRIGHg   3   1     200000            0       42mb           21mb
+
+## GET /_cat/shards?v
+index                            shard prirep state    docs store ip         node
+.plugins-ml-config               0     r      STARTED     1 4.8kb 10.244.1.4 opensearch-0
+.plugins-ml-config               0     p      STARTED     1 4.8kb 10.244.4.7 opensearch-1
+.plugins-ml-config               0     r      STARTED     1 4.8kb 10.244.2.4 opensearch-2
+.opensearch-sap-log-types-config 0     r      STARTED             10.244.1.4 opensearch-0
+.opensearch-sap-log-types-config 0     p      STARTED             10.244.4.7 opensearch-1
+.opensearch-sap-log-types-config 0     r      STARTED             10.244.2.4 opensearch-2
+p4-events                        0     p      STARTED 66468 6.9mb 10.244.1.4 opensearch-0
+p4-events                        0     r      STARTED 66468 6.9mb 10.244.4.7 opensearch-1
+p4-events                        1     p      STARTED 66836   7mb 10.244.4.7 opensearch-1
+p4-events                        1     r      STARTED 66836   7mb 10.244.2.4 opensearch-2
+p4-events                        2     r      STARTED 66696   7mb 10.244.1.4 opensearch-0
+p4-events                        2     p      STARTED 66696   7mb 10.244.2.4 opensearch-2
+
+## GET /_cat/allocation?v
+shards disk.indices disk.used disk.avail disk.total disk.percent host       ip         node
+     4       14.4mb    52.8gb     91.4gb    144.2gb           36 10.244.4.7 10.244.4.7 opensearch-1
+     4       14.2mb    52.8gb     91.4gb    144.2gb           36 10.244.1.4 10.244.1.4 opensearch-0
+     4       14.4mb    52.8gb     91.4gb    144.2gb           36 10.244.2.4 10.244.2.4 opensearch-2
+
+## GET /_cat/recovery?v&active_only=false&h=index,shard,time,type,stage,source_node,target_node,files_percent,bytes_percent
+index              shard time  type     stage source_node  target_node  files_percent bytes_percent
+.plugins-ml-config 0     335ms peer     done  opensearch-1 opensearch-0 100.0%        100.0%
+.plugins-ml-config 0     253ms peer     done  opensearch-0 opensearch-1 100.0%        100.0%
+.plugins-ml-config 0     306ms peer     done  opensearch-0 opensearch-2 100.0%        100.0%
+p4-events          0     861ms snapshot done  n/a          opensearch-0 100.0%        100.0%
+p4-events          0     585ms peer     done  opensearch-0 opensearch-1 100.0%        100.0%
+p4-events          1     675ms snapshot done  n/a          opensearch-1 100.0%        100.0%
+p4-events          1     632ms peer     done  opensearch-1 opensearch-2 100.0%        100.0%
+p4-events          2     1.3s  peer     done  opensearch-2 opensearch-0 100.0%        100.0%
+p4-events          2     765ms snapshot done  n/a          opensearch-2 100.0%        100.0%
+
+## GET /_cluster/settings?pretty
+{
+  "persistent" : {
+    "cluster" : {
+      "routing" : {
+        "allocation" : {
+          "enable" : "all"
+        }
+      }
+    }
+  },
+  "transient" : { }
+}
+
+## GET /_cat/plugins?v
+name         component                            version
+opensearch-1 opensearch-alerting                  3.10.1.0
+opensearch-1 opensearch-anomaly-detection         3.10.1.0
+opensearch-1 opensearch-asynchronous-search       3.10.1.0
+opensearch-1 opensearch-cross-cluster-replication 3.10.1.0
+opensearch-1 opensearch-custom-codecs             3.10.1.0
+opensearch-1 opensearch-flow-framework            3.10.1.0
+opensearch-1 opensearch-geospatial                3.10.1.0
+opensearch-1 opensearch-index-management          3.10.1.0
+opensearch-1 opensearch-job-scheduler             3.10.1.0
+opensearch-1 opensearch-knn                       3.10.1.0
+opensearch-1 opensearch-ltr                       3.10.1.0
+opensearch-1 opensearch-ml                        3.10.1.0
+opensearch-1 opensearch-neural-search             3.10.1.0
+opensearch-1 opensearch-notifications             3.10.1.0
+opensearch-1 opensearch-notifications-core        3.10.1.0
+opensearch-1 opensearch-observability             3.10.1.0
+opensearch-1 opensearch-performance-analyzer      3.10.1.0
+opensearch-1 opensearch-reports-scheduler         3.10.1.0
+opensearch-1 opensearch-search-relevance          3.10.1.0
+opensearch-1 opensearch-security                  3.10.1.0
+opensearch-1 opensearch-security-analytics        3.10.1.0
+opensearch-1 opensearch-skills                    3.10.1.0
+opensearch-1 opensearch-sql                       3.10.1.0
+opensearch-1 opensearch-system-templates          3.10.1.0
+opensearch-1 opensearch-ubi                       3.10.1.0
+opensearch-1 query-insights                       3.10.1.0
+opensearch-1 repository-s3                        3.10.1
+opensearch-0 opensearch-alerting                  3.10.1.0
+opensearch-0 opensearch-anomaly-detection         3.10.1.0
+opensearch-0 opensearch-asynchronous-search       3.10.1.0
+opensearch-0 opensearch-cross-cluster-replication 3.10.1.0
+opensearch-0 opensearch-custom-codecs             3.10.1.0
+opensearch-0 opensearch-flow-framework            3.10.1.0
+opensearch-0 opensearch-geospatial                3.10.1.0
+opensearch-0 opensearch-index-management          3.10.1.0
+opensearch-0 opensearch-job-scheduler             3.10.1.0
+opensearch-0 opensearch-knn                       3.10.1.0
+opensearch-0 opensearch-ltr                       3.10.1.0
+opensearch-0 opensearch-ml                        3.10.1.0
+opensearch-0 opensearch-neural-search             3.10.1.0
+opensearch-0 opensearch-notifications             3.10.1.0
+opensearch-0 opensearch-notifications-core        3.10.1.0
+opensearch-0 opensearch-observability             3.10.1.0
+opensearch-0 opensearch-performance-analyzer      3.10.1.0
+opensearch-0 opensearch-reports-scheduler         3.10.1.0
+opensearch-0 opensearch-search-relevance          3.10.1.0
+opensearch-0 opensearch-security                  3.10.1.0
+opensearch-0 opensearch-security-analytics        3.10.1.0
+opensearch-0 opensearch-skills                    3.10.1.0
+opensearch-0 opensearch-sql                       3.10.1.0
+opensearch-0 opensearch-system-templates          3.10.1.0
+opensearch-0 opensearch-ubi                       3.10.1.0
+opensearch-0 query-insights                       3.10.1.0
+opensearch-0 repository-s3                        3.10.1
+opensearch-2 opensearch-alerting                  3.10.1.0
+opensearch-2 opensearch-anomaly-detection         3.10.1.0
+opensearch-2 opensearch-asynchronous-search       3.10.1.0
+opensearch-2 opensearch-cross-cluster-replication 3.10.1.0
+opensearch-2 opensearch-custom-codecs             3.10.1.0
+opensearch-2 opensearch-flow-framework            3.10.1.0
+opensearch-2 opensearch-geospatial                3.10.1.0
+opensearch-2 opensearch-index-management          3.10.1.0
+opensearch-2 opensearch-job-scheduler             3.10.1.0
+opensearch-2 opensearch-knn                       3.10.1.0
+opensearch-2 opensearch-ltr                       3.10.1.0
+opensearch-2 opensearch-ml                        3.10.1.0
+opensearch-2 opensearch-neural-search             3.10.1.0
+opensearch-2 opensearch-notifications             3.10.1.0
+opensearch-2 opensearch-notifications-core        3.10.1.0
+opensearch-2 opensearch-observability             3.10.1.0
+opensearch-2 opensearch-performance-analyzer      3.10.1.0
+opensearch-2 opensearch-reports-scheduler         3.10.1.0
+opensearch-2 opensearch-search-relevance          3.10.1.0
+opensearch-2 opensearch-security                  3.10.1.0
+opensearch-2 opensearch-security-analytics        3.10.1.0
+opensearch-2 opensearch-skills                    3.10.1.0
+opensearch-2 opensearch-sql                       3.10.1.0
+opensearch-2 opensearch-system-templates          3.10.1.0
+opensearch-2 opensearch-ubi                       3.10.1.0
+opensearch-2 query-insights                       3.10.1.0
+opensearch-2 repository-s3                        3.10.1
+
+## GET /_snapshot/_all?pretty
+{
+  "p4-s3" : {
+    "type" : "s3",
+    "settings" : {
+      "bucket" : "p4-snapshots",
+      "client" : "default",
+      "base_path" : "p4-search"
+    }
+  }
+}
+
+## GET /_snapshot/p4-s3/_all?pretty
+{
+  "snapshots" : [
+    {
+      "snapshot" : "snap-1",
+      "uuid" : "624of9biSb6WbQq77uMBmw",
+      "version_id" : 137317927,
+      "version" : "3.10.1",
+      "remote_store_index_shallow_copy" : false,
+      "indices" : [
+        "p4-events"
+      ],
+      "data_streams" : [ ],
+      "include_global_state" : false,
+      "state" : "SUCCESS",
+      "start_time" : "2026-12-06T16:44:40.402Z",
+      "start_time_in_millis" : 1796575480402,
+      "end_time" : "2026-12-06T16:44:41.011Z",
+      "end_time_in_millis" : 1796575481011,
+      "duration_in_millis" : 609,
+      "failures" : [ ],
+      "shards" : {
+        "total" : 3,
+        "failed" : 0,
+        "successful" : 3
+      }
+    }
+  ]
+}
+
+## _cluster/allocation/explain(미할당 샤드가 있을 때만 의미 있음)
+{
+  "error" : {
+    "root_cause" : [
+      {
+        "type" : "illegal_argument_exception",
+        "reason" : "unable to find any unassigned shards to explain [ClusterAllocationExplainRequest[useAnyUnassignedShard=true,includeYesDecisions?=false]"
+      }
+    ],
+    "type" : "illegal_argument_exception",
+    "reason" : "unable to find any unassigned shards to explain [ClusterAllocationExplainRequest[useAnyUnassignedShard=true,includeYesDecisions?=false]"
+  },
+  "status" : 400
+}

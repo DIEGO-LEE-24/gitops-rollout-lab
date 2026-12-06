@@ -1,0 +1,6 @@
+::notice title=P4 snapshot-repo::p4-s3(type s3 · bucket p4-snapshots · base_path p4-search · endpoint s3.p4-search.svc:7070 · path-style) · _verify 노드 3개
+::notice title=P4 sample-before::문서 수 200000 · 표본 질의 5개 체크섬 98513c2cb0d88b93a6fbb1e5674df6d3bb29ca5936e58542a3e3568c208f1315 · message:timeout 총 36568건 · 11-10 하루 7200건
+::notice title=P4 snapshot::2026-12-06T16:44:40.516Z snap-1 state=SUCCESS · 요청~완료 0.8초(서버 duration_in_millis 609) · 샤드 3/3 성공 · 실패 0 · 파일 105개 · 22066546B · 버킷 객체 96개 · 22095370B
+::notice title=P4 index-deleted::2026-12-06T16:44:42.242Z DELETE /p4-events → {"acknowledged":true} · 직후 GET /p4-events/_count HTTP 404
+::notice title=P4 restore::2026-12-06T16:44:42.381Z 복원 요청 → 주 샤드 복원 응답 1.3초 · green 2.8초 · 샤드 3/3 성공 · 실패 0
+::notice title=P4 restore-verify::문서 수 200000 → 200000(같음 yes) · 표본 체크섬 98513c2cb0d88b93a6fbb1e5674df6d3bb29ca5936e58542a3e3568c208f1315(같음 yes)

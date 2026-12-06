@@ -1,0 +1,1 @@
+image=success up=success load=success loss=success rolling=success snapshot=success job=success

@@ -1,0 +1,7 @@
+index     shard prirep state    docs store node
+p4-events 0     p      STARTED 66468   5mb opensearch-0
+p4-events 0     r      STARTED 66468 4.4mb opensearch-1
+p4-events 1     p      STARTED 66836 4.7mb opensearch-1
+p4-events 1     r      STARTED 66836 4.6mb opensearch-2
+p4-events 2     r      STARTED 66696 4.5mb opensearch-0
+p4-events 2     p      STARTED 66696 4.8mb opensearch-2

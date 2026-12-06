@@ -1,0 +1,12 @@
+::notice title=P4 template::_index_template/p4-events(패턴 p4-events*) 적용 → p4-events shards=3 replicas=1 refresh=1s
+::notice title=P4 gen::합성 문서 200000건 · 조각 40개(5000건씩) · 47549630바이트 · 시드 4 · NDJSON sha256 e94f06b507dd2a97…
+::notice title=P4 bulk::성공 200000건 · 실패 0건 · 24.04초(8319.5건/초) · 요청 재시도 0 · 항목 재시도 0 · 2026-12-06T16:41:27.895Z ~ 2026-12-06T16:41:52.028Z
+::notice title=P4 index::health=green · pri=3 rep=1 · _count=200000(docs.count 200000) · store.size 29648596B(28.3MiB) · pri.store.size 15362051B(14.7MiB)
+index     shard prirep state    docs store node
+p4-events 0     p      STARTED 66468   5mb opensearch-0
+p4-events 0     r      STARTED 66468 4.4mb opensearch-1
+p4-events 1     p      STARTED 66836 4.7mb opensearch-1
+p4-events 1     r      STARTED 66836 4.6mb opensearch-2
+p4-events 2     r      STARTED 66696 4.5mb opensearch-0
+p4-events 2     p      STARTED 66696 4.8mb opensearch-2
+::notice title=P4 shards::0p@opensearch-0 0r@opensearch-1 1p@opensearch-1 1r@opensearch-2 2p@opensearch-2 2r@opensearch-0 · 노드별 샤드 수 opensearch-0=2 opensearch-1=2 opensearch-2=2 

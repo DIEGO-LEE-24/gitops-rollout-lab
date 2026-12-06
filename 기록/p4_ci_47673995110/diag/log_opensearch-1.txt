@@ -1,0 +1,300 @@
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-knn]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-ltr]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-ml]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-neural-search]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-notifications]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-notifications-core]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-observability]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-performance-analyzer]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-reports-scheduler]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-search-relevance]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-security]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-security-analytics]
+[2026-12-06T16:43:08,105][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-skills]
+[2026-12-06T16:43:08,106][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-sql]
+[2026-12-06T16:43:08,106][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-system-templates]
+[2026-12-06T16:43:08,106][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [opensearch-ubi]
+[2026-12-06T16:43:08,106][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [query-insights]
+[2026-12-06T16:43:08,106][INFO ][o.o.p.PluginsService     ] [opensearch-1] loaded plugin [repository-s3]
+[2026-12-06T16:43:08,183][INFO ][o.o.e.NodeEnvironment    ] [opensearch-1] using [1] data paths, mounts [[/usr/share/opensearch/data (/dev/root)]], net usable_space [91.4gb], net total_space [144.2gb], types [ext4]
+[2026-12-06T16:43:08,183][INFO ][o.o.e.NodeEnvironment    ] [opensearch-1] heap size [512mb], compressed ordinary object pointers [true]
+[2026-12-06T16:43:08,296][INFO ][o.o.n.Node               ] [opensearch-1] node name [opensearch-1], node ID [YmG2LE0cTjObeZhsbaMw3A], cluster name [p4-search], roles [ingest, remote_cluster_client, data, cluster_manager]
+[2026-12-06T16:43:08,396][INFO ][o.o.e.ExtensionsManager  ] [opensearch-1] ExtensionsManager initialized
+[2026-12-06T16:43:10,292][WARN ][stderr                   ] [opensearch-1] SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+[2026-12-06T16:43:10,292][WARN ][stderr                   ] [opensearch-1] SLF4J: Defaulting to no-operation (NOP) logger implementation
+[2026-12-06T16:43:10,292][WARN ][stderr                   ] [opensearch-1] SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[2026-12-06T16:43:10,879][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-12-06T16:43:10,879][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index _na_.
+[2026-12-06T16:43:10,879][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index _na_ with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:43:11,118][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index _na_ from [false] to [true]
+[2026-12-06T16:43:11,118][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index _na_.
+[2026-12-06T16:43:11,119][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index _na_ with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:43:11,931][WARN ][stderr                   ] [opensearch-1] SLF4J(W): No SLF4J providers were found.
+[2026-12-06T16:43:11,931][WARN ][stderr                   ] [opensearch-1] SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[2026-12-06T16:43:11,931][WARN ][stderr                   ] [opensearch-1] SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[2026-12-06T16:43:13,046][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MATCH_ALL: org.opensearch.transport.grpc.proto.request.search.query.MatchAllQueryBuilderProtoConverter
+[2026-12-06T16:43:13,046][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MATCH_NONE: org.opensearch.transport.grpc.proto.request.search.query.MatchNoneQueryBuilderProtoConverter
+[2026-12-06T16:43:13,047][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for TERM: org.opensearch.transport.grpc.proto.request.search.query.TermQueryBuilderProtoConverter
+[2026-12-06T16:43:13,047][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for TERMS: org.opensearch.transport.grpc.proto.request.search.query.TermsQueryBuilderProtoConverter
+[2026-12-06T16:43:13,047][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MATCH_PHRASE: org.opensearch.transport.grpc.proto.request.search.query.MatchPhraseQueryBuilderProtoConverter
+[2026-12-06T16:43:13,048][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MULTI_MATCH: org.opensearch.transport.grpc.proto.request.search.query.MultiMatchQueryBuilderProtoConverter
+[2026-12-06T16:43:13,049][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for BOOL: org.opensearch.transport.grpc.proto.request.search.query.BoolQueryBuilderProtoConverter
+[2026-12-06T16:43:13,049][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for SCRIPT: org.opensearch.transport.grpc.proto.request.search.query.ScriptQueryBuilderProtoConverter
+[2026-12-06T16:43:13,050][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for EXISTS: org.opensearch.transport.grpc.proto.request.search.query.ExistsQueryBuilderProtoConverter
+[2026-12-06T16:43:13,050][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for REGEXP: org.opensearch.transport.grpc.proto.request.search.query.RegexpQueryBuilderProtoConverter
+[2026-12-06T16:43:13,050][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for WILDCARD: org.opensearch.transport.grpc.proto.request.search.query.WildcardQueryBuilderProtoConverter
+[2026-12-06T16:43:13,051][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for GEO_BOUNDING_BOX: org.opensearch.transport.grpc.proto.request.search.query.GeoBoundingBoxQueryBuilderProtoConverter
+[2026-12-06T16:43:13,051][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for GEO_DISTANCE: org.opensearch.transport.grpc.proto.request.search.query.GeoDistanceQueryBuilderProtoConverter
+[2026-12-06T16:43:13,051][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for NESTED: org.opensearch.transport.grpc.proto.request.search.query.NestedQueryBuilderProtoConverter
+[2026-12-06T16:43:13,052][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for IDS: org.opensearch.transport.grpc.proto.request.search.query.IdsQueryBuilderProtoConverter
+[2026-12-06T16:43:13,052][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for RANGE: org.opensearch.transport.grpc.proto.request.search.query.RangeQueryBuilderProtoConverter
+[2026-12-06T16:43:13,053][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for TERMS_SET: org.opensearch.transport.grpc.proto.request.search.query.TermsSetQueryBuilderProtoConverter
+[2026-12-06T16:43:13,053][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for CONSTANT_SCORE: org.opensearch.transport.grpc.proto.request.search.query.ConstantScoreQueryBuilderProtoConverter
+[2026-12-06T16:43:13,053][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for FUZZY: org.opensearch.transport.grpc.proto.request.search.query.FuzzyQueryBuilderProtoConverter
+[2026-12-06T16:43:13,054][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for PREFIX: org.opensearch.transport.grpc.proto.request.search.query.PrefixQueryBuilderProtoConverter
+[2026-12-06T16:43:13,054][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MATCH: org.opensearch.transport.grpc.proto.request.search.query.MatchQueryBuilderProtoConverter
+[2026-12-06T16:43:13,054][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MATCH_BOOL_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchBoolPrefixQueryBuilderProtoConverter
+[2026-12-06T16:43:13,054][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for MATCH_PHRASE_PREFIX: org.opensearch.transport.grpc.proto.request.search.query.MatchPhrasePrefixQueryBuilderProtoConverter
+[2026-12-06T16:43:13,055][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for FUNCTION_SCORE: org.opensearch.transport.grpc.proto.request.search.query.functionscore.FunctionScoreQueryBuilderProtoConverter
+[2026-12-06T16:43:13,055][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Set registry on 24 converters
+[2026-12-06T16:43:13,055][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterRegistryImpl] [opensearch-1] Registered 24 built-in query converters
+[2026-12-06T16:43:13,056][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-1] Registered aggregation converter for MIN: org.opensearch.transport.grpc.proto.request.search.aggregation.metrics.MinAggregationBuilderProtoConverter
+[2026-12-06T16:43:13,057][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-1] Registered aggregation converter for MAX: org.opensearch.transport.grpc.proto.request.search.aggregation.metrics.MaxAggregationBuilderProtoConverter
+[2026-12-06T16:43:13,058][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-1] Registered aggregation converter for TERMS_AGGREGATION: org.opensearch.transport.grpc.proto.request.search.aggregation.bucket.terms.TermsAggregationBuilderConverter
+[2026-12-06T16:43:13,058][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterSpiRegistry] [opensearch-1] Set registry on 3 aggregation converter(s)
+[2026-12-06T16:43:13,058][INFO ][o.o.t.g.p.r.s.a.AggregationBuilderProtoConverterRegistryImpl] [opensearch-1] Registered 3 built-in aggregation converter(s)
+[2026-12-06T16:43:13,060][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.metrics.InternalMin: org.opensearch.transport.grpc.proto.response.search.aggregation.metrics.MinAggregateProtoConverter
+[2026-12-06T16:43:13,061][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.metrics.InternalMax: org.opensearch.transport.grpc.proto.response.search.aggregation.metrics.MaxAggregateProtoConverter
+[2026-12-06T16:43:13,062][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.DoubleTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.DoubleTermsAggregateConverter
+[2026-12-06T16:43:13,062][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.LongTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.LongTermsAggregateConverter
+[2026-12-06T16:43:13,063][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.UnsignedLongTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.UnsignedLongTermsAggregateConverter
+[2026-12-06T16:43:13,063][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.StringTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.StringTermsAggregateConverter
+[2026-12-06T16:43:13,063][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Registered aggregate converter for org.opensearch.search.aggregations.bucket.terms.UnmappedTerms: org.opensearch.transport.grpc.proto.response.search.aggregation.bucket.terms.UnmappedTermsAggregateConverter
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.p.r.s.a.AggregateProtoConverterSpiRegistry] [opensearch-1] Set registry on 7 aggregate converter(s)
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Injecting registry and registering 2 external QueryBuilderProtoConverter(s)
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Processing external converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter (handles: KNN)
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Injected registry into converter: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for KNN: org.opensearch.knn.grpc.proto.request.search.query.KNNQueryBuilderProtoConverter
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Processing external converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter (handles: HYBRID)
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Injected registry into converter: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Registered query converter for HYBRID: org.opensearch.neuralsearch.grpc.proto.request.search.query.HybridQueryBuilderProtoConverter
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Successfully injected registry and registered all 2 external converters
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.p.r.s.q.QueryBuilderProtoConverterSpiRegistry] [opensearch-1] Set registry on 26 converters
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] Updated registry on all converters to include external converters
+[2026-12-06T16:43:13,064][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] No external AggregationBuilderProtoConverter(s) to register
+[2026-12-06T16:43:13,065][INFO ][o.o.t.g.GrpcPlugin       ] [opensearch-1] No external AggregateProtoConverter(s) to register
+[2026-12-06T16:43:13,206][INFO ][o.o.l.b.LTRCircuitBreakerService] [opensearch-1] Registered memory breaker.
+[2026-12-06T16:43:13,214][INFO ][o.o.j.s.JobSweeper       ] [opensearch-1] Background sweep orphan reconciliation is disabled (default derived from the node's remote store configuration)
+[2026-12-06T16:43:13,497][INFO ][o.o.t.b.CircuitBreakerService] [opensearch-1] Registered memory breaker.
+[2026-12-06T16:43:13,759][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-1] Using local opensearch cluster as metadata store.
+[2026-12-06T16:43:13,869][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-1] Using local opensearch cluster as metadata store.
+[2026-12-06T16:43:13,933][INFO ][o.o.c.u.s.JobQueueAccountIdProvider] [opensearch-1] Discovered JobQueueAccountIdProvider: [plugin_setting]
+[2026-12-06T16:43:13,934][INFO ][o.o.c.u.s.JobQueueAccountIdProvider] [opensearch-1] Found JobQueueAccountIdProvider for type [plugin_setting]
+[2026-12-06T16:43:14,171][INFO ][o.o.s.e.ExperimentTaskManager] [opensearch-1] ExperimentTaskManager initialized with batch size 2 (processors: 4)
+[2026-12-06T16:43:14,201][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-1] Using local opensearch cluster as metadata store.
+[2026-12-06T16:43:14,440][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-1] Using local opensearch cluster as metadata store.
+[2026-12-06T16:43:14,677][WARN ][o.o.s.p.SQLPlugin        ] [opensearch-1] Master key is a required config for using create and update datasource APIs. Please set plugins.query.datasources.encryption.masterkey config in opensearch.yml in all the cluster nodes. More details can be found here: https://github.com/opensearch-project/sql/blob/main/docs/user/ppl/admin/datasources.rst#master-key-config-for-encrypting-credential-information
+[2026-12-06T16:43:15,031][INFO ][o.o.p.i.c.s.LocalIndexLifecycleManager] [opensearch-1] Setting Query Insights delete after to [7]
+[2026-12-06T16:43:15,251][INFO ][o.o.r.m.c.i.SdkClientFactory] [opensearch-1] Using local opensearch cluster as metadata store.
+[2026-12-06T16:43:15,281][INFO ][o.o.m.b.MLCircuitBreakerService] [opensearch-1] Registered ML memory breaker.
+[2026-12-06T16:43:15,282][INFO ][o.o.m.b.MLCircuitBreakerService] [opensearch-1] Registered ML disk breaker.
+[2026-12-06T16:43:15,282][INFO ][o.o.m.b.MLCircuitBreakerService] [opensearch-1] Registered ML native memory breaker.
+[2026-12-06T16:43:15,490][INFO ][o.r.Reflections          ] [opensearch-1] Reflections took 133 ms to scan 1 urls, producing 39 keys and 103 values 
+[2026-12-06T16:43:15,536][INFO ][o.r.Reflections          ] [opensearch-1] Reflections took 5 ms to scan 1 urls, producing 3 keys and 5 values 
+[2026-12-06T16:43:15,547][INFO ][o.r.Reflections          ] [opensearch-1] Reflections took 5 ms to scan 1 urls, producing 5 keys and 23 values 
+[2026-12-06T16:43:16,526][INFO ][o.o.t.NettyAllocator     ] [opensearch-1] creating NettyAllocator with the following configs: [name=unpooled, suggested_max_allocation_size=256kb, factors={opensearch.unsafe.use_unpooled_allocator=null, g1gc_enabled=true, g1gc_region_size=1mb, heap_size=512mb}]
+[2026-12-06T16:43:16,629][INFO ][o.o.d.DiscoveryModule    ] [opensearch-1] using discovery type [zen] and seed hosts providers [settings]
+[2026-12-06T16:43:17,458][WARN ][o.o.g.DanglingIndicesState] [opensearch-1] gateway.auto_import_dangling_indices is disabled, dangling indices will not be automatically detected or imported and must be managed manually
+[2026-12-06T16:43:17,510][WARN ][o.o.m.a.p.TransportPredictionStreamTaskAction] [opensearch-1] StreamTransportService is not available.
+[2026-12-06T16:43:18,279][WARN ][o.o.m.a.e.TransportExecuteStreamTaskAction] [opensearch-1] StreamTransportService is not available.
+[2026-12-06T16:43:18,514][INFO ][o.o.s.e.LlmJudgmentTaskManager] [opensearch-1] LlmJudgmentTaskManager initialized with 2 max concurrent tasks (processors: 4)
+[2026-12-06T16:43:19,045][INFO ][o.o.p.h.c.PerformanceAnalyzerConfigAction] [opensearch-1] PerformanceAnalyzer Enabled: false
+[2026-12-06T16:43:19,112][INFO ][o.o.n.Node               ] [opensearch-1] initialized
+[2026-12-06T16:43:19,112][INFO ][o.o.n.Node               ] [opensearch-1] starting ...
+[2026-12-06T16:43:19,115][INFO ][o.o.a.s.MonitorJobPoller ] [opensearch-1] MonitorJobPoller disabled, not starting poll workers
+[2026-12-06T16:43:19,202][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [windows_logtype.json] log type
+[2026-12-06T16:43:19,203][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [waf_logtype.json] log type
+[2026-12-06T16:43:19,203][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [vpcflow_logtype.json] log type
+[2026-12-06T16:43:19,203][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [test_windows_logtype.json] log type
+[2026-12-06T16:43:19,203][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [s3_logtype.json] log type
+[2026-12-06T16:43:19,204][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_web_logtype.json] log type
+[2026-12-06T16:43:19,204][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_proxy_logtype.json] log type
+[2026-12-06T16:43:19,204][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_macos_logtype.json] log type
+[2026-12-06T16:43:19,204][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_compliance_logtype.json] log type
+[2026-12-06T16:43:19,205][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_cloud_logtype.json] log type
+[2026-12-06T16:43:19,205][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_apt_logtype.json] log type
+[2026-12-06T16:43:19,205][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [others_application_logtype.json] log type
+[2026-12-06T16:43:19,205][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [okta_logtype.json] log type
+[2026-12-06T16:43:19,206][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [network_logtype.json] log type
+[2026-12-06T16:43:19,206][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [netflow_logtype.json] log type
+[2026-12-06T16:43:19,206][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [m365_logtype.json] log type
+[2026-12-06T16:43:19,206][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [linux_logtype.json] log type
+[2026-12-06T16:43:19,207][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [gworkspace_logtype.json] log type
+[2026-12-06T16:43:19,207][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [github_logtype.json] log type
+[2026-12-06T16:43:19,207][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [dns_logtype.json] log type
+[2026-12-06T16:43:19,208][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [cloudtrail_logtype.json] log type
+[2026-12-06T16:43:19,208][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [azure_logtype.json] log type
+[2026-12-06T16:43:19,208][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [apache_access_logtype.json] log type
+[2026-12-06T16:43:19,209][INFO ][o.o.s.l.BuiltinLogTypeLoader] [opensearch-1] Loaded [ad_ldap_logtype.json] log type
+[2026-12-06T16:43:19,373][INFO ][o.o.t.TransportService   ] [opensearch-1] publish_address {10.244.4.7:9300}, bound_addresses {[::]:9300}
+[2026-12-06T16:43:19,374][INFO ][o.o.t.TransportService   ] [opensearch-1] Remote clusters initialized successfully.
+[2026-12-06T16:43:19,642][INFO ][o.o.b.BootstrapChecks    ] [opensearch-1] bound or publishing to a non-loopback address, enforcing bootstrap checks
+[2026-12-06T16:43:19,654][INFO ][o.o.c.c.Coordinator      ] [opensearch-1] cluster UUID [nw9RaZ7WQyafdbkfnd441w]
+[2026-12-06T16:43:20,021][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] cluster-manager node changed {previous [], current [{opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}{shard_indexing_pressure_enabled=true}]}, added {{opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}{shard_indexing_pressure_enabled=true},{opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{3MriOQm0TnGjKu7daDboEA}{10.244.2.3}{10.244.2.3:9300}{dimr}{shard_indexing_pressure_enabled=true}}, term: 1, version: 42, reason: ApplyCommitRequest{term=1, version=42, sourceNode={opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}}
+[2026-12-06T16:43:20,039][INFO ][o.o.c.s.ClusterSettings  ] [opensearch-1] updating [cluster.routing.allocation.enable] from [all] to [primaries]
+[2026-12-06T16:43:20,048][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Node added: [ZDMsc4VQSoSavjOxPVdfGQ, YmG2LE0cTjObeZhsbaMw3A, oh3gsi4aT26eKoaeKk61CQ]
+[2026-12-06T16:43:20,054][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Cluster node changed, node removed: false, node added: true
+[2026-12-06T16:43:20,055][INFO ][o.o.t.c.HashRing         ] [opensearch-1] hash ring change is in progress. Can't build hash ring for node delta event.
+[2026-12-06T16:43:20,056][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Hash ring build result: false
+[2026-12-06T16:43:20,073][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Add data node to version hash ring: ZDMsc4VQSoSavjOxPVdfGQ
+[2026-12-06T16:43:20,081][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Add data node to version hash ring: YmG2LE0cTjObeZhsbaMw3A
+[2026-12-06T16:43:20,082][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Add data node to version hash ring: oh3gsi4aT26eKoaeKk61CQ
+[2026-12-06T16:43:20,085][INFO ][o.o.t.c.HashRing         ] [opensearch-1] All nodes with known version: {ZDMsc4VQSoSavjOxPVdfGQ=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}, YmG2LE0cTjObeZhsbaMw3A=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}, oh3gsi4aT26eKoaeKk61CQ=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}}
+[2026-12-06T16:43:20,086][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Rebuild hash ring for realtime with cooldown, nodeChangeEvents size 1
+[2026-12-06T16:43:20,086][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Build version hash ring successfully
+[2026-12-06T16:43:20,086][INFO ][o.o.t.c.ADDataMigrator   ] [opensearch-1] Start migrating AD data
+[2026-12-06T16:43:20,087][INFO ][o.o.t.c.ADDataMigrator   ] [opensearch-1] AD job index doesn't exist, no need to migrate
+[2026-12-06T16:43:20,087][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Init version hash ring successfully
+[2026-12-06T16:43:20,094][INFO ][o.o.m.a.MLModelAutoReDeployer] [opensearch-1] model auto reloading should be initialized by cluster manager node only, current node id is empty or current node not cluster manager!
+[2026-12-06T16:43:20,104][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index p4-events from [false] to [true]
+[2026-12-06T16:43:20,104][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index p4-events.
+[2026-12-06T16:43:20,104][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index p4-events with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:43:20,112][WARN ][o.o.p.c.s.h.ConfigOverridesClusterSettingHandler] [opensearch-1] Config override setting update called with empty string. Ignoring.
+[2026-12-06T16:43:20,127][INFO ][o.o.d.PeerFinder         ] [opensearch-1] setting findPeersInterval to [1s] as node commission status = [true] for local node [{opensearch-1}{YmG2LE0cTjObeZhsbaMw3A}{La2iWY4URF2nTXkOA6eHVQ}{10.244.4.7}{10.244.4.7:9300}{dimr}{shard_indexing_pressure_enabled=true}]
+[2026-12-06T16:43:20,129][INFO ][o.o.h.AbstractHttpServerTransport] [opensearch-1] publish_address {10.244.4.7:9200}, bound_addresses {[::]:9200}
+[2026-12-06T16:43:20,129][INFO ][o.o.n.Node               ] [opensearch-1] started
+[2026-12-06T16:43:20,132][INFO ][o.o.s.OpenSearchSecurityPlugin] [opensearch-1] 0 OpenSearch Security modules loaded so far: []
+[2026-12-06T16:43:20,135][INFO ][o.o.s.l.LogTypeService   ] [opensearch-1] Loading builtin types!
+[2026-12-06T16:43:20,139][INFO ][o.o.s.l.LogTypeService   ] [opensearch-1] Indexing [432] fieldMappingDocs from logTypes: 24
+[2026-12-06T16:43:20,303][INFO ][o.o.s.l.LogTypeService   ] [opensearch-1] Indexing [431] fieldMappingDocs
+[2026-12-06T16:43:20,510][INFO ][o.o.s.l.LogTypeService   ] [opensearch-1] Loaded [431] field mapping docs successfully!
+[2026-12-06T16:43:20,550][INFO ][o.o.s.l.LogTypeService   ] [opensearch-1] Indexing [23] customLogTypes
+[2026-12-06T16:43:20,621][INFO ][o.o.s.l.LogTypeService   ] [opensearch-1] Loaded [23] customLogType docs successfully!
+[2026-12-06T16:43:20,622][INFO ][o.o.s.SecurityAnalyticsPlugin] [opensearch-1] LogType config index successfully created and builtin log types loaded
+[2026-12-06T16:43:21,831][INFO ][o.o.c.s.ClusterSettings  ] [opensearch-1] updating [cluster.routing.allocation.enable] from [primaries] to [all]
+[2026-12-06T16:43:21,934][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index p4-events from [false] to [true]
+[2026-12-06T16:43:21,934][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index p4-events.
+[2026-12-06T16:43:21,934][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index p4-events with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:43:21,972][INFO ][o.o.p.PluginsService     ] [opensearch-1] PluginService:onIndexModule index:[p4-events/PANe9sDsRk-K_FGJvnqXYg]
+[2026-12-06T16:43:22,122][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index p4-events from [true] to [true]
+[2026-12-06T16:43:22,658][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index .plugins-ml-config from [false] to [true]
+[2026-12-06T16:43:22,659][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .plugins-ml-config.
+[2026-12-06T16:43:22,659][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index .plugins-ml-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:43:22,661][INFO ][o.o.p.PluginsService     ] [opensearch-1] PluginService:onIndexModule index:[.plugins-ml-config/01eOv56NSCypTozd6DtPkQ]
+[2026-12-06T16:43:22,664][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index .plugins-ml-config from [true] to [true]
+[2026-12-06T16:43:22,672][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index .opensearch-sap-log-types-config from [false] to [true]
+[2026-12-06T16:43:22,672][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index .opensearch-sap-log-types-config.
+[2026-12-06T16:43:22,672][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index .opensearch-sap-log-types-config with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:43:22,674][INFO ][o.o.p.PluginsService     ] [opensearch-1] PluginService:onIndexModule index:[.opensearch-sap-log-types-config/k6G23ZGNT8Krfi46tYqrUg]
+[2026-12-06T16:43:22,677][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index .opensearch-sap-log-types-config from [true] to [true]
+[2026-12-06T16:43:24,411][INFO ][o.o.c.s.ClusterSettings  ] [opensearch-1] updating [cluster.routing.allocation.enable] from [all] to [primaries]
+[2026-12-06T16:43:24,727][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] removed {{opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{3MriOQm0TnGjKu7daDboEA}{10.244.2.3}{10.244.2.3:9300}{dimr}{shard_indexing_pressure_enabled=true}}, term: 1, version: 51, reason: ApplyCommitRequest{term=1, version=51, sourceNode={opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}}
+[2026-12-06T16:43:24,740][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Cluster node changed, node removed: true, node added: false
+[2026-12-06T16:43:24,740][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Node removed: [oh3gsi4aT26eKoaeKk61CQ]
+[2026-12-06T16:43:24,742][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Remove data node from version hash ring: oh3gsi4aT26eKoaeKk61CQ
+[2026-12-06T16:43:24,743][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Hash ring build result: true
+[2026-12-06T16:43:24,851][INFO ][o.o.i.s.IndexShard       ] [opensearch-1] [p4-events][1] primary-replica resync completed with 0 operations
+[2026-12-06T16:43:53,364][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] added {{opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{rRb0w2-HRuykfit0cP9KxQ}{10.244.2.4}{10.244.2.4:9300}{dimr}{shard_indexing_pressure_enabled=true}}, term: 1, version: 54, reason: ApplyCommitRequest{term=1, version=54, sourceNode={opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}}
+[2026-12-06T16:43:53,396][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Cluster node changed, node removed: false, node added: true
+[2026-12-06T16:43:53,398][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Node added: [oh3gsi4aT26eKoaeKk61CQ]
+[2026-12-06T16:43:53,402][INFO ][o.o.m.a.MLModelAutoReDeployer] [opensearch-1] model auto reloading should be initialized by cluster manager node only, current node id is empty or current node not cluster manager!
+[2026-12-06T16:43:53,419][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Add data node to version hash ring: oh3gsi4aT26eKoaeKk61CQ
+[2026-12-06T16:43:53,420][INFO ][o.o.t.c.HashRing         ] [opensearch-1] All nodes with known version: {ZDMsc4VQSoSavjOxPVdfGQ=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}, YmG2LE0cTjObeZhsbaMw3A=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}, oh3gsi4aT26eKoaeKk61CQ=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}}
+[2026-12-06T16:43:53,423][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Hash ring build result: true
+[2026-12-06T16:43:54,922][INFO ][o.o.c.s.ClusterSettings  ] [opensearch-1] updating [cluster.routing.allocation.enable] from [primaries] to [all]
+[2026-12-06T16:43:55,574][INFO ][o.o.i.r.RecoverySourceHandler] [opensearch-1] [p4-events][1][recover to opensearch-2] finalizing recovery took [32.6ms]
+[2026-12-06T16:43:57,509][INFO ][o.o.c.s.ClusterSettings  ] [opensearch-1] updating [cluster.routing.allocation.enable] from [all] to [primaries]
+[2026-12-06T16:43:57,784][INFO ][o.o.c.c.Coordinator      ] [opensearch-1] cluster-manager node [{opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}{shard_indexing_pressure_enabled=true}] failed, restarting discovery
+NodeDisconnectedException[[opensearch-0][10.244.1.3:9300][disconnected] disconnected]
+[2026-12-06T16:43:57,793][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] cluster-manager node changed {previous [{opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}{shard_indexing_pressure_enabled=true}], current []}, term: 1, version: 61, reason: becoming candidate: onLeaderFailure
+[2026-12-06T16:43:57,814][WARN ][o.o.c.NodeConnectionsService] [opensearch-1] failed to connect to {opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}{shard_indexing_pressure_enabled=true} (tried [1] times)
+ConnectTransportException[[opensearch-0][10.244.1.3:9300] connect_exception]; nested: AnnotatedConnectException[Connection refused (connect failed): 10.244.1.3/10.244.1.3:9300]; nested: ConnectException[Connection refused (connect failed)];
+	at org.opensearch.transport.TcpTransport$ChannelsConnectedListener.onFailure(TcpTransport.java:1113)
+	at org.opensearch.core.action.ActionListener.lambda$toBiConsumer$0(ActionListener.java:217)
+	at org.opensearch.common.concurrent.CompletableContext.lambda$addListener$0(CompletableContext.java:64)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(CompletableFuture.java:884)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenCompleteStage(CompletableFuture.java:908)
+	at java.base/java.util.concurrent.CompletableFuture.whenComplete(CompletableFuture.java:2384)
+	at org.opensearch.common.concurrent.CompletableContext.addListener(CompletableContext.java:67)
+	at org.opensearch.transport.netty4.Netty4TcpChannel.addConnectListener(Netty4TcpChannel.java:147)
+	at org.opensearch.transport.TcpTransport.initiateConnection(TcpTransport.java:435)
+	at org.opensearch.transport.TcpTransport.openConnection(TcpTransport.java:395)
+	at org.opensearch.transport.ClusterConnectionManager.internalOpenConnection(ClusterConnectionManager.java:304)
+	at org.opensearch.transport.ClusterConnectionManager.connectToNode(ClusterConnectionManager.java:173)
+	at org.opensearch.transport.TransportService.connectToNode(TransportService.java:581)
+	at org.opensearch.transport.TransportService.connectToNode(TransportService.java:561)
+	at org.opensearch.cluster.NodeConnectionsService$ConnectionTarget$1.doRun(NodeConnectionsService.java:359)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.opensearch.cluster.NodeConnectionsService.connectToNodes(NodeConnectionsService.java:164)
+	at org.opensearch.cluster.service.ClusterApplierService.connectToNodesAndWait(ClusterApplierService.java:634)
+	at org.opensearch.cluster.service.ClusterApplierService.applyChanges(ClusterApplierService.java:590)
+	at org.opensearch.cluster.service.ClusterApplierService.runTask(ClusterApplierService.java:522)
+	at org.opensearch.cluster.service.ClusterApplierService$UpdateTask.run(ClusterApplierService.java:216)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingRunnable.run(ThreadContext.java:952)
+	at org.opensearch.common.util.concurrent.PrioritizedOpenSearchThreadPoolExecutor$TieBreakingPrioritizedRunnable.runAndClean(PrioritizedOpenSearchThreadPoolExecutor.java:299)
+	at org.opensearch.common.util.concurrent.PrioritizedOpenSearchThreadPoolExecutor$TieBreakingPrioritizedRunnable.run(PrioritizedOpenSearchThreadPoolExecutor.java:262)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused (connect failed): 10.244.1.3/10.244.1.3:9300
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:1046)
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:330)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:387)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:435)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:274)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:210)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1214)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[2026-12-06T16:43:58,609][INFO ][o.o.c.c.JoinHelper       ] [opensearch-1] failed to join {opensearch-1}{YmG2LE0cTjObeZhsbaMw3A}{La2iWY4URF2nTXkOA6eHVQ}{10.244.4.7}{10.244.4.7:9300}{dimr}{shard_indexing_pressure_enabled=true} with JoinRequest{sourceNode={opensearch-1}{YmG2LE0cTjObeZhsbaMw3A}{La2iWY4URF2nTXkOA6eHVQ}{10.244.4.7}{10.244.4.7:9300}{dimr}{shard_indexing_pressure_enabled=true}, minimumTerm=1, optionalJoin=Optional[Join{term=2, lastAcceptedTerm=1, lastAcceptedVersion=61, sourceNode={opensearch-1}{YmG2LE0cTjObeZhsbaMw3A}{La2iWY4URF2nTXkOA6eHVQ}{10.244.4.7}{10.244.4.7:9300}{dimr}{shard_indexing_pressure_enabled=true}, targetNode={opensearch-1}{YmG2LE0cTjObeZhsbaMw3A}{La2iWY4URF2nTXkOA6eHVQ}{10.244.4.7}{10.244.4.7:9300}{dimr}{shard_indexing_pressure_enabled=true}}]}
+RemoteTransportException[[opensearch-1][10.244.4.7:9300][internal:cluster/coordination/join]]; nested: CoordinationStateRejectedException[became follower];
+Caused by: CoordinationStateRejectedException[became follower]
+	at org.opensearch.cluster.coordination.JoinHelper$CandidateJoinAccumulator.lambda$close$3(JoinHelper.java:711)
+	at java.base/java.util.HashMap$Values.forEach(HashMap.java:1074)
+	at org.opensearch.cluster.coordination.JoinHelper$CandidateJoinAccumulator.close(JoinHelper.java:711)
+	at org.opensearch.cluster.coordination.Coordinator.becomeFollower(Coordinator.java:829)
+	at org.opensearch.cluster.coordination.Coordinator.onFollowerCheckRequest(Coordinator.java:405)
+	at org.opensearch.cluster.coordination.FollowersChecker$2.doRun(FollowersChecker.java:250)
+	at org.opensearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:1011)
+	at org.opensearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:52)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+[2026-12-06T16:43:58,639][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] cluster-manager node changed {previous [], current [{opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{rRb0w2-HRuykfit0cP9KxQ}{10.244.2.4}{10.244.2.4:9300}{dimr}{shard_indexing_pressure_enabled=true}]}, term: 3, version: 62, reason: ApplyCommitRequest{term=3, version=62, sourceNode={opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{rRb0w2-HRuykfit0cP9KxQ}{10.244.2.4}{10.244.2.4:9300}{dimr}}
+[2026-12-06T16:43:58,735][INFO ][o.o.d.PeerFinder         ] [opensearch-1] setting findPeersInterval to [1s] as node commission status = [true] for local node [{opensearch-1}{YmG2LE0cTjObeZhsbaMw3A}{La2iWY4URF2nTXkOA6eHVQ}{10.244.4.7}{10.244.4.7:9300}{dimr}{shard_indexing_pressure_enabled=true}]
+[2026-12-06T16:43:58,790][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] removed {{opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{f2b40D-zRoilzOI1mDcjpw}{10.244.1.3}{10.244.1.3:9300}{dimr}{shard_indexing_pressure_enabled=true}}, term: 3, version: 63, reason: ApplyCommitRequest{term=3, version=63, sourceNode={opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{rRb0w2-HRuykfit0cP9KxQ}{10.244.2.4}{10.244.2.4:9300}{dimr}}
+[2026-12-06T16:43:58,800][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Cluster node changed, node removed: true, node added: false
+[2026-12-06T16:43:58,800][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Node removed: [ZDMsc4VQSoSavjOxPVdfGQ]
+[2026-12-06T16:43:58,800][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Remove data node from version hash ring: ZDMsc4VQSoSavjOxPVdfGQ
+[2026-12-06T16:43:58,800][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Hash ring build result: true
+[2026-12-06T16:43:58,804][INFO ][o.o.i.s.IndexShard       ] [opensearch-1] [p4-events][0] primary-replica resync completed with 0 operations
+[2026-12-06T16:43:58,818][INFO ][o.o.i.s.IndexShard       ] [opensearch-1] [.opensearch-sap-log-types-config][0] primary-replica resync completed with 0 operations
+[2026-12-06T16:43:58,819][INFO ][o.o.i.s.IndexShard       ] [opensearch-1] [.plugins-ml-config][0] primary-replica resync completed with 0 operations
+[2026-12-06T16:44:27,426][INFO ][o.o.c.s.ClusterApplierService] [opensearch-1] added {{opensearch-0}{ZDMsc4VQSoSavjOxPVdfGQ}{N4eHyxYFSUumP1VFRvf8yg}{10.244.1.4}{10.244.1.4:9300}{dimr}{shard_indexing_pressure_enabled=true}}, term: 3, version: 66, reason: ApplyCommitRequest{term=3, version=66, sourceNode={opensearch-2}{oh3gsi4aT26eKoaeKk61CQ}{rRb0w2-HRuykfit0cP9KxQ}{10.244.2.4}{10.244.2.4:9300}{dimr}}
+[2026-12-06T16:44:27,451][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Cluster node changed, node removed: false, node added: true
+[2026-12-06T16:44:27,454][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Node added: [ZDMsc4VQSoSavjOxPVdfGQ]
+[2026-12-06T16:44:27,456][INFO ][o.o.m.a.MLModelAutoReDeployer] [opensearch-1] model auto reloading should be initialized by cluster manager node only, current node id is empty or current node not cluster manager!
+[2026-12-06T16:44:27,474][INFO ][o.o.t.c.HashRing         ] [opensearch-1] Add data node to version hash ring: ZDMsc4VQSoSavjOxPVdfGQ
+[2026-12-06T16:44:27,475][INFO ][o.o.t.c.HashRing         ] [opensearch-1] All nodes with known version: {ZDMsc4VQSoSavjOxPVdfGQ=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}, YmG2LE0cTjObeZhsbaMw3A=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}, oh3gsi4aT26eKoaeKk61CQ=ADNodeInfo{version=3.10.1, isEligibleDataNode=true}}
+[2026-12-06T16:44:27,475][INFO ][o.o.t.c.ClusterEventListener] [opensearch-1] Hash ring build result: true
+[2026-12-06T16:44:29,398][INFO ][o.o.c.s.ClusterSettings  ] [opensearch-1] updating [cluster.routing.allocation.enable] from [primaries] to [all]
+[2026-12-06T16:44:30,125][INFO ][o.o.i.r.RecoverySourceHandler] [opensearch-1] [.plugins-ml-config][0][recover to opensearch-0] finalizing recovery took [25.7ms]
+[2026-12-06T16:44:30,398][INFO ][o.o.i.r.RecoverySourceHandler] [opensearch-1] [p4-events][0][recover to opensearch-0] finalizing recovery took [9.3ms]
+[2026-12-06T16:44:31,444][INFO ][o.o.i.r.RecoverySourceHandler] [opensearch-1] [.opensearch-sap-log-types-config][0][recover to opensearch-0] finalizing recovery took [273.1ms]
+[2026-12-06T16:44:37,644][INFO ][o.o.r.RepositoriesService] [opensearch-1] created repository [s3][p4-s3] in [7.3ms]
+[2026-12-06T16:44:38,503][INFO ][o.o.r.b.BlobStoreProvider] [opensearch-1] initialized blob store for repository [s3][p4-s3] in [6.8ms]
+[2026-12-06T16:44:42,574][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index p4-events from [false] to [true]
+[2026-12-06T16:44:42,574][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating maxThreadCount from [0] to [2] and maxMergeCount from [0] to [7] for index p4-events.
+[2026-12-06T16:44:42,574][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Initialized index p4-events with maxMergeCount=7, maxThreadCount=2, autoThrottleEnabled=true
+[2026-12-06T16:44:42,575][INFO ][o.o.p.PluginsService     ] [opensearch-1] PluginService:onIndexModule index:[p4-events/koDJSBPdTsSMOlz3wRIGHg]
+[2026-12-06T16:44:42,581][INFO ][o.o.i.MergeSchedulerConfig] [opensearch-1] Updating autoThrottle for index p4-events from [true] to [true]
+[2026-12-06T16:44:44,046][INFO ][o.o.i.r.RecoverySourceHandler] [opensearch-1] [p4-events][1][recover to opensearch-2] finalizing recovery took [9.2ms]

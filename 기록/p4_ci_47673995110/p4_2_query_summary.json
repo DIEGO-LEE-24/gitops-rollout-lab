@@ -1,0 +1,1 @@
+{"requests": 261, "ok": 261, "partial": 0, "failed": 0, "span_s": 52.0, "rate_per_s": 5.02, "ok_p50_ms": 19.9, "ok_p95_ms": 62.3, "ok_max_ms": 841.3, "first_bad": null, "last_bad": null, "longest_bad_streak": 0, "longest_bad_streak_s": 0.0, "errors": {}}
