@@ -1,0 +1,68 @@
+## ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0@if23        UP             203.0.113.10/24 
+eth1@if24        UP             10.10.0.2/24 
+wg0              UNKNOWN        10.99.0.1/24 
+## ip route
+default via 10.10.0.1 dev eth1 
+10.10.0.0/24 dev eth1 proto kernel scope link src 10.10.0.2 
+10.99.0.0/24 dev wg0 proto kernel scope link src 10.99.0.1 
+10.244.0.0/16 dev wg0 scope link 
+unreachable 10.244.0.0/16 metric 1000 
+172.30.0.0/24 dev wg0 scope link 
+unreachable 172.30.0.0/24 metric 1000 
+203.0.113.0/24 dev eth0 proto kernel scope link src 203.0.113.10 
+## wg show
+interface: wg0
+  public key: btVSifN9he3bAKzW2Nx2IcH9CvzqJeKj5o/D3kgHCRI=
+  private key: (hidden)
+  listening port: 51820
+
+peer: G+Zv4yJI+iM87UaQdrcih8DfRVT9nDb9c2U6yB7ErBY=
+  endpoint: 203.0.113.20:51820
+  allowed ips: 172.30.0.0/24, 10.244.0.0/16, 10.99.0.2/32
+  latest handshake: 4 seconds ago
+  transfer: 2.43 KiB received, 2.64 KiB sent
+  persistent keepalive: every 5 seconds
+## nft list ruleset
+# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain DOCKER_OUTPUT {
+		ip daddr 127.0.0.11 tcp dport 53 counter packets 0 bytes 0 xt target "DNAT"
+		ip daddr 127.0.0.11 udp dport 53 counter packets 0 bytes 0 xt target "DNAT"
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr 127.0.0.11 counter packets 0 bytes 0 jump DOCKER_OUTPUT
+	}
+
+	chain DOCKER_POSTROUTING {
+		ip saddr 127.0.0.11 tcp sport 36431 counter packets 0 bytes 0 xt target "SNAT"
+		ip saddr 127.0.0.11 udp sport 47915 counter packets 0 bytes 0 xt target "SNAT"
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip daddr 127.0.0.11 counter packets 0 bytes 0 jump DOCKER_POSTROUTING
+	}
+}
+table inet p5 {
+	set cloud_nets {
+		type ipv4_addr
+		flags interval
+		elements = { 10.244.0.0/16, 172.30.0.0/24 }
+	}
+
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		tcp flags & (syn | rst) == syn tcp option maxseg size set rt mtu comment "mss-clamp"
+		ct state established,related counter packets 36 bytes 2845 accept comment "established"
+		iifname "wg0" ip saddr @cloud_nets ip daddr 10.10.0.10 tcp dport 8080 ct state new counter packets 3 bytes 180 accept comment "cloud-to-svc-allow"
+		iifname "wg0" counter packets 0 bytes 0 reject with icmpx admin-prohibited comment "cloud-other-deny"
+		oifname "wg0" ip saddr 10.10.0.0/24 counter packets 1 bytes 60 accept comment "onprem-to-cloud-allow"
+		counter packets 0 bytes 0 comment "default-drop"
+	}
+}
+## sysctl
+ip_forward=1 rp_filter(all)=2

@@ -1,0 +1,11 @@
+table ip p5wan {
+	chain in {
+		type filter hook input priority filter - 10; policy accept;
+		iifname "eth0" udp dport 51820 counter packets 31 bytes 3896 drop comment "wan-outage-in"
+	}
+
+	chain out {
+		type filter hook output priority filter - 10; policy accept;
+		oifname "eth0" udp dport 51820 counter packets 4 bytes 356 drop comment "wan-outage-out"
+	}
+}

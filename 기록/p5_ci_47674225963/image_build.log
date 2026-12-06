@@ -1,0 +1,93 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 921B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#2 ...
+
+#3 [auth] library/alpine:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#2 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 9.25kB done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#6 resolve docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf done
+#6 sha256:3ea06e4cb95e726ea6c6cc4377570ac4c4050d78710004cbd631ca809daf7e8e 611B / 611B done
+#6 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0B / 3.85MB 0.1s
+#6 sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 9.22kB / 9.22kB done
+#6 sha256:0f49f331d9212aff11b932863be4eb01cdf962969aa86dab7d1ee21ac6f5f52b 1.02kB / 1.02kB done
+#6 sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 3.85MB / 3.85MB 0.2s done
+#6 extracting sha256:881fc932939efef04ca120ad44bbd2c0917851eb247aa4995428afb1e80ede17 0.1s done
+#6 DONE 0.3s
+
+#7 [2/5] RUN apk add --no-cache       wireguard-tools-wg=1.0.20260223-r0       iproute2-minimal=7.0.0-r0       nftables=1.1.6-r1       tcpdump=4.99.6-r1       curl=8.23.0-r0       iputils-ping=20250605-r2       iputils-tracepath=20250605-r2       python3=3.14.10-r2
+#7 0.491 ( 1/40) Installing brotli-libs (1.2.1-r0)
+#7 0.509 ( 2/40) Installing c-ares (1.34.9-r0)
+#7 0.523 ( 3/40) Installing libunistring (1.4.2-r0)
+#7 0.543 ( 4/40) Installing libidn2 (2.3.8-r0)
+#7 0.557 ( 5/40) Installing nghttp2-libs (1.70.0-r0)
+#7 0.570 ( 6/40) Installing libpsl (0.21.5-r3)
+#7 0.583 ( 7/40) Installing zstd-libs (1.6.0-r1)
+#7 0.599 ( 8/40) Installing libcurl (8.23.0-r0)
+#7 0.617 ( 9/40) Installing curl (8.23.0-r0)
+#7 0.631 (10/40) Installing libcap2 (2.78-r0)
+#7 0.644 (11/40) Installing libelf (0.195-r0)
+#7 0.656 (12/40) Installing libmnl (1.0.5-r2)
+#7 0.670 (13/40) Installing iproute2-minimal (7.0.0-r0)
+#7 0.687 (14/40) Installing iputils-ping (20250605-r2)
+#7 0.701 (15/40) Installing iputils-tracepath (20250605-r2)
+#7 0.714 (16/40) Installing gmp (6.3.0-r4)
+#7 0.729 (17/40) Installing jansson (2.15.0-r0)
+#7 0.742 (18/40) Installing libnftnl (1.3.1-r0)
+#7 0.757 (19/40) Installing ncurses-terminfo-base (6.6_p20260516-r0)
+#7 0.770 (20/40) Installing libncursesw (6.6_p20260516-r0)
+#7 0.784 (21/40) Installing readline (8.3.3-r1)
+#7 0.799 (22/40) Installing nftables (1.1.6-r1)
+#7 0.817 (23/40) Installing libexpat (2.11.0-r0)
+#7 0.830 (24/40) Installing libbz2 (1.0.8-r6)
+#7 0.843 (25/40) Installing libffi (3.8.2-r0)
+#7 0.855 (26/40) Installing xz-libs (5.8.5-r0)
+#7 0.869 (27/40) Installing libgcc (15.2.0-r5)
+#7 0.882 (28/40) Installing libstdc++ (15.2.0-r5)
+#7 0.909 (29/40) Installing mpdecimal (4.0.1-r0)
+#7 0.923 (30/40) Installing libpanelw (6.6_p20260516-r0)
+#7 0.935 (31/40) Installing sqlite-libs (3.53.4-r0)
+#7 0.959 (32/40) Installing python3 (3.14.10-r2)
+#7 1.093 (33/40) Installing gdbm (1.26-r0)
+#7 1.106 (34/40) Installing python3-ndbm (3.14.10-r3)
+#7 1.118 (35/40) Installing python3-pycache-pyc0 (3.14.10-r2)
+#7 1.208 (36/40) Installing pyc (3.14.10-r2)
+#7 1.208 (37/40) Installing python3-pyc (3.14.10-r2)
+#7 1.208 (38/40) Installing libpcap (1.10.7-r0)
+#7 1.223 (39/40) Installing tcpdump (4.99.6-r1)
+#7 1.242 (40/40) Installing wireguard-tools-wg (1.0.20260223-r0)
+#7 1.256 Executing busybox-1.37.0-r31.trigger
+#7 1.261 OK: 56.8 MiB in 56 packages
+#7 DONE 3.6s
+
+#8 [3/5] COPY p5svc.py p5probe.py /opt/p5/
+#8 DONE 0.0s
+
+#9 [4/5] COPY p5gw.sh /usr/local/bin/p5gw
+#9 DONE 0.0s
+
+#10 [5/5] RUN chmod 0755 /usr/local/bin/p5gw  && python3 -m py_compile /opt/p5/p5svc.py /opt/p5/p5probe.py
+#10 DONE 0.2s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.0s done
+#11 writing image sha256:139ec981aa9337b3332f9e5d8a9cec82f41ea9dab55a01530809c1bf2b1b3b41 done
+#11 naming to docker.io/library/p5-net:ci done
+#11 DONE 1.0s
