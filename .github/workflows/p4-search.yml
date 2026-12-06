@@ -1,0 +1,152 @@
+# P4 · 검색 클러스터 운영(OpenSearch 3노드)을 GitHub Actions 일회용 러너의 kind 클러스터(제어 1 + 작업 3)에서 돌린다.
+# 하는 일: 도구 단위 시험 → 이미지(공식 OpenSearch 3.10.1 + repository-s3) 빌드 → kind + S3 호환 저장소 + OpenSearch 3노드
+#          → 색인 템플릿 · 합성 문서 적재 → 검색 중 노드 손실 → 순차 재시작 절차 → S3 스냅숏 · 색인 삭제 · 복원
+#          → 요약 · 진단 → 기록 가지(ci-records/p4-<실행 번호>-<시도>) → 클러스터 삭제.
+# 주요 값은 ::notice 주석으로 낸다. 외부 서비스 · 저장소 비밀값 없음(S3 자격 증명은 실행 때 무작위로 만들고 출력하지 않음).
+# 기록 가지 push는 GITHUB_TOKEN으로 하므로 워크플로를 다시 부르지 않는다.
+name: p4-search-cluster
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab/p4-search-cluster, main]
+    paths:
+      - "search-cluster/**"
+      - "!search-cluster/README.md"
+      - "artifacts-pipeline/k8s/storage.yaml"
+      - ".github/workflows/p4-search.yml"
+
+permissions:
+  contents: write   # 기록 가지 push용(이 저장소 안만)
+
+concurrency:
+  group: p4-search-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KIND_VERSION: v0.33.0
+  KUBECTL_VERSION: v1.37.0
+  P4_OUT: 기록/p4_ci_${{ github.run_id }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  p4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # 이미지(약 1.7GB)를 작업 노드 3대에 적재해도 디스크가 충분해(run 47673995110 때 정리 전 85G 남음) 정리 단계는 두지 않는다.
+      - name: 러너 사양
+        run: |
+          mkdir -p "$P4_OUT"
+          spec="$(nproc) CPU · $(free -m | awk '/^Mem:/{print $2}')MB · 디스크 $(df -h / | awk 'NR==2{print $4" 남음 / "$2}') · vm.max_map_count $(sysctl -n vm.max_map_count) · 커밋 ${GITHUB_SHA::7}"
+          echo "::notice title=P4 runner::$spec"
+          { echo "job_start=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; echo "run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"; echo "commit=${GITHUB_SHA}"; echo "runner=$spec"; } >> "$P4_OUT/results.env"
+
+      - name: 도구 설치(kind · kubectl · 체크섬 확인)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLo kind "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          curl -fsSLo kind.sha256sum "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64.sha256sum"
+          echo "$(cut -d' ' -f1 kind.sha256sum)  kind" | sha256sum -c -
+          curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          curl -fsSLo kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          install -m 0755 kind kubectl "$HOME/bin/"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: 도구 단위 시험(p4tool · 클러스터 없이)
+        run: |
+          python3 -m unittest discover -s search-cluster/tools -v 2>&1 | tee "$P4_OUT/unittest.log"
+          echo "::notice title=P4 unittest::$(grep -E '^Ran ' "$P4_OUT/unittest.log") $(tail -1 "$P4_OUT/unittest.log") · $(python3 --version) · $(aws --version 2>&1 | cut -d' ' -f1) · $(jq --version) · $(curl --version | head -1 | cut -d' ' -f1-2)"
+
+      - name: 이미지 빌드(공식 OpenSearch 3.10.1 + repository-s3)
+        id: image
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          t=$(date +%s)
+          docker build -t p4-opensearch:3.10.1-s3 search-cluster/image > "$P4_OUT/image_build.log" 2>&1 || {
+            echo "::error title=P4 docker build::$(tail -c 900 "$P4_OUT/image_build.log" | tr '\n' ' ')"; exit 1; }
+          sec=$(( $(date +%s) - t ))
+          tail -8 "$P4_OUT/image_build.log"
+          docker run --rm --entrypoint /usr/share/opensearch/bin/opensearch-plugin p4-opensearch:3.10.1-s3 list > "$P4_OUT/image_plugins.txt"
+          n=$(wc -l < "$P4_OUT/image_plugins.txt")
+          s3=$(grep -c '^repository-s3' "$P4_OUT/image_plugins.txt" || true)
+          info="p4-opensearch:3.10.1-s3 $(docker image inspect p4-opensearch:3.10.1-s3 --format '{{.Id}}' | cut -c1-19) · $(docker image inspect p4-opensearch:3.10.1-s3 --format '{{.Size}}' | awk '{printf "%.0fMB", $1/1e6}') · 빌드 ${sec}초 · 플러그인 ${n}개(repository-s3 ${s3})"
+          echo "::notice title=P4 image::$info"
+          echo "image=$info" >> "$P4_OUT/results.env"
+          [ "$s3" = 1 ] || { echo "::error title=P4 image::repository-s3 없음"; exit 1; }
+          # 시작 스크립트가 쓰는 키스토어 명령을 클러스터 전에 한 번 확인(시험 값)
+          docker run --rm --entrypoint /bin/bash p4-opensearch:3.10.1-s3 -c \
+            'set -e; cd /usr/share/opensearch; printf x | bin/opensearch-keystore add --stdin --force s3.client.default.access_key; bin/opensearch-keystore list' \
+            > "$P4_OUT/image_keystore_check.txt" 2>&1 || {
+            echo "::error title=P4 keystore::$(tail -c 900 "$P4_OUT/image_keystore_check.txt" | tr '\n' ' ')"; exit 1; }
+          echo "::notice title=P4 keystore check::$(grep -v '^$' "$P4_OUT/image_keystore_check.txt" | tail -3 | tr '\n' ' ')"
+
+      - name: P4-0 kind(제어 1 + 작업 3) + S3 호환 저장소 + OpenSearch 3노드
+        id: up
+        timeout-minutes: 15
+        run: bash search-cluster/scripts/p4_0_up.sh 2>&1 | tee "$P4_OUT/p4_0_up.log"
+
+      - name: P4-1 색인 템플릿 + 합성 문서 적재
+        id: load
+        timeout-minutes: 8
+        run: bash search-cluster/scripts/p4_1_load.sh 2>&1 | tee "$P4_OUT/p4_1_load.log"
+
+      - name: P4-2 검색 중 노드 손실(파드 삭제)
+        id: loss
+        timeout-minutes: 10
+        run: bash search-cluster/scripts/p4_2_node_loss.sh 2>&1 | tee "$P4_OUT/p4_2_node_loss.log"
+
+      - name: P4-3 순차 재시작 절차(primaries → 축출 → 합류 → all → green)
+        id: rolling
+        timeout-minutes: 20
+        run: bash search-cluster/scripts/p4_3_rolling.sh 2>&1 | tee "$P4_OUT/p4_3_rolling.log"
+
+      - name: P4-4 S3 스냅숏 → 색인 삭제 → 복원 → 대조
+        id: snapshot
+        timeout-minutes: 10
+        run: bash search-cluster/scripts/p4_4_snapshot.sh 2>&1 | tee "$P4_OUT/p4_4_snapshot.log"
+
+      - name: 요약 · 진단(작업 요약 칸 · 기록 폴더)
+        if: always()
+        timeout-minutes: 5
+        run: bash search-cluster/scripts/p4_9_summary.sh ${{ job.status == 'success' && 'ok' || 'failed' }} 2>&1 | tee "$P4_OUT/p4_9_summary.log"
+
+      - name: 기록 올리기(아티팩트)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: p4-search-records-${{ github.run_id }}
+          path: ${{ env.P4_OUT }}/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: 기록 가지에 커밋(ci-records/p4-<실행 번호>-<시도>)
+        if: always()
+        env:
+          STEP_OUTCOMES: "image=${{ steps.image.outcome }} up=${{ steps.up.outcome }} load=${{ steps.load.outcome }} loss=${{ steps.loss.outcome }} rolling=${{ steps.rolling.outcome }} snapshot=${{ steps.snapshot.outcome }} job=${{ job.status }}"
+        run: |
+          set -euo pipefail
+          mkdir -p "$P4_OUT"
+          echo "$STEP_OUTCOMES" > "$P4_OUT/step_outcomes.txt"
+          echo "job_end=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$P4_OUT/results.env"
+          br="ci-records/p4-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$br"
+          git add -f "$P4_OUT"
+          if git diff --cached --quiet; then echo "새 기록 없음"; exit 0; fi
+          git commit -q -m "CI 기록 P4 ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (커밋 ${GITHUB_SHA::7})"
+          git push -q origin "$br"
+          echo "올린 가지: $br"
+
+      - name: 클러스터 삭제
+        if: always()
+        run: kind delete cluster --name p4-search || true

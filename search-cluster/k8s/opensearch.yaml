@@ -1,0 +1,134 @@
+# P4 OpenSearch 3노드(StatefulSet). 세 노드 모두 모든 역할(cluster_manager · data · ingest …).
+# - 파드 반친화(required) → 작업 노드 3대에 한 개씩 · PVC(local-path)라 지워진 파드는 같은 노드 · 같은 데이터로 돌아온다.
+# - PodDisruptionBudget maxUnavailable 1 → 축출(eviction) API로는 한 번에 한 파드만 내릴 수 있다.
+# - 힙 512m(실습용 작은 값) · 보안 플러그인 끔(실습 한계: TLS · 인증 없음).
+# - S3 스냅숏: repository-s3 플러그인(이미지에서 설치) · 자격 증명은 Secret s3-cred → 시작 스크립트가 키스토어에 넣음.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opensearch-config
+  namespace: p4-search
+data:
+  opensearch.yml: |
+    cluster.name: p4-search
+    network.host: 0.0.0.0
+    discovery.seed_hosts: opensearch-headless
+    cluster.initial_cluster_manager_nodes: opensearch-0,opensearch-1,opensearch-2
+    plugins.security.disabled: true
+    s3.client.default.endpoint: s3.p4-search.svc.cluster.local:7070
+    s3.client.default.protocol: http
+    s3.client.default.path_style_access: true
+    s3.client.default.region: us-east-1
+    # 세 노드가 러너 디스크 하나를 같이 쓰므로 비율 대신 남은 용량 절대값으로(러너의 다른 사용량에 휘둘리지 않게)
+    cluster.routing.allocation.disk.watermark.low: 3gb
+    cluster.routing.allocation.disk.watermark.high: 2gb
+    cluster.routing.allocation.disk.watermark.flood_stage: 1gb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensearch-headless
+  namespace: p4-search
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true   # 준비 전에도 서로 찾아 클러스터를 이루게
+  selector: {app: opensearch}
+  ports:
+    - {name: http, port: 9200}
+    - {name: transport, port: 9300}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opensearch
+  namespace: p4-search
+spec:
+  type: NodePort
+  selector: {app: opensearch}
+  ports:
+    - {name: http, port: 9200, targetPort: 9200, nodePort: 30920}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: opensearch
+  namespace: p4-search
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: {app: opensearch}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: opensearch
+  namespace: p4-search
+spec:
+  serviceName: opensearch-headless
+  replicas: 3
+  podManagementPolicy: Parallel   # 첫 구성 때 세 노드가 함께 떠야 선출이 된다
+  selector:
+    matchLabels: {app: opensearch}
+  template:
+    metadata:
+      labels: {app: opensearch}
+    spec:
+      terminationGracePeriodSeconds: 60
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels: {app: opensearch}
+              topologyKey: kubernetes.io/hostname
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: opensearch
+          image: p4-opensearch:3.10.1-s3   # CI에서 빌드해 kind load(레지스트리 없음)
+          imagePullPolicy: Never
+          env:
+            - name: node.name
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - {name: OPENSEARCH_JAVA_OPTS, value: "-Xms512m -Xmx512m"}
+            - {name: DISABLE_SECURITY_PLUGIN, value: "true"}
+            - {name: DISABLE_INSTALL_DEMO_CONFIG, value: "true"}
+            - {name: DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI, value: "true"}
+            - {name: AWS_EC2_METADATA_DISABLED, value: "true"}
+            # S3 호환 저장소용: 요청 체크섬은 필요할 때만(AWS SDK v2 기본값 변경 대응)
+            - {name: AWS_REQUEST_CHECKSUM_CALCULATION, value: "when_required"}
+            - {name: AWS_RESPONSE_CHECKSUM_VALIDATION, value: "when_required"}
+            - name: S3_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: s3-cred, key: access}}
+            - name: S3_SECRET_KEY
+              valueFrom: {secretKeyRef: {name: s3-cred, key: secret}}
+          ports:
+            - {name: http, containerPort: 9200}
+            - {name: transport, containerPort: 9300}
+          resources:
+            requests: {cpu: 300m, memory: 1Gi}
+            limits: {memory: 2Gi}
+          startupProbe:
+            httpGet: {path: "/_cluster/health?local=true", port: 9200}
+            periodSeconds: 2
+            failureThreshold: 120
+          readinessProbe:
+            httpGet: {path: "/_cluster/health?local=true", port: 9200}
+            periodSeconds: 3
+            timeoutSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - {name: data, mountPath: /usr/share/opensearch/data}
+            - {name: config, mountPath: /usr/share/opensearch/config/opensearch.yml, subPath: opensearch.yml}
+      volumes:
+        - name: config
+          configMap: {name: opensearch-config}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 2Gi

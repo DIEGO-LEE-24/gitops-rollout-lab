@@ -1,0 +1,13 @@
+# P4 kind 클러스터: 제어 노드 1 + 작업 노드 3. 노드 이미지는 kind v0.33.0 기본값(바이너리에 다이제스트로 고정됨).
+# 러너에서 NodePort로 직접 닿게 포트 두 개를 제어 노드에 연결한다(파드가 바뀌어도 끊기지 않게 port-forward 대신).
+#   30920 → OpenSearch HTTP(서비스 opensearch) · 30707 → S3 호환 저장소(서비스 s3-nodeport)
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - {containerPort: 30920, hostPort: 30920, listenAddress: "127.0.0.1", protocol: TCP}
+      - {containerPort: 30707, hostPort: 30707, listenAddress: "127.0.0.1", protocol: TCP}
+  - role: worker
+  - role: worker
+  - role: worker
