@@ -1,0 +1,3 @@
+실험	커밋	terraform apply(초)	push(초)	push→Application(초)	push→동기화(초)	동기화→Job 완료(초)	합계(초)	서버: PodScheduled→completionTime(초)	서버: 컨테이너 실행(초)	노드	GPU 할당량 사용 최대	Terraform 자원	Argo 자원
+gpu-finetune	ef610fa	0.9	0.6	0.6	0.7	12.8	15.0	13	10	p6-launch-worker2×1	2	6	1
+cpu-sweep	4ae800f	0.4	0.6	0.6	0.7	8.1	9.9	8	5	p6-launch-worker×3	0	6	1

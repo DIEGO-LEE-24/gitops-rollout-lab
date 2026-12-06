@@ -1,0 +1,22 @@
+시각 2026-12-06T22:16:08Z · 실험 폴더 삭제 · 할당량 드리프트
+22:16:09.704Z Job 삭제 관찰(push +0.7초) · 22:16:09.668Z Application 삭제 관찰(push +0.7초)
+2026-12-06T22:16:17Z terraform apply 7.5초 · Apply complete! Resources: 0 added, 0 changed, 6 destroyed.
+  kubectl get namespace exp-gpu-finetune → Error from server (NotFound): namespaces "exp-gpu-finetune" not found
+  Application 수 35 → 34
+module.experiment["gpu-finetune"].kubernetes_resource_quota_v1.this: Destroying... [id=exp-gpu-finetune/experiment-quota]
+module.experiment["gpu-finetune"].kubernetes_role_binding_v1.runner: Destroying... [id=exp-gpu-finetune/experiment-read]
+module.experiment["gpu-finetune"].kubernetes_limit_range_v1.this: Destroying... [id=exp-gpu-finetune/experiment-defaults]
+module.experiment["gpu-finetune"].kubernetes_resource_quota_v1.this: Destruction complete after 0s
+module.experiment["gpu-finetune"].kubernetes_limit_range_v1.this: Destruction complete after 0s
+module.experiment["gpu-finetune"].kubernetes_role_binding_v1.runner: Destruction complete after 0s
+module.experiment["gpu-finetune"].kubernetes_service_account_v1.runner: Destroying... [id=exp-gpu-finetune/runner]
+module.experiment["gpu-finetune"].kubernetes_role_v1.runner: Destroying... [id=exp-gpu-finetune/experiment-read]
+module.experiment["gpu-finetune"].kubernetes_service_account_v1.runner: Destruction complete after 0s
+module.experiment["gpu-finetune"].kubernetes_role_v1.runner: Destruction complete after 0s
+module.experiment["gpu-finetune"].kubernetes_namespace_v1.this: Destroying... [id=exp-gpu-finetune]
+module.experiment["gpu-finetune"].kubernetes_namespace_v1.this: Destruction complete after 6s
+::notice title=P6 가드레일 폴더 삭제::gpu-finetune 폴더 삭제 push → Job 삭제 +0.7초 · Application 삭제 +0.7초 → terraform apply 7.5초(Apply complete! Resources: 0 added, 0 changed, 6 destroyed.) → Error from server (NotFound): namespaces "exp-gpu-finetune" not found · Application 35→34
+resourcequota/experiment-quota patched
+Plan: 0 to add, 1 to change, 0 to destroy.
+2026-12-06T22:16:18Z requests.nvidia.com/gpu 0 → 2(kubectl) · plan 종료코드 0 → 2 → apply 뒤 0 · 되돌린 값 0 · 감지된 외부 변경 ~ "requests.nvidia.com/gpu" = "0" -> "2" · 적용 예정 ~ "requests.nvidia.com/gpu" = "2" -> "0"
+::notice title=P6 TF 드리프트::exp-cpu-baseline requests.nvidia.com/gpu 0→2(kubectl · 2026-12-06T22:16:18Z) · plan -detailed-exitcode 0 → 2 → apply 뒤 0(기대 0 · 2 · 0) · 감지된 외부 변경 ~ "requests.nvidia.com/gpu" = "0" -> "2" · 적용 예정 ~ "requests.nvidia.com/gpu" = "2" -> "0" · 되돌린 값 0

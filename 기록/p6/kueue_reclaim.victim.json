@@ -1,0 +1,171 @@
+{
+  "apiVersion": "kueue.x-k8s.io/v1beta2",
+  "kind": "Workload",
+  "metadata": {
+    "creationTimestamp": "2026-12-06T22:19:57Z",
+    "finalizers": [
+      "kueue.x-k8s.io/resource-in-use"
+    ],
+    "generation": 1,
+    "labels": {
+      "kueue.x-k8s.io/job-uid": "7ad43f58-f107-4545-a0fb-020af3635b2f"
+    },
+    "name": "job-long-1-8fbb9",
+    "namespace": "exp-kq-borrow",
+    "ownerReferences": [
+      {
+        "apiVersion": "batch/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Job",
+        "name": "long-1",
+        "uid": "7ad43f58-f107-4545-a0fb-020af3635b2f"
+      }
+    ],
+    "resourceVersion": "4607",
+    "uid": "3e888d4d-b681-4967-be0d-e292d9d0bc64"
+  },
+  "spec": {
+    "active": true,
+    "podSets": [
+      {
+        "count": 1,
+        "name": "main",
+        "template": {
+          "metadata": {
+            "labels": {
+              "batch.kubernetes.io/job-name": "long-1",
+              "lab/gpu": "true",
+              "lab/type": "training"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "args": [
+                  "trap 'echo \"SIGTERM $(date -u +%T)\"; exit 143' TERM\necho \"start $(date -u +%T) node $NODE_NAME\"\ni=0\nwhile [ $i -lt 600 ]; do sleep 1; i=$((i + 1)); done\necho \"done $(date -u +%T)\"\n"
+                ],
+                "command": [
+                  "sh",
+                  "-c"
+                ],
+                "env": [
+                  {
+                    "name": "NODE_NAME",
+                    "valueFrom": {
+                      "fieldRef": {
+                        "apiVersion": "v1",
+                        "fieldPath": "spec.nodeName"
+                      }
+                    }
+                  }
+                ],
+                "image": "busybox:1.37.0",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "train",
+                "resources": {
+                  "limits": {
+                    "cpu": "500m",
+                    "memory": "64Mi",
+                    "nvidia.com/gpu": "2"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "32Mi",
+                    "nvidia.com/gpu": "2"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Never",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "serviceAccount": "runner",
+            "serviceAccountName": "runner",
+            "terminationGracePeriodSeconds": 5
+          }
+        },
+        "topologyRequest": {
+          "podIndexLabel": "batch.kubernetes.io/job-completion-index"
+        }
+      }
+    ],
+    "priority": 0,
+    "queueName": "gpu"
+  },
+  "status": {
+    "accumulatedPastExecutionTimeSeconds": 6,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-06T22:20:03Z",
+        "message": "couldn't assign flavors to pod set main: insufficient unused quota for nvidia.com/gpu in flavor fake-gpu, 2 more needed",
+        "observedGeneration": 1,
+        "reason": "WaitingForQuota",
+        "status": "False",
+        "type": "QuotaReserved"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T22:20:02Z",
+        "message": "Preempted to accommodate a workload (UID: 594361fb-2aac-45cf-b8e3-baa3063ba8d3, JobUID: ac939e60-3390-4301-b15e-24af39e6266d) due to reclamation within the cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a",
+        "observedGeneration": 1,
+        "reason": "Preempted",
+        "status": "True",
+        "type": "Evicted"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T22:20:03Z",
+        "message": "The workload has no reservation",
+        "observedGeneration": 1,
+        "reason": "NoReservation",
+        "status": "False",
+        "type": "Admitted"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T22:20:02Z",
+        "message": "Preempted to accommodate a workload (UID: 594361fb-2aac-45cf-b8e3-baa3063ba8d3, JobUID: ac939e60-3390-4301-b15e-24af39e6266d) due to reclamation within the cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a",
+        "reason": "InCohortReclamation",
+        "status": "True",
+        "type": "Preempted"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T22:20:03Z",
+        "message": "Preempted to accommodate a workload (UID: 594361fb-2aac-45cf-b8e3-baa3063ba8d3, JobUID: ac939e60-3390-4301-b15e-24af39e6266d) due to reclamation within the cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a",
+        "observedGeneration": 1,
+        "reason": "Preempted",
+        "status": "True",
+        "type": "Requeued"
+      },
+      {
+        "lastTransitionTime": "2026-12-06T22:20:03Z",
+        "message": "Not all pods are ready or succeeded",
+        "observedGeneration": 1,
+        "reason": "WaitForStart",
+        "status": "False",
+        "type": "PodsReady"
+      }
+    ],
+    "resourceRequests": [
+      {
+        "name": "main",
+        "resources": {
+          "cpu": "100m",
+          "memory": "32Mi",
+          "nvidia.com/gpu": "2"
+        }
+      }
+    ],
+    "schedulingStats": {
+      "evictions": [
+        {
+          "count": 1,
+          "reason": "Preempted",
+          "underlyingCause": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,155 @@
+apiVersion: v1
+items:
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: ClusterQueue
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"kueue.x-k8s.io/v1beta2","kind":"ClusterQueue","metadata":{"annotations":{},"name":"team-a"},"spec":{"cohortName":"gpu-pool","namespaceSelector":{},"preemption":{"reclaimWithinCohort":"Any","withinClusterQueue":"LowerPriority"},"queueingStrategy":"BestEffortFIFO","resourceGroups":[{"coveredResources":["cpu","memory","nvidia.com/gpu"],"flavors":[{"name":"fake-gpu","resources":[{"name":"cpu","nominalQuota":2},{"name":"memory","nominalQuota":"1Gi"},{"name":"nvidia.com/gpu","nominalQuota":2}]}]}]}}
+    creationTimestamp: "2026-12-06T22:19:06Z"
+    finalizers:
+    - kueue.x-k8s.io/resource-in-use
+    generation: 1
+    name: team-a
+    resourceVersion: "4819"
+    uid: 69b653a3-ce50-4908-8c31-e053a40a061e
+  spec:
+    cohortName: gpu-pool
+    flavorFungibility:
+      whenCanBorrow: MayStopSearch
+      whenCanPreempt: TryNextFlavor
+    namespaceSelector: {}
+    preemption:
+      borrowWithinCohort:
+        policy: Never
+      reclaimWithinCohort: Any
+      withinClusterQueue: LowerPriority
+    queueingStrategy: BestEffortFIFO
+    resourceGroups:
+    - coveredResources:
+      - cpu
+      - memory
+      - nvidia.com/gpu
+      flavors:
+      - name: fake-gpu
+        resources:
+        - name: cpu
+          nominalQuota: "2"
+        - name: memory
+          nominalQuota: 1Gi
+        - name: nvidia.com/gpu
+          nominalQuota: "2"
+    stopPolicy: None
+  status:
+    admittedWorkloads: 1
+    conditions:
+    - lastTransitionTime: "2026-12-06T22:19:06Z"
+      message: Can admit new workloads
+      observedGeneration: 1
+      reason: Ready
+      status: "True"
+      type: Active
+    flavorsReservation:
+    - name: fake-gpu
+      resources:
+      - borrowed: "0"
+        name: cpu
+        total: 100m
+      - borrowed: "0"
+        name: memory
+        total: 32Mi
+      - borrowed: "0"
+        name: nvidia.com/gpu
+        total: "2"
+    flavorsUsage:
+    - name: fake-gpu
+      resources:
+      - borrowed: "0"
+        name: cpu
+        total: 100m
+      - borrowed: "0"
+        name: memory
+        total: 32Mi
+      - borrowed: "0"
+        name: nvidia.com/gpu
+        total: "2"
+    pendingWorkloads: 1
+    reservingWorkloads: 1
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: ClusterQueue
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"kueue.x-k8s.io/v1beta2","kind":"ClusterQueue","metadata":{"annotations":{},"name":"team-b"},"spec":{"cohortName":"gpu-pool","namespaceSelector":{},"preemption":{"reclaimWithinCohort":"Any","withinClusterQueue":"LowerPriority"},"queueingStrategy":"BestEffortFIFO","resourceGroups":[{"coveredResources":["cpu","memory","nvidia.com/gpu"],"flavors":[{"name":"fake-gpu","resources":[{"name":"cpu","nominalQuota":2},{"name":"memory","nominalQuota":"1Gi"},{"name":"nvidia.com/gpu","nominalQuota":2}]}]}]}}
+    creationTimestamp: "2026-12-06T22:19:06Z"
+    finalizers:
+    - kueue.x-k8s.io/resource-in-use
+    generation: 1
+    name: team-b
+    resourceVersion: "4622"
+    uid: 93fa08c9-c207-40f9-af84-dae73a89a7f9
+  spec:
+    cohortName: gpu-pool
+    flavorFungibility:
+      whenCanBorrow: MayStopSearch
+      whenCanPreempt: TryNextFlavor
+    namespaceSelector: {}
+    preemption:
+      borrowWithinCohort:
+        policy: Never
+      reclaimWithinCohort: Any
+      withinClusterQueue: LowerPriority
+    queueingStrategy: BestEffortFIFO
+    resourceGroups:
+    - coveredResources:
+      - cpu
+      - memory
+      - nvidia.com/gpu
+      flavors:
+      - name: fake-gpu
+        resources:
+        - name: cpu
+          nominalQuota: "2"
+        - name: memory
+          nominalQuota: 1Gi
+        - name: nvidia.com/gpu
+          nominalQuota: "2"
+    stopPolicy: None
+  status:
+    admittedWorkloads: 1
+    conditions:
+    - lastTransitionTime: "2026-12-06T22:19:06Z"
+      message: Can admit new workloads
+      observedGeneration: 1
+      reason: Ready
+      status: "True"
+      type: Active
+    flavorsReservation:
+    - name: fake-gpu
+      resources:
+      - borrowed: "0"
+        name: cpu
+        total: 100m
+      - borrowed: "0"
+        name: memory
+        total: 32Mi
+      - borrowed: "0"
+        name: nvidia.com/gpu
+        total: "2"
+    flavorsUsage:
+    - name: fake-gpu
+      resources:
+      - borrowed: "0"
+        name: cpu
+        total: 100m
+      - borrowed: "0"
+        name: memory
+        total: 32Mi
+      - borrowed: "0"
+        name: nvidia.com/gpu
+        total: "2"
+    pendingWorkloads: 0
+    reservingWorkloads: 1
+kind: List
+metadata:
+  resourceVersion: ""

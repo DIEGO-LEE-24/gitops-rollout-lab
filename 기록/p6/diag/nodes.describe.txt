@@ -1,0 +1,257 @@
+Name:               p6-launch-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=p6-launch-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+                    node.kubernetes.io/exclude-from-external-load-balancers=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 06 Dec 2026 22:13:59 +0000
+Taints:             node-role.kubernetes.io/control-plane:NoSchedule
+Unschedulable:      false
+Lease:
+  HolderIdentity:  p6-launch-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Sun, 06 Dec 2026 22:20:29 +0000
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sun, 06 Dec 2026 22:17:35 +0000   Sun, 06 Dec 2026 22:13:58 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sun, 06 Dec 2026 22:17:35 +0000   Sun, 06 Dec 2026 22:13:58 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sun, 06 Dec 2026 22:17:35 +0000   Sun, 06 Dec 2026 22:13:58 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sun, 06 Dec 2026 22:17:35 +0000   Sun, 06 Dec 2026 22:14:21 +0000   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.18.0.2
+  Hostname:    p6-launch-control-plane
+Capacity:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16078384Ki
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16078384Ki
+  pods:               110
+System Info:
+  Machine ID:                 387bb77fb7e74f76b3698c01833a82ed
+  System UUID:                c79ef861-5f6a-4729-a595-cf6b121e6f59
+  Boot ID:                    10ca66bf-4bb3-476f-b343-bf95a195daaa
+  Kernel Version:             7.0.0-1018-aws
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/p6-launch/p6-launch-control-plane
+Non-terminated Pods:          (9 in total)
+  Namespace                   Name                                               CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                               ------------  ----------  ---------------  -------------  ---
+  kube-system                 coredns-559f6c778d-htp59                           100m (2%)     0 (0%)      70Mi (0%)        170Mi (1%)     6m21s
+  kube-system                 coredns-559f6c778d-ltgrm                           100m (2%)     0 (0%)      70Mi (0%)        170Mi (1%)     6m21s
+  kube-system                 etcd-p6-launch-control-plane                       100m (2%)     0 (0%)      100Mi (0%)       0 (0%)         6m30s
+  kube-system                 kindnet-d9q24                                      100m (2%)     0 (0%)      50Mi (0%)        0 (0%)         6m21s
+  kube-system                 kube-apiserver-p6-launch-control-plane             250m (6%)     0 (0%)      0 (0%)           0 (0%)         6m30s
+  kube-system                 kube-controller-manager-p6-launch-control-plane    200m (5%)     0 (0%)      0 (0%)           0 (0%)         6m30s
+  kube-system                 kube-proxy-7t7tk                                   0 (0%)        0 (0%)      0 (0%)           0 (0%)         6m21s
+  kube-system                 kube-scheduler-p6-launch-control-plane             100m (2%)     0 (0%)      0 (0%)           0 (0%)         6m31s
+  local-path-storage          local-path-provisioner-75f7fc7dc5-xc94n            0 (0%)        0 (0%)      0 (0%)           0 (0%)         6m21s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                950m (23%)  0 (0%)
+  memory             290Mi (1%)  340Mi (2%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+
+
+Name:               p6-launch-worker
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=p6-launch-worker
+                    kubernetes.io/os=linux
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 06 Dec 2026 22:14:13 +0000
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  p6-launch-worker
+  AcquireTime:     <unset>
+  RenewTime:       Sun, 06 Dec 2026 22:20:30 +0000
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sun, 06 Dec 2026 22:19:18 +0000   Sun, 06 Dec 2026 22:14:13 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sun, 06 Dec 2026 22:19:18 +0000   Sun, 06 Dec 2026 22:14:13 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sun, 06 Dec 2026 22:19:18 +0000   Sun, 06 Dec 2026 22:14:13 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sun, 06 Dec 2026 22:19:18 +0000   Sun, 06 Dec 2026 22:14:25 +0000   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.18.0.4
+  Hostname:    p6-launch-worker
+Capacity:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16078384Ki
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16078384Ki
+  pods:               110
+System Info:
+  Machine ID:                 4cbb5500bf8a474cb5cce10947bf65cb
+  System UUID:                1bdd7313-9f16-4699-bf86-cf914ba22b4b
+  Boot ID:                    10ca66bf-4bb3-476f-b343-bf95a195daaa
+  Kernel Version:             7.0.0-1018-aws
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.1.0/24
+PodCIDRs:                     10.244.1.0/24
+ProviderID:                   kind://docker/p6-launch/p6-launch-worker
+Non-terminated Pods:          (38 in total)
+  Namespace                   Name                                                 CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                                 ------------  ----------  ---------------  -------------  ---
+  argocd                      argocd-application-controller-0                      0 (0%)        0 (0%)      0 (0%)           0 (0%)         5m42s
+  argocd                      argocd-applicationset-controller-84955b6657-276z7    0 (0%)        0 (0%)      0 (0%)           0 (0%)         5m42s
+  argocd                      argocd-redis-7b9f7b78dd-9kv74                        0 (0%)        0 (0%)      0 (0%)           0 (0%)         5m42s
+  argocd                      argocd-repo-server-867cf7b956-l6x2v                  0 (0%)        0 (0%)      0 (0%)           0 (0%)         5m42s
+  exp-agent-01                agent-8b8bc8d87-bk5jl                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-02                agent-8b8bc8d87-vtfs6                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-03                agent-8b8bc8d87-jszlk                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-04                agent-8b8bc8d87-6snsw                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-05                agent-8b8bc8d87-sntht                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-06                agent-8b8bc8d87-kxwrp                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-07                agent-8b8bc8d87-7c6bb                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m37s
+  exp-agent-08                agent-8b8bc8d87-67ncf                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m37s
+  exp-agent-09                agent-8b8bc8d87-pw28d                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m38s
+  exp-agent-10                agent-8b8bc8d87-l8gpm                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m37s
+  exp-agent-11                agent-8b8bc8d87-8tbct                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m35s
+  exp-agent-12                agent-8b8bc8d87-6kl78                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m35s
+  exp-agent-13                agent-8b8bc8d87-65kvr                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m36s
+  exp-agent-14                agent-8b8bc8d87-ws4xt                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m37s
+  exp-agent-15                agent-8b8bc8d87-6vglj                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m36s
+  exp-agent-16                agent-8b8bc8d87-xhggv                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m36s
+  exp-agent-17                agent-8b8bc8d87-6k54k                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m36s
+  exp-agent-18                agent-8b8bc8d87-pfbtd                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m36s
+  exp-agent-19                agent-8b8bc8d87-qb484                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m34s
+  exp-agent-20                agent-8b8bc8d87-hlk8f                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m35s
+  exp-agent-21                agent-8b8bc8d87-f5sp9                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m34s
+  exp-agent-22                agent-8b8bc8d87-gn66b                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m35s
+  exp-agent-23                agent-8b8bc8d87-kq6rq                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m32s
+  exp-agent-24                agent-8b8bc8d87-rbnnb                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m33s
+  exp-agent-25                agent-8b8bc8d87-4p7pv                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m33s
+  exp-agent-26                agent-8b8bc8d87-2rk2c                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m33s
+  exp-agent-27                agent-8b8bc8d87-nz5tx                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m33s
+  exp-agent-28                agent-8b8bc8d87-jrnbv                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m33s
+  exp-agent-29                agent-8b8bc8d87-k4nth                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m32s
+  exp-agent-30                agent-8b8bc8d87-75ng7                                10m (0%)      50m (1%)    16Mi (0%)        32Mi (0%)      4m32s
+  gitsrv                      gitsrv-788998b695-9v4rd                              10m (0%)      200m (5%)   16Mi (0%)        64Mi (0%)      5m47s
+  kube-system                 kindnet-kx4wx                                        100m (2%)     0 (0%)      50Mi (0%)        0 (0%)         6m18s
+  kube-system                 kube-proxy-mkmqr                                     0 (0%)        0 (0%)      0 (0%)           0 (0%)         6m18s
+  kueue-system                kueue-controller-manager-5d56c9cd5-4hzvl             500m (12%)    2 (50%)     512Mi (3%)       512Mi (3%)     101s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                910m (22%)   3700m (92%)
+  memory             1058Mi (6%)  1536Mi (9%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+
+
+Name:               p6-launch-worker2
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=p6-launch-worker2
+                    kubernetes.io/os=linux
+                    lab/gpu=fake
+                    nvidia.com/gpu.present=true
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 06 Dec 2026 22:14:13 +0000
+Taints:             nvidia.com/gpu=present:NoSchedule
+Unschedulable:      false
+Lease:
+  HolderIdentity:  p6-launch-worker2
+  AcquireTime:     <unset>
+  RenewTime:       Sun, 06 Dec 2026 22:20:21 +0000
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sun, 06 Dec 2026 22:18:18 +0000   Sun, 06 Dec 2026 22:14:13 +0000   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sun, 06 Dec 2026 22:18:18 +0000   Sun, 06 Dec 2026 22:14:13 +0000   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sun, 06 Dec 2026 22:18:18 +0000   Sun, 06 Dec 2026 22:14:13 +0000   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sun, 06 Dec 2026 22:18:18 +0000   Sun, 06 Dec 2026 22:14:25 +0000   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.18.0.3
+  Hostname:    p6-launch-worker2
+Capacity:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16078384Ki
+  nvidia.com/gpu:     4
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16078384Ki
+  nvidia.com/gpu:     4
+  pods:               110
+System Info:
+  Machine ID:                 3d87b72127d24d269f93b6b125eae061
+  System UUID:                73251819-2b7b-4c99-9de0-31c2d7fb4e2b
+  Boot ID:                    10ca66bf-4bb3-476f-b343-bf95a195daaa
+  Kernel Version:             7.0.0-1018-aws
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.2.0/24
+PodCIDRs:                     10.244.2.0/24
+ProviderID:                   kind://docker/p6-launch/p6-launch-worker2
+Non-terminated Pods:          (4 in total)
+  Namespace                   Name                CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                ------------  ----------  ---------------  -------------  ---
+  exp-kq-borrow               long-1-l8gx6        100m (2%)     500m (12%)  32Mi (0%)        64Mi (0%)      3s
+  exp-kq-reclaim              reclaim-b22sd       100m (2%)     500m (12%)  32Mi (0%)        64Mi (0%)      28s
+  kube-system                 kindnet-5q9jw       100m (2%)     0 (0%)      50Mi (0%)        0 (0%)         6m18s
+  kube-system                 kube-proxy-xdx7r    0 (0%)        0 (0%)      0 (0%)           0 (0%)         6m18s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                300m (7%)   1 (25%)
+  memory             114Mi (0%)  128Mi (0%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+  nvidia.com/gpu     4           4

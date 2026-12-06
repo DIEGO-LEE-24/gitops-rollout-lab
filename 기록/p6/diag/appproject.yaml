@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"argoproj.io/v1alpha1","kind":"AppProject","metadata":{"annotations":{},"name":"experiments","namespace":"argocd"},"spec":{"clusterResourceWhitelist":[],"destinations":[{"namespace":"exp-*","server":"https://kubernetes.default.svc"}],"namespaceResourceWhitelist":[{"group":"batch","kind":"Job"},{"group":"apps","kind":"Deployment"}],"sourceRepos":["git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git"]}}
+  creationTimestamp: "2026-12-06T22:15:11Z"
+  generation: 1
+  name: experiments
+  namespace: argocd
+  resourceVersion: "884"
+  uid: bae87eff-4f30-494d-bc67-adfa2b0f4ec1
+spec:
+  clusterResourceWhitelist: []
+  destinations:
+  - namespace: exp-*
+    server: https://kubernetes.default.svc
+  namespaceResourceWhitelist:
+  - group: batch
+    kind: Job
+  - group: apps
+    kind: Deployment
+  sourceRepos:
+  - git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
