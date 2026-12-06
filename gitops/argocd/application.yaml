@@ -1,5 +1,4 @@
 # Argo CD Application — 클러스터 안 git 서버의 app 저장소를 lab-app에 맞춘다.
-# source · destination = Claude 준비 · syncPolicy = Claude Code 구현 · 사용자 검토 예정(12-04 diego-01 지시).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

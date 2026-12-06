@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1-3: Argo CD core(B3와 같은 버전) → 클러스터 안 git 서버에 promote.git을 만들고 v1 매니페스트 커밋
+# P1-3: Argo CD core(B3와 같은 버전) → 클러스터 안 git 서버에 promote.git을 만들고 v1 매니페스트 커밋
 # → AppProject promote + Application verify → Synced · Healthy(그 커밋으로) 대기 → 확인 파드(p1-probe) 기동.
 # GitHub 저장소가 아니라 클러스터 안 git 서버로만 push 한다(포트 포워딩 · force 아님).
 source "$(dirname "$0")/p1_lib.sh"

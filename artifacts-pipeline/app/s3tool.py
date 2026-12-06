@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 점검 · 장애 주입 도구(클러스터 안 toolbox 파드에서 kubectl exec로 부름).
+# P2 점검 · 장애 주입 도구(클러스터 안 toolbox 파드에서 kubectl exec로 부름).
 # 사용법: s3tool.py mkbucket | ls PREFIX | cat KEY | sha KEY | corrupt KEY
 #   corrupt: 객체를 받아 가운데 16바이트를 뒤집어(XOR 0xFF) 같은 키 · 같은 크기로 덮어쓴다. 앞뒤 SHA-256을 JSON 한 줄로 출력.
 import json

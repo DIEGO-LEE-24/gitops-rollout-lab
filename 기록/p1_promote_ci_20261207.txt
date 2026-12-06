@@ -2,7 +2,6 @@
 # 실행 주소: https://github.com/DIEGO-LEE-24/gitops-rollout-lab/actions/runs/47665221550
 # 시각(Actions API runs): 2026-12-06T15:09:59Z ~ 15:12:42Z (KST 12-07 00:09 ~ 00:12) · 결론 success · 이 가지의 P1 첫 실행
 # 작업 p1: 15:10:02Z ~ 15:12:41Z · runs-on ubuntu-24.04
-# 구현 · 실행: Claude Code(지원자 지시) · 사용자 검토 일시: (빈칸)
 # 출처: 이 실행의 notice 주석(공개 API check-runs/<job>/annotations)과 단계 시각(공개 API jobs). 원본 로그 · 아티팩트 p1-promote-records-47665221550은 내려받지 않음.
 
 단계별 시각(모두 success · 실패 진단 단계는 건너뜀)

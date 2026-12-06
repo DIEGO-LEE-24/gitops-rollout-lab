@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1: 실제 판 승격을 GitOps로 — GitHub Actions 일회용 러너에서 끝까지 돌린다.
+# P1: 실제 판 승격을 GitOps로 — GitHub Actions 일회용 러너에서 끝까지 돌린다.
 # 하는 일: 시험 → kind 노드 1개 + 클러스터 안 git 서버(B1 재사용) → verify 이미지 v1(정상) · v2(불량) 빌드 · kind load
 #          → Terraform 네임스페이스 + ResourceQuota + RBAC · 드리프트 시험(plan 2 → apply → plan 0)
 #          → Argo CD core + Application verify(v1) → v2 승격 커밋 → 실패 판정(rolloutjudge FAILED) → git revert 복구

@@ -1,4 +1,3 @@
-// [Claude Code 구현 · 사용자 검토 예정 · 12-04 diego-01 요청(GPT 상담 3순위)]
 // 시험 도우미. 실행 파일을 띄우지 않고 run()을 바로 부른다. 결과 트리는 t.TempDir() 아래에 만든다.
 package main
 

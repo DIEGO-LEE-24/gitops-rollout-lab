@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1-1: verify 이미지 두 개를 만들어 kind 노드에 넣는다.
+# P1-1: verify 이미지 두 개를 만들어 kind 노드에 넣는다.
 #   v1 = 정상판 · v2 = 불량판(/healthz가 항상 503 → readinessProbe가 영원히 실패).
 # 판과 불량 여부는 -ldflags로 실행 파일에 박는다. 기반 이미지는 scratch(내려받기 없음). 레지스트리 push 없음(kind load만).
 source "$(dirname "$0")/p1_lib.sh"

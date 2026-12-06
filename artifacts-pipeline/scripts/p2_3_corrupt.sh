@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2-b 손상: 승격된 실행(A)의 모델 객체 가운데 16바이트를 저장소에서 덮어쓴다
+# P2-b 손상: 승격된 실행(A)의 모델 객체 가운데 16바이트를 저장소에서 덮어쓴다
 # → 소비자 3은 artifactcheck 3(MISMATCH)으로 거부하고 추론하지 않아야 한다 → 생산자 C 재실행 · 승격 → 소비자 4 정상.
 source "$(dirname "$0")/p2_lib.sh"
 RUN_A=$(get RUN_A)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# [Claude Code 구현 · 12-06] C3: C2가 남긴 원자료(감시 로그 · 웹훅 수신 · Prometheus 원표본)만으로 회차별 시간과 통계를 낸다.
+# C3: C2가 남긴 원자료(감시 로그 · 웹훅 수신 · Prometheus 원표본)만으로 회차별 시간과 통계를 낸다.
 # 입력: <base>.trials.csv · .watch_deploy.log · .watch_app.log · .webhook.jsonl · .prom_alerts.json · .final.judge.txt
 # 출력: <base>.result.csv · .summary.md · .summary.json   (값을 만들거나 고치지 않음 — 원자료에 없으면 빈칸)
 import csv

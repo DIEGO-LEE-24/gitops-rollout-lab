@@ -1,4 +1,3 @@
-// [Claude Code 구현 · 사용자 검토 예정 · 12-04 diego-01 요청(GPT 상담 3순위)]
 // 해시 대조: 매니페스트 항목마다 DIR/RUN_ID/<경로>를 흘려 읽어(io.Copy → sha256) OK · MISSING · MISMATCH를 매기고,
 // 실행 디렉터리를 훑어 매니페스트에 없는 파일(EXTRA)을 찾는다.
 package main

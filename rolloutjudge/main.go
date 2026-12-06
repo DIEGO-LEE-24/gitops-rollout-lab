@@ -1,7 +1,7 @@
-// [Claude 준비] rolloutjudge — `kubectl get deployment NAME -o json` 출력을 받아
+// rolloutjudge — `kubectl get deployment NAME -o json` 출력을 받아
 // 최신 배포가 끝났는지 판정하고 종료코드로 알려 주는 CLI.
 //
-// 이 파일은 입출력 · 인코딩 · 종료코드만 맡는다. 판정은 judge.go(Judge), 읽기는 decode.go(Decode) — 둘 다 사용자 작성.
+// 이 파일은 입출력 · 인코딩 · 종료코드만 맡는다. 판정은 judge.go(Judge), 읽기는 decode.go(Decode).
 //
 // 종료코드: 0 READY · 2 PROGRESSING · 3 FAILED · 64 사용법 오류 · 65 입력 자료 오류 · 66 파일을 열 수 없음 · 70 판정 함수 오류
 package main

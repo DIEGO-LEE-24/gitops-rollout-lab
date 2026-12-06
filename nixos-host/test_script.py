@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-07 · 사용자 검토 전] P3 시험 스크립트(NixOS test driver · Python).
+# P3 시험 스크립트(NixOS test driver · Python).
 # 순서: A(선언한 설정으로 새 VM 부팅) → B(상태 파일 경로 오타 설정으로 전환 · 서비스 실패) → A(이전 세대로 롤백 · 복구)
 # 전환 = nixos-rebuild switch와 같은 두 단계: nix-env -p 시스템 프로필 --set(세대 추가) → switch-to-configuration switch
 # 롤백 = nixos-rebuild switch --rollback과 같은 두 단계: nix-env --rollback → switch-to-configuration switch

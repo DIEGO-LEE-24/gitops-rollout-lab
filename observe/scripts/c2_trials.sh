@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06] C2: 자동 복구 반복 측정 + 경보 발화 · 전달 · 해결 관찰(같은 실행 안).
+# C2: 자동 복구 반복 측정 + 경보 발화 · 전달 · 해결 관찰(같은 실행 안).
 #
 # 1단계(기본 설정): Argo CD v3.6.4의 self-heal backoff는 기본값이 「2초에서 시작 · 3배씩 · 최대 300초」다
 #   (controller/appcontroller.go selfHealRemainingBackoff · 같은 Git 리비전에서 자동 복구가 거듭될수록 다음 복구가 늦어짐).

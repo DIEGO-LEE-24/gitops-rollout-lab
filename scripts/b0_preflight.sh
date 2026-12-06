@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude 준비 · 미실행] B 단계 전 점검: 도구 · 버전 · Docker 엔진 · 빈 메모리. 결과를 기록/에 남긴다.
+# B 단계 전 점검: 도구 · 버전 · Docker 엔진 · 빈 메모리. 결과를 기록/에 남긴다.
 source "$(dirname "$0")/lib.sh"
 out="$REC/b0_preflight_$(ts).txt"
 {

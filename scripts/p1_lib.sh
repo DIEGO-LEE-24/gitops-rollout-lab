@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1(실제 판 승격을 GitOps로) 공용 함수. 각 p1_*.sh가 source 한다.
+# P1(실제 판 승격을 GitOps로) 공용 함수. 각 p1_*.sh가 source 한다.
 # lib.sh(B 공용)를 그대로 불러 쓰고, P1에만 필요한 것만 더한다. B 스크립트는 이 파일을 쓰지 않는다.
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 

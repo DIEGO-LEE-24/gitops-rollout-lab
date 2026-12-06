@@ -1,4 +1,3 @@
-// [Claude Code 구현 · 사용자 검토 예정 · 12-04 diego-01 요청(GPT 상담 3순위)]
 // artifactcheck — 실행 ID(RUN_ID)별 결과 파일을 `sha256sum` 형식 매니페스트와 대조하는 CLI.
 //
 // 결과 파일은 DIR/RUN_ID/<경로>에 있고, 매니페스트 한 줄은 `<64자 16진수>  <경로>`이다.

@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 · 모델 아티팩트 저장 · 승격 · 재사용을 GitHub Actions 일회용 러너의 kind 클러스터에서 돌린다.
+# P2 · 모델 아티팩트 저장 · 승격 · 재사용을 GitHub Actions 일회용 러너의 kind 클러스터에서 돌린다.
 # 하는 일: artifactcheck 시험 · 정적 빌드 → 이미지(파이썬 + scikit-learn + artifactcheck) 빌드 · 자체 시험
 #          → kind + S3 호환 저장소(PVC) → 기준선(생산 A → 소비 1) → 업로드 중단(B) → 손상(A 모델 덮어쓰기 → 거부 → 생산 C)
 #          → 저장소 파드 재시작 → 요약 · 기록 아티팩트 → 클러스터 삭제.

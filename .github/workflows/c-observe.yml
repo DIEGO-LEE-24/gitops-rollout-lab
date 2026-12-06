@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06] C: 경보 발화 · 전달 · 해결 + 자동 복구 반복 측정을 GitHub Actions 일회용 러너에서 돌린다.
+# C: 경보 발화 · 전달 · 해결 + 자동 복구 반복 측정을 GitHub Actions 일회용 러너에서 돌린다.
 # B1~B3(kind · Terraform · Argo CD)를 그대로 다시 세운 뒤 observe/의 C1(관측 도구) · C2(반복 · 경보)를 실행한다.
 # 외부 알림 서비스 · 새 비밀값 없음. 경보는 클러스터 안 웹훅 수신기로만 간다.
 # 기록은 아티팩트와 별도로 ci-records/run-<실행 번호> 가지에 커밋한다(GITHUB_TOKEN으로 만든 push는 워크플로를 다시 부르지 않음).

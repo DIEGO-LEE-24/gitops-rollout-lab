@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-07 · 사용자 검토 전] P3 CI 보조: nix build 로그의 "P3RESULT 단계.항목=값" 줄 → GitHub annotations.
+# P3 CI 보조: nix build 로그의 "P3RESULT 단계.항목=값" 줄 → GitHub annotations.
 # - 단계(boot · A · B · A2 · result)마다 notice 1개(한 단계 안 항목은 " · "로 이음) → 단계 수만큼만 냄(한 단계 10개 제한 안)
 # - 시험 단계가 실패하면 로그 끝 30줄과 오류 낱말 줄 30개를 error 2개로 냄(로그는 인증 없이 못 보므로)
 # 사용: python3 ci_notices.py <빌드 로그> <시험 단계 outcome>

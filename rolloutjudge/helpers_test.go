@@ -1,4 +1,4 @@
-// [Claude 준비] 시험 도우미. 판정 시험은 Decode를 거치지 않고 encoding/json으로 직접 읽는다
+// 시험 도우미. 판정 시험은 Decode를 거치지 않고 encoding/json으로 직접 읽는다
 // (Decode를 아직 안 써도 Judge 시험은 Judge만의 결과로 빨강 · 초록이 갈린다).
 package main
 

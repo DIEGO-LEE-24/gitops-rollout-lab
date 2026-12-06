@@ -1,4 +1,4 @@
-# [Claude 준비] Argo CD만 관리하는 앱 매니페스트(클러스터 안 git 서버로 반영됨).
+# Argo CD만 관리하는 앱 매니페스트(클러스터 안 git 서버로 반영됨).
 # 네임스페이스(lab-app)는 Terraform 몫이라 여기에 Namespace를 넣지 않는다 — 같은 자원을 두 도구가 고치지 않게.
 # 이미지는 아무 일도 안 하는 pause(메모리 거의 0). 이 실습은 「복제 수가 Git 값으로 돌아오는가」만 본다.
 apiVersion: apps/v1

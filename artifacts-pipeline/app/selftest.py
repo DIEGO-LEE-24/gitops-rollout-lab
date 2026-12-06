@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 자체 시험: 클러스터 없이 디렉터리 저장소(STORE=dir:)로
+# P2 자체 시험: 클러스터 없이 디렉터리 저장소(STORE=dir:)로
 # 생산 → 소비 → 업로드 중단(FAIL_AFTER_UPLOADS) → 손상(corrupt) → 재생산 흐름을 한 번 돌린다.
 # CI에서는 이미지 빌드 직후 `docker run ... python /app/selftest.py`로, 로컬에서는 ARTIFACTCHECK에 실행 파일 경로를 주고 돌린다.
 import json

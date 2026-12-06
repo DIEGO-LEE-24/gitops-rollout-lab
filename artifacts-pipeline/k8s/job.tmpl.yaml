@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 생산자 · 소비자 Job 틀. scripts/p2_lib.sh의 job_yaml이 __이름__ 자리를 바꿔 넣는다.
+# P2 생산자 · 소비자 Job 틀. scripts/p2_lib.sh의 job_yaml이 __이름__ 자리를 바꿔 넣는다.
 # 파드마다 새 emptyDir(/work) — 소비자는 로컬 파일 없이 저장소에서만 받는다. 재시도 없음(backoffLimit 0).
 apiVersion: batch/v1
 kind: Job

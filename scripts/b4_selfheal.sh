@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude 준비 · 미실행] B4: 의도한 장애 — 복제 수를 kubectl로 1 → 0으로 바꾼 뒤 Argo CD가 Git 값(1)으로 되돌리는지 관찰.
+# B4: 의도한 장애 — 복제 수를 kubectl로 1 → 0으로 바꾼 뒤 Argo CD가 Git 값(1)으로 되돌리는지 관찰.
 # 1초마다 Deployment 숫자와 Argo CD 동기화 · 건강 상태를 CSV로 남기고, 끝에 rolloutjudge로 최종 판정한다.
 source "$(dirname "$0")/lib.sh"
 need kubectl

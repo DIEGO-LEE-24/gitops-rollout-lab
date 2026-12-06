@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-07 · 사용자 검토 전] P3 설정 A(정상): 검증 호스트의 서비스 계정 · 패키지 · systemd 서비스를 선언.
+# P3 설정 A(정상): 검증 호스트의 서비스 계정 · 패키지 · systemd 서비스를 선언.
 # - 서비스 계정 verifier(시스템 사용자 · 로그인 셸 없음)
 # - 패키지 curl · jq(상태 점검 명령에 씀)
 # - /etc/verifier/status.json(environment.etc로 선언) → verifier-http.service가 127.0.0.1:8080에서 제공

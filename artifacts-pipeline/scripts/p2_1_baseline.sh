@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2-1 기준선: 생산자 A(학습 → 올림 → 저장소 사본 확인 → 포인터) → 소비자 1(새 파드).
+# P2-1 기준선: 생산자 A(학습 → 올림 → 저장소 사본 확인 → 포인터) → 소비자 1(새 파드).
 source "$(dirname "$0")/p2_lib.sh"
 RUN_A=$(new_run_id a)
 kv RUN_A "$RUN_A"

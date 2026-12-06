@@ -1,7 +1,7 @@
-"""[Claude 준비] 채점 도구 — 무엇이 확인됐고 무엇이 아직인지 한 장으로 보여 준다.
+"""채점 도구 — 무엇이 확인됐고 무엇이 아직인지 한 장으로 보여 준다.
 
-A  Go 시험(go test -json)을 돌려 빨강 · 초록을 사용자 몫 · Claude 몫으로 나눠 센다.
-B  정적 확인: Terraform · Argo CD 파일의 소유 범위와 사용자 TODO가 채워졌는지(글자 확인일 뿐 동작 증거가 아님).
+A  Go 시험(go test -json)을 돌려 빨강 · 초록을 Judge · Decode · CLI 묶음으로 나눠 센다.
+B  정적 확인: Terraform · Argo CD 파일의 소유 범위와 TODO가 채워졌는지(글자 확인일 뿐 동작 증거가 아님).
 B  관찰 증거: 기록/b2 · b3 · b4 로그에서 plan 재실행 「변경 없음」, Synced · Healthy, 0 → 1 복구와 최종 판정을 찾는다.
 
 실행: python tools/grade.py   (결과는 기록/채점_<시각>.md 에도 저장)
@@ -28,12 +28,12 @@ USER_CLI = {"TestCLIExitCodes", "TestCLIBadInputMessage", "TestCLIUTF8BOM"}
 def owner(test: str) -> str:
     top = test.split("/")[0]
     if top.startswith("TestJudge"):
-        return "Judge(Claude Code 구현 · 사용자 검토 예정)"
+        return "Judge"
     if top.startswith("TestDecode"):
-        return "Decode(Claude Code 구현 · 사용자 검토 예정)"
+        return "Decode"
     if top in USER_CLI:
         return "CLI · Judge/Decode에 걸린 시험"
-    return "Claude 몫(CLI 입출력)"
+    return "CLI 입출력"
 
 
 def part_a(lines: list[str]) -> dict:
@@ -72,7 +72,7 @@ def part_a(lines: list[str]) -> dict:
     total_green = sum(v[1] for v in table.values())
     lines.append(f"- 시험 {len(leaves)}개 · 빨강 {total_red} · 초록 {total_green}")
     lines.append("")
-    lines.append("| 몫 | 빨강 | 초록 |")
+    lines.append("| 묶음 | 빨강 | 초록 |")
     lines.append("|---|---:|---:|")
     for k in sorted(table):
         lines.append(f"| {k} | {table[k][0]} | {table[k][1]} |")

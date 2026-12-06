@@ -1,4 +1,4 @@
-// [Claude 준비] `kubectl get deployment NAME -o json` 출력에서 판정에 필요한 칸만 담는 자료형.
+// `kubectl get deployment NAME -o json` 출력에서 판정에 필요한 칸만 담는 자료형.
 // 표준 라이브러리만 쓴다(client-go 없음 · 클러스터 없이 저장한 JSON으로 실행).
 //
 // 주의: kubectl은 값이 0인 status 칸(readyReplicas 등)을 출력에서 아예 뺀다.

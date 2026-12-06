@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06] 관측 도구 전용 네임스페이스. lab-app(Terraform 몫)과 섞지 않는다.
+# 관측 도구 전용 네임스페이스. lab-app(Terraform 몫)과 섞지 않는다.
 apiVersion: v1
 kind: Namespace
 metadata:

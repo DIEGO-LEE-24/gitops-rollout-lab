@@ -1,4 +1,4 @@
-# [Claude 준비] Terraform · provider 고정과 접속 설정. 자원 정의는 main.tf(사용자 작성).
+# Terraform · provider 고정과 접속 설정. 자원 정의는 main.tf.
 terraform {
   required_version = ">= 1.9.0"
   required_providers {

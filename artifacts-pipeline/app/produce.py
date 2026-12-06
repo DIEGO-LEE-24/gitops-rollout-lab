@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 생산자(Job): 작은 CPU 모델 학습 → runs/<RUN_ID>/ 올림
+# P2 생산자(Job): 작은 CPU 모델 학습 → runs/<RUN_ID>/ 올림
 # → 저장소에 올라간 사본을 artifactcheck로 확인 → 통과했을 때만 포인터(models/current.json)를 맨 마지막에 쓴다.
 # 자료: scikit-learn 패키지에 들어 있는 digits(1,797장 · 8x8) — 실행 중 내려받기 없음.
 # 환경변수: RUN_ID(필수) · SEED(분할 · 기본 1) · UPLOAD_SLEEP(파일 사이 대기 초 · 중단 실험용)

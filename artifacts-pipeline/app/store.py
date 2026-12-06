@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 저장소 접근: S3 호환 서버(클러스터 안) 또는 로컬 디렉터리(자체 시험용).
+# P2 저장소 접근: S3 호환 서버(클러스터 안) 또는 로컬 디렉터리(자체 시험용).
 # STORE 환경변수: 비어 있거나 "s3" → S3(S3_ENDPOINT · S3_ACCESS_KEY · S3_SECRET_KEY · S3_BUCKET), "dir:/경로" → 디렉터리.
 # 키 형식: runs/<RUN_ID>/<파일> · models/current.json(승격 포인터).
 import hashlib

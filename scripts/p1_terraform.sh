@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1-2: Terraform이 네임스페이스 + ResourceQuota + RBAC(ServiceAccount · Role · RoleBinding)를 만든다.
+# P1-2: Terraform이 네임스페이스 + ResourceQuota + RBAC(ServiceAccount · Role · RoleBinding)를 만든다.
 # 드리프트 시험: apply → plan(0 기대) → kubectl로 pods 한도 6 → 20(누군가 손으로 푼 상황) → plan -detailed-exitcode(2 기대)
 #               → apply(되돌림) → plan(0 기대). 세 종료코드를 모두 기록하고, 기대와 다르면 실패로 끝낸다.
 source "$(dirname "$0")/p1_lib.sh"

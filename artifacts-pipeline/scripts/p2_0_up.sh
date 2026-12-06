@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2-0: kind 클러스터 + 이미지 적재 + S3 호환 저장소(PVC) + 버킷.
+# P2-0: kind 클러스터 + 이미지 적재 + S3 호환 저장소(PVC) + 버킷.
 source "$(dirname "$0")/p2_lib.sh"
 kv cluster_start "$(now)"
 kind create cluster --name "$CLUSTER" --wait 120s

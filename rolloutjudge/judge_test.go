@@ -1,4 +1,4 @@
-// [Claude 준비] Judge 판정 시험 — 입력 15개(14 · 15는 12-06 일시 정지 경계 · Claude Code 추가). 사용자가 judge.go를 쓰기 전에는 전부 빨강.
+// Judge 판정 시험 — 입력 15개(14 · 15는 12-06 일시 정지 경계로 추가). judge.go 구현 전에는 전부 빨강.
 // 입력은 kubectl 출력 모양을 본떠 손으로 만든 JSON이다(testdata/README.md).
 package main
 

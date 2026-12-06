@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1 검증 서비스 — Argo CD만 관리한다(클러스터 안 git 서버 promote.git으로 반영).
+# P1 검증 서비스 — Argo CD만 관리한다(클러스터 안 git 서버 promote.git으로 반영).
 # 승격은 이 파일의 image 태그 한 줄을 바꾸는 커밋이다(v1 = 정상판 · v2 = /healthz가 항상 503인 불량판).
 # 네임스페이스 · ResourceQuota · ServiceAccount · Role은 Terraform 몫이라 여기 두지 않는다.
 # - progressDeadlineSeconds 30: 새 판이 30초 동안 진척 없으면 Deployment가 ProgressDeadlineExceeded를 단다(rolloutjudge FAILED 근거).

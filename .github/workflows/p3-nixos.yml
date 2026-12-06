@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-07 · 사용자 검토 전] P3 · NixOS 검증 호스트를 선언으로 관리 · 세대 복구(A → B → A)를 GitHub Actions에서 실행.
+# P3 · NixOS 검증 호스트를 선언으로 관리 · 세대 복구(A → B → A)를 GitHub Actions에서 실행.
 # 하는 일: Nix 설치(KVM 켬) → flake.lock의 nixpkgs narHash를 실제 내려받은 원본과 대조
 #          → NixOS VM 시험(nixos-host/test.nix): 선언한 설정 A로 새 VM 부팅 → 설정 B(경로 오타)로 전환 · 서비스 실패
 #          → 이전 세대로 롤백 · 서비스 복구 → 단계별 시스템 경로 · 프로필 세대 · 서비스 상태를 annotations로 냄.

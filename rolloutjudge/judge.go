@@ -1,4 +1,3 @@
-// [Claude Code 구현 · 사용자 검토 예정 · 12-04 diego-01 지시로 사용자 몫을 Claude가 작성 · 12-06 일시 정지 판정(2-1)도 Claude Code 구현]
 // 최신 배포가 끝났는지 판정한다 — 이 실습의 핵심.
 //
 // 기준은 kubectl rollout status와 같고, spec.replicas가 없으면 Kubernetes 기본값 1로 본다.

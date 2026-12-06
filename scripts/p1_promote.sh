@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1-4: 실제 판 승격을 GitOps로 — 정상(v1) → 승격(v2 · 불량) → 실패 판정 → git revert 복구.
+# P1-4: 실제 판 승격을 GitOps로 — 정상(v1) → 승격(v2 · 불량) → 실패 판정 → git revert 복구.
 # 모든 변경은 클러스터 안 promote.git 커밋으로만 한다(kubectl로 이미지를 바꾸지 않음). 단계마다 결과 표 한 줄(p1_lib.sh row):
 #   Git SHA → Argo CD 동기화 revision → Ready 파드의 실제 이미지 → /version 응답(확인 파드 → Service) → rolloutjudge 상태 · 종료코드 → 시각.
 # 불량판 동안 /version이 v1로 답하는 것은 옛 v1 파드가 계속 받아서다 — v2 성공으로 세지 않는다(Ready 파드 이미지로 대조).

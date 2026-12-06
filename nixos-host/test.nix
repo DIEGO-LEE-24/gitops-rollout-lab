@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-07 · 사용자 검토 전] P3 NixOS VM 시험 정의(pkgs.testers.runNixOSTest).
+# P3 NixOS VM 시험 정의(pkgs.testers.runNixOSTest).
 # - 노드 machine = 설정 A(host.nix)로 새로 부팅하는 VM
 # - 설정 B(host.nix + bad-change.nix)는 같은 선언 안의 specialisation "broken"으로 미리 빌드
 #   (VM 안에서는 빌드 · 내려받기를 하지 않으므로 B의 시스템 경로를 A의 저장소 안에 함께 넣어 둠)

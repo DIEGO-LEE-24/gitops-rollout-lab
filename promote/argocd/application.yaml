@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P1 Argo CD Application "verify" — 클러스터 안 git 서버 promote.git의 main을 lab-app에 맞춘다.
+# P1 Argo CD Application "verify" — 클러스터 안 git 서버 promote.git의 main을 lab-app에 맞춘다.
 # 승격 · 복구는 모두 이 저장소의 커밋으로만 한다(v2 승격 커밋 → git revert 커밋). kubectl로 이미지를 직접 바꾸지 않는다.
 # Git webhook 대신 push 직후 refresh 주석(argocd.argoproj.io/refresh=hard)으로 즉시 비교를 요청한다(scripts/p1_lib.sh).
 apiVersion: argoproj.io/v1alpha1

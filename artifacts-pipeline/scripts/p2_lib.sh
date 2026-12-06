@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 스크립트 공용 함수(bash · CI 러너 기준). 각 p2_*.sh가 source 한다.
+# P2 스크립트 공용 함수(bash · CI 러너 기준). 각 p2_*.sh가 source 한다.
 # 결과는 GitHub 주석(::notice · ::error)과 기록/p2_ci_<실행 번호>/results.env(키=값)에 같이 남긴다.
 set -euo pipefail
 exec 3>&1 # 원래 표준출력 — $(...) 안에서 부른 함수의 주석도 여기로 내보낸다

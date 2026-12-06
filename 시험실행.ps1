@@ -1,8 +1,8 @@
-﻿# [Claude 준비] PowerShell에서 Go 시험 + 채점. 사용자 몫을 쓰기 전에는 빨강이 정상이다.
+﻿# PowerShell에서 Go 시험 + 채점. 판정 · 읽기 구현 전에는 빨강이 정상이다.
 $ErrorActionPreference = 'Stop'
 $lab = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not (Get-Command go -ErrorAction SilentlyContinue)) {
-    Write-Host 'Go 미설치 — 내려받기_필요목록.md 참고(설치는 사용자 허락 뒤)'
+    Write-Host 'Go 미설치 — 내려받기_필요목록.md 참고'
     exit 127
 }
 Push-Location (Join-Path $lab 'rolloutjudge')

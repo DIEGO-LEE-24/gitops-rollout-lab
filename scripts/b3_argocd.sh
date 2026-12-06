@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# [Claude 준비 · 미실행] B3: Argo CD(core 설치 · 버전 고정) → 앱 매니페스트를 클러스터 안 git 서버에 반영 → Application 적용 → Synced · Healthy 대기.
+# B3: Argo CD(core 설치 · 버전 고정) → 앱 매니페스트를 클러스터 안 git 서버에 반영 → Application 적용 → Synced · Healthy 대기.
 # Argo CD 설치와 Application 생성은 kubectl(부트스트랩)이 하고, Terraform은 네임스페이스만 가진다.
 source "$(dirname "$0")/lib.sh"
 need kubectl git
-need_mem 700  # 12-05 01:16 기준 조정(총괄 OK): 700MB 아래면 멈춤
+need_mem 700  # 12-05 01:16 기준 조정: 700MB 아래면 멈춤
 out="$REC/b3_argocd_$(ts).log"
 pf_pid=""
 cleanup() { [ -n "$pf_pid" ] && kill "$pf_pid" 2>/dev/null || true; }

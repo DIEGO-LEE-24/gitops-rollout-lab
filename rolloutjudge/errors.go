@@ -1,4 +1,4 @@
-// [Claude 준비] Decode가 돌려줄 오류 종류. 시험은 errors.Is로 이 값을 확인한다.
+// Decode가 돌려줄 오류 종류. 시험은 errors.Is로 이 값을 확인한다.
 // Decode에서 fmt.Errorf("...: %w", ErrInvalidJSON)처럼 감싸서 돌려줘도 된다.
 package main
 

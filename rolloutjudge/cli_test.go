@@ -1,6 +1,6 @@
-// [Claude 준비] CLI 시험.
-//   - 처음부터 초록(Claude 몫인 main.go만 확인): 사용법 · 남는 인자 · 없는 파일 · UTF-16 · -h
-//   - 사용자 몫이 끝나야 초록: 판정별 종료코드 · 잘못된 입력 안내 · BOM 붙은 입력
+// CLI 시험.
+//   - 처음부터 초록(main.go만 확인): 사용법 · 남는 인자 · 없는 파일 · UTF-16 · -h
+//   - Decode · Judge 구현이 있어야 초록: 판정별 종료코드 · 잘못된 입력 안내 · BOM 붙은 입력
 package main
 
 import (
@@ -42,7 +42,7 @@ func TestCLIUTF16(t *testing.T) {
 	}
 }
 
-// ---- 사용자 몫(Decode · Judge)이 끝나야 초록 ----
+// ---- Decode · Judge 구현이 있어야 초록 ----
 
 func TestCLIExitCodes(t *testing.T) {
 	cases := []struct {

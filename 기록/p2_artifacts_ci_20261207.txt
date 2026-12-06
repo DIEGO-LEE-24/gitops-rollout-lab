@@ -4,7 +4,6 @@
 # 작업(jobs API): p2 15:15:40Z ~ 15:18:18Z
 # 값 출처: 실행이 낸 ::notice 주석(check-runs/146133384369/annotations · 비로그인 공개 API로 읽음).
 #          단계 로그 · results.env는 아티팩트 p2-artifacts-records-47665813010(로그인 필요 · 이 기록을 쓸 때 열어 보지 않음).
-# 구현 · 실행: Claude Code(지원자 지시) · 사용자 검토 전
 
 환경
   러너 4 CPU · 15,701MB · go1.22.12 · kind v0.33.0 · 노드 kubelet v1.37.0

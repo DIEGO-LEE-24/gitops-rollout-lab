@@ -1,4 +1,4 @@
-// [Claude Code 구현 · 12-06 · 사용자 검토 전] verify 서비스 시험 — 정상판 · 불량판 응답과 클라이언트 모드 출력.
+// verify 서비스 시험 — 정상판 · 불량판 응답과 클라이언트 모드 출력.
 package main
 
 import (

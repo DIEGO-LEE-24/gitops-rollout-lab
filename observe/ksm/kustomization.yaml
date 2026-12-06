@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06] 공식 kube-state-metrics 매니페스트(vendor/ 원본 그대로)에 두 가지만 덧씌운다.
+# 공식 kube-state-metrics 매니페스트(vendor/ 원본 그대로)에 두 가지만 덧씌운다.
 # 1) 이미지를 태그 대신 digest로 고정  2) 수집 범위를 lab-app 네임스페이스의 Deployment로 좁힘(1초 간격 수집이라 가볍게)
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization

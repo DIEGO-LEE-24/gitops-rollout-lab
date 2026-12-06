@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06] C1: B1~B3가 만든 클러스터에 관측 도구를 올리고, 경보 전달 경로가 실제로 열렸는지 확인한다.
+# C1: B1~B3가 만든 클러스터에 관측 도구를 올리고, 경보 전달 경로가 실제로 열렸는지 확인한다.
 # kube-state-metrics(공식 매니페스트 · digest 고정) → Prometheus(1초 수집 · 규칙 1개) → Alertmanager → 클러스터 안 웹훅 수신기.
 source "$(dirname "$0")/../../scripts/lib.sh"
 need kubectl curl

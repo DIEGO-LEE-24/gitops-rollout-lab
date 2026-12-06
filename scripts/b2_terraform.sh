@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude 준비 · 미실행] B2: Terraform으로 네임스페이스 하나 → 같은 코드로 plan 재실행이 「변경 없음」인지 확인.
+# B2: Terraform으로 네임스페이스 하나 → 같은 코드로 plan 재실행이 「변경 없음」인지 확인.
 source "$(dirname "$0")/lib.sh"
 need terraform kubectl
 TF="$LAB/gitops/terraform"

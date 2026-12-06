@@ -1,9 +1,9 @@
-# [Claude Code 초안 · 12-05 · 미실행 · push 안 함] B 단계를 GitHub Actions 일회용 러너에서 돌리는 워크플로.
+# B 단계를 GitHub Actions 일회용 러너에서 돌리는 워크플로.
 # 로컬 PC는 메모리가 모자라 B를 6번 시도하고 멈췄다(기록/b_attempt_20261205_*.txt). 공개 저장소로 올리기로 정해지면 이 파일로 돌린다.
 # 하는 일: 시험(go vet · go test) → kind 노드 1개 → 클러스터 안 git 서버 → Terraform 네임스페이스 + plan 재실행
 #          → Argo CD core → 복제 수를 kubectl로 1 → 0 → Argo CD가 Git 값(1)으로 되돌리는지 1초 간격 기록 → rolloutjudge 최종 판정
 #          → 기록/ 전체를 아티팩트로 올림 → 클러스터 삭제.
-# actions는 공식 저장소 태그 v7(12-05 git ls-remote로 확인)의 커밋 SHA로 고정. 저장소는 비공개(12-05 사용자 지시) · 공개 전환은 사용자 검토 뒤 따로 정함.
+# actions는 공식 저장소 태그 v7(12-05 git ls-remote로 확인)의 커밋 SHA로 고정.
 name: b-gitops-selfheal
 
 on:
@@ -31,7 +31,7 @@ env:
 jobs:
   b:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15   # 비공개 저장소 무료 분량 안에서 한 번에 15분 넘지 않게
+    timeout-minutes: 15   # 한 번에 15분 넘지 않게
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 요약: results.env를 작업 요약 칸에 붙이고, 클러스터 상태 · 저장소 로그를 기록 폴더에 남긴다.
+# P2 요약: results.env를 작업 요약 칸에 붙이고, 클러스터 상태 · 저장소 로그를 기록 폴더에 남긴다.
 # 실패했으면(인자 failed) 파드 상태와 최근 이벤트를 오류 주석으로도 낸다(로그를 못 읽는 경우 대비).
 source "$(dirname "$0")/p2_lib.sh"
 set +e

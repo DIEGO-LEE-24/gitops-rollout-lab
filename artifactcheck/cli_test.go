@@ -1,4 +1,3 @@
-// [Claude Code 구현 · 사용자 검토 예정 · 12-04 diego-01 요청(GPT 상담 3순위)]
 // CLI 시험: 종료코드 0 · 2 · 3 · 64 · 65(RUN_ID) · 66, MISMATCH가 MISSING보다 우선, EXTRA는 종료코드에 영향 없음, 출력 형식.
 // 매니페스트 내용 검사(65)는 manifest_test.go.
 package main

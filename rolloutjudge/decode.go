@@ -1,4 +1,3 @@
-// [Claude Code 구현 · 사용자 검토 예정 · 12-04 diego-01 지시로 사용자 몫을 Claude가 작성]
 // 입력을 읽어 Deployment 하나로 바꾼다.
 //
 // 지켜야 할 것(decode_test.go가 확인):

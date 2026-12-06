@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude 준비 · 12-05] B 실행 중 빈 메모리 감시(총괄 조건: 700MB 아래면 즉시 종료).
+# B 실행 중 빈 메모리 감시(700MB 아래면 즉시 종료).
 # 3초마다 /proc/meminfo(MemFree)로 재어 CSV에 남기고 최저값을 적는다. 기준 아래면 클러스터 삭제 + Docker Desktop 종료.
 # 끝내기: 기록/.b_watchdog_stop 파일을 만들면 다음 측정 때 멈춘다.
 for _d in /c/DevRestore/_tools/go/bin /c/DevRestore/_tools/bin; do [ -d "$_d" ] && PATH="$_d:$PATH"; done

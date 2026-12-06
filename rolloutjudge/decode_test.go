@@ -1,4 +1,4 @@
-// [Claude 준비] Decode 시험 — 올바른 입력 1개 + 잘못된 입력 7개. 사용자가 decode.go를 쓰기 전에는 전부 빨강.
+// Decode 시험 — 올바른 입력 1개 + 잘못된 입력 7개. decode.go 구현 전에는 전부 빨강.
 package main
 
 import (

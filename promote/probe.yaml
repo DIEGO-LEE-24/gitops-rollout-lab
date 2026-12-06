@@ -1,4 +1,4 @@
-# [Claude Code 구현 · 12-06 · 사용자 검토 전] 확인 파드 — 클러스터 안에서 Service 주소로 /version을 부르는 쪽(사용자 자리).
+# 확인 파드 — 클러스터 안에서 Service 주소로 /version을 부르는 쪽(사용자 자리).
 # Argo CD가 관리하지 않는 시험 도구라 앱과 다른 네임스페이스(p1-probe · 할당량 없음)에 둔다.
 # 이미지는 정상판 verify:v1을 재사용하고, kubectl exec로 같은 실행 파일의 -get 모드를 부른다.
 apiVersion: v1

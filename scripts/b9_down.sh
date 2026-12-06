@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [Claude 준비] 일회용 클러스터 삭제(메모리 반납). Terraform 상태 파일도 함께 지운다(다음 실행은 처음부터).
+# 일회용 클러스터 삭제(메모리 반납). Terraform 상태 파일도 함께 지운다(다음 실행은 처음부터).
 source "$(dirname "$0")/lib.sh"
 need kind
 kind delete cluster --name "$CLUSTER"

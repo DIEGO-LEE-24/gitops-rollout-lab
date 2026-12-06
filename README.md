@@ -1,10 +1,5 @@
 # gitops-rollout-lab
 
-| 역할 | 누가 |
-|---|---|
-| 설계 · 구현 · 실행 | Claude Code(사용자 지시) |
-| 사용자 검토 일시 | (빈칸) |
-
 배포가 정말 끝났는지 판정하는 작은 Go CLI(`rolloutjudge`)와, 그 판정으로 Argo CD 자동 복구를 확인하는 개인 실습.
 
 - `rolloutjudge/` — `kubectl get deployment NAME -o json` 출력 → `READY`(0) · `PROGRESSING`(2) · `FAILED`(3). 표준 라이브러리만 사용.
@@ -17,13 +12,6 @@
 - `tools/grade.py` — 시험 · 소유 범위 · 관찰 증거를 한 장으로.
 - `기록/` — 실행 로그 · CSV · 채점 결과.
 
-## 역할 구분
-| 부분 | 작성 |
-|---|---|
-| `rolloutjudge/judge.go` · `decode.go` · `gitops/terraform/main.tf` · Application의 `syncPolicy` | Claude Code 구현 · 사용자 검토 예정(처음에는 사용자 몫으로 비워 두었다가 12-04에 Claude Code 구현 · 사용자 검토로 바꿈) |
-| CLI 입출력 · 자료형 · 시험 · 시험 자료 · kind/git 서버/앱 매니페스트 · 스크립트 · 채점 | Claude Code로 준비 |
-| `artifactcheck/` 전체(코드 · 시험 76개 · 예제) | Claude Code 구현 · 사용자 검토 예정(커밋 f435852) |
-
 ## 상태
 - 2026-12-04 22:50 비운 상태에서 시험 32개 중 빨강 27 · 초록 5(기록/채점_20261204_225032.md) → 구현 뒤 32/32 초록(시험은 고치지 않음). B 실행 결과는 기록/ 참고.
 - 2026-12-04 23:33 `artifactcheck` 시험 76개 통과(기록/artifactcheck_test_20261204_233348.log) · 예제 3개 종료코드 0 · 2 · 3.
@@ -31,5 +19,4 @@
 - 2026-12-07 00:09~00:12(KST) P1 실행(GitHub Actions run 47665221550 · `.github/workflows/p1-promote.yml`): Terraform plan 0 → 드리프트 뒤 2 → apply 뒤 0 · v2 승격 뒤 rolloutjudge PROGRESSING → FAILED(3)(그동안 `/version`은 옛 v1 응답 · v2 성공으로 세지 않음) · `git revert` 뒤 READY(0). 요약 `기록/p1_promote_ci_20261207.txt`.
 - 2026-12-07 00:15~00:18(KST) P2 실행(run 47665813010 · `p2-artifacts.yml`): 기준선 정확도 0.968889 · 업로드 중단 실행은 승격 안 됨(포인터 그대로) · 승격된 모델 16바이트 손상 → 소비 Job artifactcheck 종료 3 · 추론 0건 → 재생산 C 승격 · 저장소 파드 재시작 뒤 같은 PV · 같은 예측. 요약 `기록/p2_artifacts_ci_20261207.txt`.
 - 2026-12-07 00:11~00:12(KST) P3 실행(run 47665348883 · `p3-nixos.yml`): A(1세대 · 서비스 active · 점검 ok) → B(2세대 · switch 종료 4 · 서비스 failed · curl rc 7) → `nix-env --rollback` → A(같은 시스템 경로 · active · ok). 요약 `기록/p3_nixos_ci_20261207.txt`.
-- 사용자 검토 순서: `검토_순서_한장.md`.
-- 설계: `설계_한장.md` · 실행 순서: `직접실행_안내.md` · 필요한 설치: `내려받기_필요목록.md`.
+- 필요한 설치: `내려받기_필요목록.md`.
