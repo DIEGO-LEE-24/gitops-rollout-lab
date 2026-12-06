@@ -1,0 +1,7 @@
+# device plugin 설정: GPU 1개를 시간 분할 슬롯 2개로 광고(메모리 격리 · 처리량 증가 아님)
+version: v1
+sharing:
+  timeSlicing:
+    resources:
+    - name: nvidia.com/gpu
+      replicas: 2

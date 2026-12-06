@@ -1,0 +1,19 @@
+# CUDA 벡터 합산을 1초 간격으로 반복(시각 출력) · GPU 1개 요청 · time-slicing 전후 대조용
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: JOBNAME
+  namespace: default
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      runtimeClassName: nvidia
+      restartPolicy: Never
+      containers:
+      - name: cuda-loop
+        image: nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0
+        command: ["sh", "-c", "for i in 1 2 3 4 5 6 7 8; do echo \"$(date -u +%H:%M:%S) run $i $(/cuda-samples/vectorAdd | grep -E 'PASSED|FAILED')\"; sleep 1; done"]
+        resources:
+          limits:
+            nvidia.com/gpu: 1

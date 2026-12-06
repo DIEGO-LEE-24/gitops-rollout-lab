@@ -1,0 +1,4 @@
+## 버전 · 종료 2026-12-06T20:22:44Z
+k3s version v1.37.3+k3s1 (77c47460)
+NVIDIA Container Toolkit CLI version 1.20.2
+NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB, 616.87

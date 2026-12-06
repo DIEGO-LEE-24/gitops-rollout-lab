@@ -1,0 +1,45 @@
+## g2 2026-12-06T20:19:09Z · apply → allocatable 확인 36s(이미지 내려받기 포함)
+capacity:    1
+allocatable: 1
+NAME                                   READY   STATUS    RESTARTS   AGE   IP          NODE      NOMINATED NODE   READINESS GATES
+nvidia-device-plugin-daemonset-8mph4   1/1     Running   0          37s   10.42.0.4   wsl-gpu   <none>           <none>
+    "failOnInitError": true,
+    "mpsRoot": "",
+    "nvidiaDriverRoot": "/",
+    "nvidiaDevRoot": "/",
+    "gdrcopyEnabled": false,
+    "gdsEnabled": false,
+    "mofedEnabled": false,
+    "useNodeFeatureAPI": null,
+    "deviceDiscoveryStrategy": "auto",
+    "plugin": {
+      "passDeviceSpecs": false,
+      "deviceListStrategy": [
+        "envvar"
+      ],
+      "deviceIDStrategy": "uuid",
+      "cdiAnnotationPrefix": "cdi.k8s.io/",
+      "nvidiaCTKPath": "/usr/bin/nvidia-ctk",
+      "containerDriverRoot": "/driver-root",
+      "sharedDevicesAllocationPolicy": "distributed"
+    }
+  },
+  "resources": {
+    "gpus": [
+      {
+        "pattern": "*",
+        "name": "nvidia.com/gpu"
+      }
+    ]
+  },
+  "sharing": {
+    "timeSlicing": {}
+  },
+  "imex": {}
+}
+I1206 20:19:07.014124       1 main.go:391] Retrieving plugins.
+I1206 20:19:07.091171       1 plugin-manager.go:101] Detected platform: wsl
+I1206 20:19:07.091212       1 plugin-manager.go:50] Using device discovery strategy: nvml
+I1206 20:19:07.105701       1 server.go:198] Starting GRPC server for 'nvidia.com/gpu'
+I1206 20:19:07.106828       1 server.go:142] Starting to serve 'nvidia.com/gpu' on /var/lib/kubelet/device-plugins/nvidia-gpu.sock
+I1206 20:19:07.109361       1 server.go:149] Registered device plugin for 'nvidia.com/gpu' with Kubelet

@@ -1,0 +1,38 @@
+## g3 2026-12-06T20:19:47Z
+job.batch/gpu-vectoradd-1 condition met
+pod gpu-vectoradd-1-ldd7v node=wsl-gpu phase=Succeeded exitCode=0 gpu_limit=1
+--- 로그
+[Vector addition of 50000 elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 196 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Test PASSED
+Done
+--- 이벤트
+<nil>                  Scheduled   Successfully assigned default/gpu-vectoradd-1-ldd7v to wsl-gpu
+2026-12-06T20:19:49Z   Pulling     Pulling image "nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0"
+2026-12-06T20:20:06Z   Pulled      Successfully pulled image "nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0" in 17.756s (17.756s including waiting). Image size: 90422813 bytes.
+2026-12-06T20:20:06Z   Created     Container created
+2026-12-06T20:20:07Z   Started     Container started
+
+## g4 2026-12-06T20:20:14Z
+20:20:14.832 시작 · capacity=1 allocatable=1
+20:20:16.842 plugin 정지(nodeSelector 불일치로 재생성 막음)
+20:20:17.570 plugin 파드 없음 · capacity=1 allocatable=1
+20:20:20.934 allocatable='0' capacity='1' (정지 뒤 5.3s)
+20:20:29.989 새 GPU Job 파드 gpu-vectoradd-2-qx268 uid=1c7802e0-a852-4b86-bac9-5ba0f21fe079 phase=Pending
+FailedScheduling   0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+20:20:33.571 plugin 복구(nodeSelector 제거)
+20:20:38.995 plugin Ready (복구 뒤 5.4s)
+20:20:39.544 allocatable=1 (복구 뒤 6.0s)
+20:20:44.061 Job 2 끝 (복구 뒤 10.5s) · pod gpu-vectoradd-2-qx268 uid=1c7802e0-a852-4b86-bac9-5ba0f21fe079 (같은 uid=예) phase=Succeeded exitCode=0
+--- Job 2 로그
+Copy output data from the CUDA device to the host memory
+Test PASSED
+Done
+--- Job 2 이벤트
+<nil>                  FailedScheduling   0/1 nodes are available: 1 Insufficient nvidia.com/gpu. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+<nil>                  Scheduled          Successfully assigned default/gpu-vectoradd-2-qx268 to wsl-gpu
+2026-12-06T20:20:39Z   Pulled             Container image "nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0" already present on machine and can be accessed by the pod
+2026-12-06T20:20:39Z   Created            Container created
+2026-12-06T20:20:41Z   Started            Container started
