@@ -1,0 +1,5 @@
+NAME                      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION             CONTAINER-RUNTIME
+p4-search-control-plane   Ready    control-plane   5m36s   v1.37.0   172.18.0.2    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+p4-search-worker          Ready    <none>          5m21s   v1.37.0   172.18.0.5    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+p4-search-worker2         Ready    <none>          5m21s   v1.37.0   172.18.0.3    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4
+p4-search-worker3         Ready    <none>          5m20s   v1.37.0   172.18.0.4    <none>        Debian GNU/Linux 13 (trixie)   7.0.0-1020-azure (amd64)   containerd://2.3.4

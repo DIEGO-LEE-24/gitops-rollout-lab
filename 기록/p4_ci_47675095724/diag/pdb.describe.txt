@@ -1,0 +1,13 @@
+Name:             opensearch
+Namespace:        p4-search
+Max unavailable:  1
+Selector:         app=opensearch
+Status:
+    Allowed disruptions:  1
+    Current:              3
+    Desired:              2
+    Total:                3
+Events:
+  Type    Reason  Age                    From               Message
+  ----    ------  ----                   ----               -------
+  Normal  NoPods  3m47s (x2 over 3m47s)  controllermanager  No matching pods found

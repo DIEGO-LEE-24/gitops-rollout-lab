@@ -1,0 +1,8 @@
+::notice title=P4 rolling-order::opensearch-1 opensearch-2 opensearch-0(선출된 cluster manager opensearch-0 마지막) · 문서 수 200000
+::notice title=P4 pdb-check::opensearch-1 축출 직후 opensearch-2 축출(dry-run) → 거부 · Error from server (TooManyRequests): Cannot evict pod as it would violate the pod's disruption budget.
+::notice title=P4 rolling-opensearch-1::합계 25.9초(축출 요청까지 0.3 · 새 파드 Ready +23.6 · 합류 +0.2 · all → green +1.7) · 축출 재시도 0 · 이 구간 검색 130건 · 성공 130 · 일부 실패 0 · 실패 0 · cluster manager 지금 opensearch-0
+::notice title=P4 rolling-opensearch-2::합계 27.9초(축출 요청까지 0.2 · 새 파드 Ready +26.0 · 합류 +0.1 · all → green +1.5) · 축출 재시도 0 · 이 구간 검색 139건 · 성공 139 · 일부 실패 0 · 실패 0 · cluster manager 지금 opensearch-0
+::notice title=P4 rolling-opensearch-0::합계 26.1초(축출 요청까지 0.2 · 새 파드 Ready +24.0 · 합류 +0.2 · all → green +1.5) · 축출 재시도 0 · 이 구간 검색 130건 · 성공 130 · 일부 실패 0 · 실패 0 · cluster manager 지금 opensearch-1
+::notice title=P4 rolling-total::2026-12-06T16:52:18.846Z ~ 2026-12-06T16:53:45.101Z · 절차 80.7초 · 검색 404건 · 성공 404 · 일부 샤드 실패 0 · 실패 0 · 최장 연속 비정상 0건(0.0초) · 성공 지연 p50 18.7ms p95 49.3ms · 오류 {} · 문서 수 200000 → 200000
+::notice title=P4 rolling-health::green@16:52:13.893(-5.0s,n=3) → yellow@16:52:19.394(+0.5s,n=2) → green@16:52:44.894(+26.0s,n=3) → yellow@16:52:45.395(+26.6s,n=2) → green@16:53:12.894(+54.0s,n=3) → yellow@16:53:13.894(+55.0s,n=2) → green@16:53:39.394(+80.5s,n=3) · 감시 182회 중 응답 오류 0회 · 최소 노드 수 2
+::notice title=P4 rolling-setting::cluster.routing.allocation.enable = all · cluster manager opensearch-0 → opensearch-1

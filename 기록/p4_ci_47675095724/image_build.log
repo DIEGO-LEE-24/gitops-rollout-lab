@@ -1,0 +1,103 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 741B done
+#1 DONE 0.0s
+
+#2 [auth] opensearchproject/opensearch:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/opensearchproject/opensearch:3.10.1@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 741B done
+#5 DONE 0.0s
+
+#6 [1/3] FROM docker.io/opensearchproject/opensearch:3.10.1@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464
+#6 resolve docker.io/opensearchproject/opensearch:3.10.1@sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464 0.0s done
+#6 sha256:e4a2c787ea4683935fda54b05239ad4d768c8c9ccb0293d40a9ae15b8a8ee28d 6.54kB / 6.54kB done
+#6 sha256:a1e8c016d72240e0553f46fb22142b9798f38e5a1e5fe86e029ba8a68a27d84f 2.10MB / 4.38MB 0.1s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 0B / 1.10GB 0.1s
+#6 sha256:02358b2be62b268a404a54581184d027ac0dfa8f875be15fe4c4fa3f8884f464 647B / 647B done
+#6 sha256:dcf11d06d266474b17529d0357d137f7a5823695f5f44c51ba203b40ff5a8edb 1.62kB / 1.62kB done
+#6 sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4 24.12MB / 54.57MB 0.1s
+#6 sha256:95612abce516ca8967045b120db4276c5f3cf5cabd7409fdb2b788d66868e974 1.56kB / 1.56kB 0.1s done
+#6 sha256:a1e8c016d72240e0553f46fb22142b9798f38e5a1e5fe86e029ba8a68a27d84f 4.38MB / 4.38MB 0.1s done
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 74.45MB / 1.10GB 0.3s
+#6 sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4 54.57MB / 54.57MB 0.3s
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.3s
+#6 extracting sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 159.38MB / 1.10GB 0.5s
+#6 sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4 54.57MB / 54.57MB 0.4s done
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.4s done
+#6 sha256:972e7edd021d4b1c6368a9d0245724a8b63d028e9066fa1d16c1303fd15bc186 228B / 228B 0.5s done
+#6 sha256:bf728c1de4434dfbcd2cf45650ce124a4069e1696311471fc5cbf6a7b127ea01 2.05kB / 2.05kB 0.5s done
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 235.93MB / 1.10GB 0.7s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 294.65MB / 1.10GB 0.8s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 434.11MB / 1.10GB 1.1s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 524.29MB / 1.10GB 1.3s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 609.22MB / 1.10GB 1.5s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 708.84MB / 1.10GB 1.7s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 801.11MB / 1.10GB 1.9s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 891.29MB / 1.10GB 2.1s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 987.76MB / 1.10GB 2.3s
+#6 extracting sha256:88cafb2c9567db642a80315f76be36da2bd56094bdf8c8155ad2f5c3345fb5f4 1.8s done
+#6 extracting sha256:a1e8c016d72240e0553f46fb22142b9798f38e5a1e5fe86e029ba8a68a27d84f
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 1.07GB / 1.10GB 2.5s
+#6 extracting sha256:a1e8c016d72240e0553f46fb22142b9798f38e5a1e5fe86e029ba8a68a27d84f 0.2s done
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 1.10GB / 1.10GB 7.6s
+#6 sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 1.10GB / 1.10GB 8.6s done
+#6 extracting sha256:95612abce516ca8967045b120db4276c5f3cf5cabd7409fdb2b788d66868e974
+#6 extracting sha256:95612abce516ca8967045b120db4276c5f3cf5cabd7409fdb2b788d66868e974 done
+#6 extracting sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 0.1s
+#6 extracting sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 5.2s
+#6 extracting sha256:876789dabce26a4c235e1986eae6f57ce7dcd8be0056c13d03798e906d0bbde2 5.5s done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#6 extracting sha256:972e7edd021d4b1c6368a9d0245724a8b63d028e9066fa1d16c1303fd15bc186 done
+#6 extracting sha256:bf728c1de4434dfbcd2cf45650ce124a4069e1696311471fc5cbf6a7b127ea01 done
+#6 DONE 23.9s
+
+#7 [2/3] RUN /usr/share/opensearch/bin/opensearch-plugin install --batch repository-s3
+#7 0.895 -> Installing repository-s3
+#7 1.476 -> Downloading repository-s3 from opensearch
+#7 3.019 WARNING: A restricted method in java.lang.System has been called
+#7 3.019 WARNING: java.lang.System::load has been called by org.bouncycastle.crypto.fips.NativeLoader$1 in an unnamed module (file:/usr/share/opensearch/lib/bc-fips-2.1.3.jar)
+#7 3.019 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+#7 3.019 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+#7 3.019 
+#7 3.783 2026-12-06T16:47:45.290314992Z main INFO Missing optional plugin [workload-management], dependency of [opensearch-security]. Some features of this plugin may not function without the dependencies being installed.
+#7 3.783 2026-12-06T16:47:45.291129256Z main INFO Missing optional plugin [analytics-engine], dependency of [opensearch-sql]. Some features of this plugin may not function without the dependencies being installed.
+#7 4.995 2026-12-06T16:47:46.502952820Z main INFO Plugin [opensearch-neural-search] extends multiple plugins/modules that share common dependencies: [file:/usr/share/opensearch/modules/transport-grpc/grpc-util-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/failureaccess-1.0.2.jar, file:/usr/share/opensearch/modules/transport-grpc/transport-grpc-3.10.1.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-protobuf-lite-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-protobuf-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-netty-shaded-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-stub-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/transport-grpc-spi-3.10.1.jar, file:/usr/share/opensearch/modules/transport-grpc/guava-33.2.1-jre.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-api-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/perfmark-api-0.27.0.jar, file:/usr/share/opensearch/modules/transport-grpc/protobufs-1.7.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-services-1.75.0.jar, file:/usr/share/opensearch/modules/transport-grpc/grpc-core-1.75.0.jar]. This is expected when extended plugins share common ancestors.
+#7 6.053 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+#7 6.053 @     WARNING: plugin requires additional permissions     @
+#7 6.053 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+#7 6.053 * java.io.FilePermission config read
+#7 6.053 * java.lang.RuntimePermission accessDeclaredMembers
+#7 6.053 * java.lang.RuntimePermission getClassLoader
+#7 6.053 * java.lang.RuntimePermission setContextClassLoader
+#7 6.053 * java.net.NetPermission setDefaultAuthenticator
+#7 6.053 * java.net.SocketPermission * connect,resolve
+#7 6.053 * java.util.PropertyPermission aws.configFile read,write
+#7 6.053 * java.util.PropertyPermission aws.sharedCredentialsFile read,write
+#7 6.053 * java.util.PropertyPermission opensearch.allow_insecure_settings read,write
+#7 6.053 * java.util.PropertyPermission opensearch.path.conf read,write
+#7 6.053 See http://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html
+#7 6.053 for descriptions of what these permissions allow and the associated risks.
+#7 6.058 -> Installed repository-s3 with folder name repository-s3
+#7 DONE 6.3s
+
+#8 [3/3] COPY --chown=1000:1000 --chmod=0755 p4-start.sh /usr/share/opensearch/p4-start.sh
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.6s done
+#9 writing image sha256:5fc8fb83850bc2abc86aae2c68739b5173381748ec0b4fbb4782fddf444bf9ef done
+#9 naming to docker.io/library/p4-opensearch:3.10.1-s3 done
+#9 DONE 0.6s

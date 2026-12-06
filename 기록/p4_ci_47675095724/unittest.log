@@ -1,0 +1,15 @@
+test_normalize_ignores_run_values (test_p4tool.ChecksumTest.test_normalize_ignores_run_values) ... ok
+test_queries_cover_kinds (test_p4tool.ChecksumTest.test_queries_cover_kinds) ... ok
+test_headers_unique (test_p4tool.CsvHeaderTest.test_headers_unique) ... ok
+test_chunks (test_p4tool.GenTest.test_chunks) ... ok
+test_deterministic_and_shape (test_p4tool.GenTest.test_deterministic_and_shape) ... ok
+test_gen_cmd_writes_files (test_p4tool.GenTest.test_gen_cmd_writes_files) ... ok
+test_skips_truncated_last_line (test_p4tool.ReadCsvTest.test_skips_truncated_last_line) ... ok
+test_hsummary (test_p4tool.SummaryTest.test_hsummary) ... ok
+test_hsummary_never_bad (test_p4tool.SummaryTest.test_hsummary_never_bad) ... ok
+test_qsummary (test_p4tool.SummaryTest.test_qsummary) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.048s
+
+OK
