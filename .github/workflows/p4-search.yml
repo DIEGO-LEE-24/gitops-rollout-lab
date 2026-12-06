@@ -39,14 +39,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: 러너 사양 · 디스크 비우기(쓰지 않는 기본 설치 도구)
+      # 이미지(약 1.7GB)를 작업 노드 3대에 적재해도 디스크가 충분해(run 47673995110 때 정리 전 85G 남음) 정리 단계는 두지 않는다.
+      - name: 러너 사양
         run: |
           mkdir -p "$P4_OUT"
-          before=$(df -h / | awk 'NR==2{print $4" 남음 / "$2}')
-          t=$(date +%s)
-          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
-          after=$(df -h / | awk 'NR==2{print $4" 남음 / "$2}')
-          spec="$(nproc) CPU · $(free -m | awk '/^Mem:/{print $2}')MB · 디스크 $before → 정리 뒤 $after($(( $(date +%s) - t ))초) · vm.max_map_count $(sysctl -n vm.max_map_count) · 커밋 ${GITHUB_SHA::7}"
+          spec="$(nproc) CPU · $(free -m | awk '/^Mem:/{print $2}')MB · 디스크 $(df -h / | awk 'NR==2{print $4" 남음 / "$2}') · vm.max_map_count $(sysctl -n vm.max_map_count) · 커밋 ${GITHUB_SHA::7}"
           echo "::notice title=P4 runner::$spec"
           { echo "job_start=$(date -u +%Y-%m-%dT%H:%M:%SZ)"; echo "run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"; echo "commit=${GITHUB_SHA}"; echo "runner=$spec"; } >> "$P4_OUT/results.env"
 
