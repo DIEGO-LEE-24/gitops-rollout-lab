@@ -1,0 +1,174 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "creationTimestamp": "2026-12-06T20:53:46Z",
+        "finalizers": [
+            "resources-finalizer.argocd.argoproj.io"
+        ],
+        "generation": 12,
+        "labels": {
+            "lab/experiment": "cpu-sweep",
+            "lab/type": "training"
+        },
+        "name": "exp-cpu-sweep",
+        "namespace": "argocd",
+        "ownerReferences": [
+            {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "ApplicationSet",
+                "name": "experiments",
+                "uid": "a1155794-43f5-4295-a759-e20106657b54"
+            }
+        ],
+        "resourceVersion": "1175",
+        "uid": "633a271d-f643-4abb-96af-b21c5aeeac02"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "exp-cpu-sweep",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "experiments",
+        "source": {
+            "path": "experiments/cpu-sweep/manifests",
+            "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+            "targetRevision": "main"
+        },
+        "syncPolicy": {
+            "automated": {
+                "prune": true,
+                "selfHeal": true
+            },
+            "retry": {
+                "backoff": {
+                    "duration": "5s",
+                    "factor": 2,
+                    "maxDuration": "1m"
+                },
+                "limit": 5
+            },
+            "syncOptions": [
+                "CreateNamespace=false"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-06T20:53:55Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-06T20:53:46Z",
+                "deployedAt": "2026-12-06T20:53:46Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "87b1611e3405d09260f4b5851902891be7decc63",
+                "source": {
+                    "path": "experiments/cpu-sweep/manifests",
+                    "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                    "targetRevision": "main"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-06T20:53:46Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "backoff": {
+                        "duration": "5s",
+                        "factor": 2,
+                        "maxDuration": "1m"
+                    },
+                    "limit": 5
+                },
+                "sync": {
+                    "autoHealAttemptsCount": 1,
+                    "prune": true,
+                    "resources": [
+                        {
+                            "group": "batch",
+                            "kind": "Job",
+                            "name": "sweep"
+                        }
+                    ],
+                    "revision": "87b1611e3405d09260f4b5851902891be7decc63",
+                    "source": {
+                        "path": "experiments/cpu-sweep/manifests",
+                        "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                        "targetRevision": "main"
+                    },
+                    "syncOptions": [
+                        "CreateNamespace=false"
+                    ]
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-06T20:53:46Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "batch",
+                        "hookPhase": "Running",
+                        "images": [
+                            "busybox:1.37.0"
+                        ],
+                        "kind": "Job",
+                        "message": "job.batch/sweep unchanged",
+                        "name": "sweep",
+                        "namespace": "exp-cpu-sweep",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "87b1611e3405d09260f4b5851902891be7decc63",
+                "source": {
+                    "path": "experiments/cpu-sweep/manifests",
+                    "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                    "targetRevision": "main"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-06T20:53:47Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "group": "batch",
+                "kind": "Job",
+                "name": "sweep",
+                "namespace": "exp-cpu-sweep",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Directory",
+        "summary": {},
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "exp-cpu-sweep",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "path": "experiments/cpu-sweep/manifests",
+                    "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                    "targetRevision": "main"
+                }
+            },
+            "revision": "87b1611e3405d09260f4b5851902891be7decc63",
+            "status": "Synced"
+        }
+    }
+}

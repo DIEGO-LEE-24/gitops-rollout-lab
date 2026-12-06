@@ -1,0 +1,100 @@
+[572] Connection from 10.244.1.1:34784
+fatal: the remote end hung up unexpectedly
+[17] [572] Disconnected (with error)
+[573] Connection from 127.0.0.1:52396
+[573] Extended attribute "host": 127.0.0.1:19420
+[573] Extended attribute "protocol": version=2
+[573] Request upload-pack for '/experiments.git'
+[17] [573] Disconnected
+[575] Connection from 127.0.0.1:52404
+[575] Extended attribute "host": 127.0.0.1:19420
+[575] Request receive-pack for '/experiments.git'
+[17] [575] Disconnected
+[584] Connection from 10.244.1.5:40360
+[584] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[584] Request upload-pack for '/experiments.git'
+[17] [584] Disconnected
+[586] Connection from 10.244.1.5:40376
+[586] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local:9418
+[586] Extended attribute "protocol": version=2
+[586] Request upload-pack for '/experiments.git'
+[17] [586] Disconnected
+[590] Connection from 10.244.1.5:40384
+[590] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[590] Request upload-pack for '/experiments.git'
+[17] [590] Disconnected
+[592] Connection from 10.244.1.5:40390
+[592] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[592] Request upload-pack for '/experiments.git'
+[17] [592] Disconnected
+[594] Connection from 10.244.1.1:32948
+fatal: the remote end hung up unexpectedly
+[17] [594] Disconnected (with error)
+[595] Connection from 10.244.1.1:32960
+fatal: the remote end hung up unexpectedly
+[17] [595] Disconnected (with error)
+[596] Connection from 10.244.1.1:32970
+fatal: the remote end hung up unexpectedly
+[17] [596] Disconnected (with error)
+[597] Connection from 127.0.0.1:52412
+[597] Extended attribute "host": 127.0.0.1:19420
+[597] Extended attribute "protocol": version=2
+[597] Request upload-pack for '/experiments.git'
+[17] [597] Disconnected
+[599] Connection from 127.0.0.1:52426
+[599] Extended attribute "host": 127.0.0.1:19420
+[599] Request receive-pack for '/experiments.git'
+[17] [599] Disconnected
+[608] Connection from 10.244.1.5:40396
+[608] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[608] Request upload-pack for '/experiments.git'
+[17] [608] Disconnected
+[610] Connection from 10.244.1.5:40404
+[610] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local:9418
+[610] Extended attribute "protocol": version=2
+[610] Request upload-pack for '/experiments.git'
+[17] [610] Disconnected
+[614] Connection from 10.244.1.5:40406
+[614] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[614] Request upload-pack for '/experiments.git'
+[17] [614] Disconnected
+[616] Connection from 10.244.1.1:32978
+fatal: the remote end hung up unexpectedly
+[17] [616] Disconnected (with error)
+[617] Connection from 10.244.1.5:40422
+[617] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[617] Request upload-pack for '/experiments.git'
+[17] [617] Disconnected
+[619] Connection from 10.244.1.1:32980
+fatal: the remote end hung up unexpectedly
+[17] [619] Disconnected (with error)
+[620] Connection from 10.244.1.1:59278
+fatal: the remote end hung up unexpectedly
+[17] [620] Disconnected (with error)
+[621] Connection from 10.244.1.1:59284
+fatal: the remote end hung up unexpectedly
+[17] [621] Disconnected (with error)
+[622] Connection from 10.244.1.1:59292
+fatal: the remote end hung up unexpectedly
+[17] [622] Disconnected (with error)
+[623] Connection from 10.244.1.1:59294
+fatal: the remote end hung up unexpectedly
+[17] [623] Disconnected (with error)
+[624] Connection from 10.244.1.1:59298
+fatal: the remote end hung up unexpectedly
+[17] [624] Disconnected (with error)
+[625] Connection from 10.244.1.1:43528
+fatal: the remote end hung up unexpectedly
+[17] [625] Disconnected (with error)
+[626] Connection from 10.244.1.1:43536
+fatal: the remote end hung up unexpectedly
+[17] [626] Disconnected (with error)
+[627] Connection from 10.244.1.1:43540
+fatal: the remote end hung up unexpectedly
+[17] [627] Disconnected (with error)
+[628] Connection from 10.244.1.1:43546
+fatal: the remote end hung up unexpectedly
+[17] [628] Disconnected (with error)
+[629] Connection from 10.244.1.1:43548
+fatal: the remote end hung up unexpectedly
+[17] [629] Disconnected (with error)

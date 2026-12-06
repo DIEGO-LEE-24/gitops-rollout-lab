@@ -1,0 +1,18 @@
+시각 2026-12-06T20:53:30Z · 측정 1(새 실험 착수)
+20:53:30.387Z 시작 · terraform apply 0.5초(Apply complete! Resources: 6 added, 0 changed, 0 destroyed.) · push 0.6초 → 5269707
+20:53:32.120Z Application 보임(push +0.6초) · 20:53:32.170Z 동기화(push +0.7초)
+20:53:45.041Z Job 완료 관찰(시작 +14.7초)
+서버 시각: Application 생성 2026-12-06T20:53:31Z · 동기화 작업 2026-12-06T20:53:31Z ~ 2026-12-06T20:53:31Z
+  Job 생성 2026-12-06T20:53:31Z · 첫 PodScheduled 2026-12-06T20:53:31Z · 컨테이너 2026-12-06T20:53:31Z ~ 2026-12-06T20:53:41Z · Job completionTime 2026-12-06T20:53:44Z · 노드 p6-launch-worker2×1
+::notice title=P6 착수 gpu-finetune::합계 14.7초 = terraform apply 0.5초(Apply complete! Resources: 6 added, 0 changed, 0 destroyed.) + push 0.6초 + push→동기화 0.7초(Application 생성 +0.6초) + 동기화→Job 완료 12.9초 · 서버 PodScheduled→완료 13초(컨테이너 실행 10초) · 노드 p6-launch-worker2×1 · GPU 할당량 사용 최대 2
+::notice title=P6 수작업 대비 gpu-finetune::이 실험에서 Terraform이 만든 자원 6개 + Argo CD가 만든 자원 1개 → 손으로 하면 kubectl 생성 명령 7개 + 완료 확인 1개 · 자동화 경로는 git push 1번 + terraform apply 1번
+20:53:45.242Z 시작 · terraform apply 0.5초(Apply complete! Resources: 6 added, 0 changed, 0 destroyed.) · push 0.6초 → 87b1611
+20:53:46.996Z Application 보임(push +0.6초) · 20:53:47.039Z 동기화(push +0.7초)
+20:53:55.224Z Job 완료 관찰(시작 +10.0초)
+서버 시각: Application 생성 2026-12-06T20:53:46Z · 동기화 작업 2026-12-06T20:53:46Z ~ 2026-12-06T20:53:46Z
+  Job 생성 2026-12-06T20:53:46Z · 첫 PodScheduled 2026-12-06T20:53:46Z · 컨테이너 2026-12-06T20:53:46Z ~ 2026-12-06T20:53:51Z · Job completionTime 2026-12-06T20:53:54Z · 노드 p6-launch-worker×3
+::notice title=P6 착수 cpu-sweep::합계 10.0초 = terraform apply 0.5초(Apply complete! Resources: 6 added, 0 changed, 0 destroyed.) + push 0.6초 + push→동기화 0.7초(Application 생성 +0.6초) + 동기화→Job 완료 8.2초 · 서버 PodScheduled→완료 8초(컨테이너 실행 5초) · 노드 p6-launch-worker×3 · GPU 할당량 사용 최대 0
+::notice title=P6 수작업 대비 cpu-sweep::이 실험에서 Terraform이 만든 자원 6개 + Argo CD가 만든 자원 1개 → 손으로 하면 kubectl 생성 명령 7개 + 완료 확인 1개 · 자동화 경로는 git push 1번 + terraform apply 1번
+실험          커밋     terraform apply(초)  push(초)  push→Application(초)  push→동기화(초)  동기화→Job 완료(초)  합계(초)  서버: PodScheduled→completionTime(초)  서버: 컨테이너 실행(초)  노드                 GPU 할당량 사용 최대  Terraform 자원  Argo 자원
+gpu-finetune  5269707  0.5                  0.6       0.6                   0.7              12.9                 14.7      13                                     10                       p6-launch-worker2×1  2                     6               1
+cpu-sweep     87b1611  0.5                  0.6       0.6                   0.7              8.2                  10.0      8                                      5                        p6-launch-worker×3   0                     6               1
