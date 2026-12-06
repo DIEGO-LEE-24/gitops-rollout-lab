@@ -1,0 +1,6 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 이미지 파이썬 패키지(직접 쓰는 것만 고정 · 나머지 의존은 pip가 고름)
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
+minio==7.2.20

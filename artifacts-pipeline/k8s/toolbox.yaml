@@ -1,0 +1,21 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 점검 파드: 버킷 만들기 · 객체 목록 · 포인터 읽기 · 손상 주입(app/s3tool.py)을 kubectl exec로 부른다.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: toolbox
+  namespace: p2-artifacts
+  labels: {app: toolbox}
+spec:
+  restartPolicy: Never
+  containers:
+    - name: tool
+      image: p2-artifacts:ci
+      imagePullPolicy: Never
+      command: ["sleep", "3600"]
+      env:
+        - {name: S3_ENDPOINT, value: "s3.p2-artifacts.svc.cluster.local:7070"}
+        - {name: S3_BUCKET, value: ml-artifacts}
+        - name: S3_ACCESS_KEY
+          valueFrom: {secretKeyRef: {name: s3-cred, key: access}}
+        - name: S3_SECRET_KEY
+          valueFrom: {secretKeyRef: {name: s3-cred, key: secret}}
