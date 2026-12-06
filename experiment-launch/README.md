@@ -123,6 +123,20 @@ Kueue 설치(릴리스 manifests.yaml SHA-256 확인 · 큐 구성 적용) 19.7�
 - 선점 때 이벤트(이 실행): job/long-1 `Deleted pod` · pod `Killing`(Stopping container train) · job `Suspended` → urgent `Resumed`. 다시 허용된 long-2는 `Resumed` 뒤 새 파드(long-2-8zrs2)로 처음부터 돈다(체크포인트 없음). 선점된 파드의 종료코드는 기록하지 않았다
 - Argo CD 쪽: Kueue가 막 만든 Job을 suspend해 Application health가 Suspended → 허용 뒤 Progressing → 완료 뒤 Healthy로 바뀌었다. Kueue가 nodeSelector · toleration · suspend를 바꾼 뒤에도 Application은 Synced로 남았다(처음 생성 때 말고는 OutOfSync 이벤트 없음 · 셋 다 매니페스트에 없는 필드)
 
+### 측정 6 · 같은 실험의 수동 절차 대비(run 47700223208 · 각 5회 번갈아 · `scripts/p6_manual.sh`)
+같은 클러스터 · 같은 GPU 실험(`scenarios/gpu-finetune` · GPU 2개 · 1초×10회) · 같은 이미지(GPU 노드에 이미 있음)로 두 경로를 번갈아 돌렸다. Kueue 설치 전 · GPU 노드가 빈 때. 매니페스트(수동)와 실험 폴더 커밋(GitOps)은 시작 전에 준비하고, 완료는 두 경로 모두 같은 0.5초 조회로 본다.
+
+- 수동: kubectl 명령 8개 = 생성 7(네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job) + 완료 확인 1. 스크립트가 명령을 연달아 실행한 값이라 사람이 명령을 치거나 YAML을 고치는 시간은 들어 있지 않다(사람 기준의 하한).
+- GitOps: commit 뒤 `terraform apply` → push → ApplicationSet(웹훅 대신 refresh 주석) → Argo CD가 Job 적용. 작업자 명령 3개(commit · apply · push). 시작 기준은 측정 1과 같은 apply 직전.
+
+| 경로 | 작업자 명령 | 시작→Job 완료(관찰) 중앙값 · 범위 | 시작→컨테이너 시작(서버 · 1초 단위) |
+|---|---|---|---|
+| 수동(kubectl 8개 · 스크립트) | 8 | **13.3초** · 12.7~13.9 | 0초(같은 초) · 5회 모두 |
+| GitOps(Terraform · Argo CD) | 3 | **15.7초** · 15.1~16.2 | 2~3초 |
+
+- 벽시계로는 GitOps 경로가 중앙값 2.4초 느렸다(terraform apply · push · 동기화 몫). 줄어든 것은 작업자 명령 수(8 → 3)와, 실험 정의가 Git 커밋 · Terraform state로 남는다는 점이다. 사람이 직접 치는 수동 절차의 소요 시간은 재지 않았다.
+- 같은 실행의 측정 1(gpu-finetune)은 14.7초였다(위 표는 run 47676109755의 15.7초).
+
 ## 한계
 - **GPU는 가짜다.** 노드 status에 써 넣은 확장 자원 `nvidia.com/gpu: 4`일 뿐 NVIDIA device plugin · GPU Operator · 드라이버 · 실제 GPU가 없다. 스케줄러 · ResourceQuota · Kueue의 개수 계산만 실제이고, 컨테이너 안에는 장치가 없다. GPU 사용률 · 메모리 · MIG · 토폴로지 · 장치 고장은 다루지 않았다
 - kind 클러스터 1개(GitHub 호스팅 러너 1대 · 메모리 15983MiB 위 노드 컨테이너 3개). 실제 노드 풀 · 오토스케일 · 여러 클러스터 없음. 클러스터는 kind가 만들고 Terraform은 클러스터 안 자원(네임스페이스 · 할당량 · 권한 · LocalQueue)만 만든다
