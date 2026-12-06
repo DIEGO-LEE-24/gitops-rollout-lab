@@ -10,7 +10,7 @@
 - `rolloutjudge/` — `kubectl get deployment NAME -o json` 출력 → `READY`(0) · `PROGRESSING`(2) · `FAILED`(3). 표준 라이브러리만 사용.
 - `artifactcheck/` — 실행 ID별 결과 파일 ↔ 기대 SHA-256(`sha256sum` 형식) 대조 → 정상(0) · 누락(2) · 불일치(3). 표준 라이브러리만 사용. 예제 3개와 실제 출력은 `artifactcheck/README.md`.
 - `gitops/` — 일회용 kind 클러스터(노드 1) · Terraform(네임스페이스 1) · Argo CD Application(Deployment 1) · 클러스터 안 git 서버.
-- `promote/` — P1 실제 판 승격: Go 검증 서비스 v1 → 불량 v2 승격 → 실패 판정 → `git revert` 복구를 Argo CD로 · Terraform 할당량 · RBAC 드리프트 시험(`promote/README.md`).
+- `promote/` — P1 실제 판 승격: Go 검증 서비스 v1 → 불량 v2 승격 → 실패 판정 → `git revert` 복구를 Argo CD로 · Terraform 할당량 드리프트 복구(plan 2 → apply → 0) · 서비스 계정 권한 확인(`kubectl auth can-i`)(`promote/README.md`).
 - `artifacts-pipeline/` — P2 모델 아티팩트 저장 · 승격 · 재사용: S3 호환 저장소(Versity Gateway · PVC)에 모델 · 평가 · 데이터 해시 · 매니페스트를 올리고 `artifactcheck` 통과 뒤에만 포인터 승격 · 업로드 중단 · 손상 · 저장소 재시작 시험(`artifacts-pipeline/README.md`).
 - `nixos-host/` — P3 NixOS 검증 호스트 선언 관리: 설정 A → 고장 B → 세대 롤백 A를 NixOS VM 시험으로(`nixos-host/README.md`).
 - `scripts/` — 실행과 기록(b0 점검 · b1 클러스터 · b2 Terraform · b3 Argo CD · b4 복구 관찰 · b9 삭제).
