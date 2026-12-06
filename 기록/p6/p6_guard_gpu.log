@@ -1,0 +1,8 @@
+시각 2026-12-06T16:51:57Z · 가드레일(GPU 할당량 초과 · toleration 없음)
+2026-12-06T16:51:58Z terraform: Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+2026-12-06T16:52:00Z (가) Job/train: Error creating: pods "train-zr9g4" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+  파드 수 0 · 할당량 사용/한도 requests.nvidia.com/gpu 0/4 · Argo Synced/Progressing · push 뒤 거부 이벤트 확인까지 1.0초
+::notice title=P6 가드레일 GPU 5개::Job/train: Error creating: pods "train-zr9g4" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4 · 파드 0개 · Argo Synced/Progressing
+2026-12-06T16:52:01Z (나) Pod/train-5l5zs: 0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+  파드 단계 Pending · nodeName '' · Argo Synced/Progressing
+::notice title=P6 가드레일 toleration 없음::Pod/train-5l5zs: 0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling. · 파드 Pending · nodeName 없음 · Argo Synced/Progressing

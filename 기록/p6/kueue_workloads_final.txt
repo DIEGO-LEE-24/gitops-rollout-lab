@@ -1,0 +1,11 @@
+NAMESPACE        NAME                QUEUE   RESERVED IN   ADMITTED   FINISHED   AGE
+exp-kq-borrow    job-long-1-2b81c    gpu                   False                 36s
+exp-kq-borrow    job-long-2-92296    gpu     team-a        True                  36s
+exp-kq-reclaim   job-reclaim-31f71   gpu     team-b        True                  29s
+exp-kq-team-a    job-a1-c0d34        gpu     team-a        True       True       85s
+exp-kq-team-a    job-a2-15948        gpu     team-a        True       True       85s
+exp-kq-team-a    job-a3-d20ba        gpu     team-a        True       True       85s
+exp-kq-team-b    job-b1-867a8        gpu     team-b        True       True       85s
+exp-kq-team-b    job-b2-a6707        gpu     team-b        True       True       85s
+exp-kq-team-b    job-b3-2ed64        gpu     team-b        True       True       85s
+exp-kq-urgent    job-urgent-778f7    gpu     team-a        True       True       21s

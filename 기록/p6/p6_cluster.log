@@ -1,0 +1,60 @@
+시각 2026-12-06T16:49:47Z · kind v0.33.0 go1.26.7 linux/amd64 · Client Version: v1.37.0
+Creating cluster "p6-launch" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 3m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 3m0s for control-plane = Ready ⏳
+ • Ready after 6s 💚
+Set kubectl context to "kind-p6-launch"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-p6-launch
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+node/p6-launch-control-plane condition met
+node/p6-launch-worker condition met
+node/p6-launch-worker2 condition met
+node/p6-launch-worker2 labeled
+node/p6-launch-worker2 modified
+node/p6-launch-worker2 patched
+2026-12-06T16:50:50Z p6-launch-worker2 nvidia.com/gpu capacity/allocatable = 4/4 (15초 뒤 다시 읽음)
+NODE                      GPU_CAP   GPU_ALLOC   CPU   MEM          TAINTS
+p6-launch-control-plane   <none>    <none>      4     16367500Ki   node-role.kubernetes.io/control-plane
+p6-launch-worker          <none>    <none>      4     16367500Ki   <none>
+p6-launch-worker2         4         4           4     16367500Ki   nvidia.com/gpu
+::notice title=P6 GPU 노드::p6-launch-worker2 · 라벨 nvidia.com/gpu.present=true · taint nvidia.com/gpu=present:NoSchedule · nvidia.com/gpu capacity/allocatable 4/4(노드 status에 써 넣은 가짜 확장 자원 · device plugin 없음)
+Image is up to date for sha256:30ecbe1509090b38ef3260f3609d64d8261230464eaa4d235901db496e9647fb
+Image is up to date for sha256:30ecbe1509090b38ef3260f3609d64d8261230464eaa4d235901db496e9647fb
+namespace/gitsrv created
+deployment.apps/gitsrv created
+service/gitsrv created
+Waiting for deployment "gitsrv" rollout to finish: 0 of 1 updated replicas are available...
+deployment "gitsrv" successfully rolled out
+NAMESPACE            NAME                                              READY   STATUS    RESTARTS   AGE   IP           NODE                      NOMINATED NODE   READINESS GATES
+gitsrv               gitsrv-788998b695-l5cl9                           1/1     Running   0          6s    10.244.2.2   p6-launch-worker          <none>           <none>
+kube-system          coredns-559f6c778d-976s9                          1/1     Running   0          43s   10.244.0.4   p6-launch-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-rgg8n                          1/1     Running   0          43s   10.244.0.2   p6-launch-control-plane   <none>           <none>
+kube-system          etcd-p6-launch-control-plane                      1/1     Running   0          52s   172.18.0.2   p6-launch-control-plane   <none>           <none>
+kube-system          kindnet-4gm9j                                     1/1     Running   0          38s   172.18.0.3   p6-launch-worker          <none>           <none>
+kube-system          kindnet-dw52v                                     1/1     Running   0          43s   172.18.0.2   p6-launch-control-plane   <none>           <none>
+kube-system          kindnet-zk5nb                                     1/1     Running   0          38s   172.18.0.4   p6-launch-worker2         <none>           <none>
+kube-system          kube-apiserver-p6-launch-control-plane            1/1     Running   0          51s   172.18.0.2   p6-launch-control-plane   <none>           <none>
+kube-system          kube-controller-manager-p6-launch-control-plane   1/1     Running   0          51s   172.18.0.2   p6-launch-control-plane   <none>           <none>
+kube-system          kube-proxy-kp5mq                                  1/1     Running   0          43s   172.18.0.2   p6-launch-control-plane   <none>           <none>
+kube-system          kube-proxy-n56xc                                  1/1     Running   0          38s   172.18.0.3   p6-launch-worker          <none>           <none>
+kube-system          kube-proxy-s7d84                                  1/1     Running   0          38s   172.18.0.4   p6-launch-worker2         <none>           <none>
+kube-system          kube-scheduler-p6-launch-control-plane            1/1     Running   0          51s   172.18.0.2   p6-launch-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-75f7fc7dc5-crwmh           1/1     Running   0          43s   10.244.0.3   p6-launch-control-plane   <none>           <none>
+2026-12-06T16:50:59Z 클러스터 준비 끝(생성 48.4초)

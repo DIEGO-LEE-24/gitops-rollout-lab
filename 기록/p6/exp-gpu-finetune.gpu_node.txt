@@ -1,0 +1,48 @@
+# 2026-12-06T16:51:35Z exp-gpu-finetune Job 실행 중 · 할당량 사용 requests.nvidia.com/gpu=2
+{"hard":{"limits.cpu":"1","limits.memory":"512Mi","pods":"4","requests.cpu":"1","requests.memory":"512Mi","requests.nvidia.com/gpu":"4"},"used":{"limits.cpu":"500m","limits.memory":"64Mi","pods":"1","requests.cpu":"100m","requests.memory":"32Mi","requests.nvidia.com/gpu":"2"}}
+Capacity:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16367500Ki
+  nvidia.com/gpu:     4
+  pods:               110
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  154894188544
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             16367500Ki
+  nvidia.com/gpu:     4
+  pods:               110
+System Info:
+  Machine ID:                 229ea8f6e2824778ba766dbc287555a5
+  System UUID:                1e6f2dad-8615-4fab-bd80-960c884ff800
+  Boot ID:                    58723adc-e5c9-48ea-a22a-f6424b7a081d
+  Kernel Version:             7.0.0-1020-azure
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.1.0/24
+PodCIDRs:                     10.244.1.0/24
+ProviderID:                   kind://docker/p6-launch/p6-launch-worker2
+Non-terminated Pods:          (3 in total)
+  Namespace                   Name                CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                ------------  ----------  ---------------  -------------  ---
+  exp-gpu-finetune            train-qjrpn         100m (2%)     500m (12%)  32Mi (0%)        64Mi (0%)      1s
+  kube-system                 kindnet-zk5nb       100m (2%)     0 (0%)      50Mi (0%)        0 (0%)         74s
+  kube-system                 kube-proxy-s7d84    0 (0%)        0 (0%)      0 (0%)           0 (0%)         74s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                200m (5%)  500m (12%)
+  memory             82Mi (0%)  64Mi (0%)
+  ephemeral-storage  0 (0%)     0 (0%)
+  hugepages-1Gi      0 (0%)     0 (0%)
+  hugepages-2Mi      0 (0%)     0 (0%)
+  nvidia.com/gpu     2          2
+Events:
