@@ -1,0 +1,174 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "creationTimestamp": "2026-12-06T19:04:10Z",
+        "finalizers": [
+            "resources-finalizer.argocd.argoproj.io"
+        ],
+        "generation": 11,
+        "labels": {
+            "lab/experiment": "gpu-finetune",
+            "lab/type": "training"
+        },
+        "name": "exp-gpu-finetune",
+        "namespace": "argocd",
+        "ownerReferences": [
+            {
+                "apiVersion": "argoproj.io/v1alpha1",
+                "blockOwnerDeletion": true,
+                "controller": true,
+                "kind": "ApplicationSet",
+                "name": "experiments",
+                "uid": "0fd9937a-999a-4ab7-b5fc-e29859506021"
+            }
+        ],
+        "resourceVersion": "1039",
+        "uid": "8048905d-fca0-4076-9c8e-d7a5198c0994"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "exp-gpu-finetune",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "experiments",
+        "source": {
+            "path": "experiments/gpu-finetune/manifests",
+            "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+            "targetRevision": "main"
+        },
+        "syncPolicy": {
+            "automated": {
+                "prune": true,
+                "selfHeal": true
+            },
+            "retry": {
+                "backoff": {
+                    "duration": "5s",
+                    "factor": 2,
+                    "maxDuration": "1m"
+                },
+                "limit": 5
+            },
+            "syncOptions": [
+                "CreateNamespace=false"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-06T19:04:23Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-06T19:04:10Z",
+                "deployedAt": "2026-12-06T19:04:10Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revision": "9051344e40add2471e0c247fae3d8f5acbf6bc62",
+                "source": {
+                    "path": "experiments/gpu-finetune/manifests",
+                    "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                    "targetRevision": "main"
+                }
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-06T19:04:10Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "backoff": {
+                        "duration": "5s",
+                        "factor": 2,
+                        "maxDuration": "1m"
+                    },
+                    "limit": 5
+                },
+                "sync": {
+                    "autoHealAttemptsCount": 1,
+                    "prune": true,
+                    "resources": [
+                        {
+                            "group": "batch",
+                            "kind": "Job",
+                            "name": "train"
+                        }
+                    ],
+                    "revision": "9051344e40add2471e0c247fae3d8f5acbf6bc62",
+                    "source": {
+                        "path": "experiments/gpu-finetune/manifests",
+                        "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                        "targetRevision": "main"
+                    },
+                    "syncOptions": [
+                        "CreateNamespace=false"
+                    ]
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-06T19:04:10Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "batch",
+                        "hookPhase": "Running",
+                        "images": [
+                            "busybox:1.37.0"
+                        ],
+                        "kind": "Job",
+                        "message": "job.batch/train unchanged",
+                        "name": "train",
+                        "namespace": "exp-gpu-finetune",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "9051344e40add2471e0c247fae3d8f5acbf6bc62",
+                "source": {
+                    "path": "experiments/gpu-finetune/manifests",
+                    "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                    "targetRevision": "main"
+                }
+            }
+        },
+        "reconciledAt": "2026-12-06T19:04:10Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "group": "batch",
+                "kind": "Job",
+                "name": "train",
+                "namespace": "exp-gpu-finetune",
+                "status": "Synced",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceType": "Directory",
+        "summary": {},
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "exp-gpu-finetune",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "path": "experiments/gpu-finetune/manifests",
+                    "repoURL": "git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git",
+                    "targetRevision": "main"
+                }
+            },
+            "revision": "9051344e40add2471e0c247fae3d8f5acbf6bc62",
+            "status": "Synced"
+        }
+    }
+}

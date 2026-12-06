@@ -1,0 +1,24 @@
+시각 2026-12-06T19:03:34Z · Argo CD v3.6.4 core-install · Terraform v1.17.3
+namespace/argocd created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+Waiting for deployment "argocd-repo-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "argocd-repo-server" successfully rolled out
+deployment "argocd-applicationset-controller" successfully rolled out
+NAME                                                READY   STATUS    RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+argocd-application-controller-0                     1/1     Running   0          22s   10.244.2.6   p6-launch-worker   <none>           <none>
+argocd-applicationset-controller-84955b6657-dh9rd   1/1     Running   0          22s   10.244.2.3   p6-launch-worker   <none>           <none>
+argocd-redis-7b9f7b78dd-pw8h4                       1/1     Running   0          22s   10.244.2.4   p6-launch-worker   <none>           <none>
+argocd-repo-server-867cf7b956-nj6qh                 1/1     Running   0          22s   10.244.2.5   p6-launch-worker   <none>           <none>
+2026-12-06T19:03:58Z terraform apply 0.4초 · Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+2026-12-06T19:03:59Z experiments.git main ← 087754c
+appproject.argoproj.io/experiments created
+applicationset.argoproj.io/experiments created
+NAME               SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
+exp-cpu-baseline   Synced        Healthy         087754cf785e2d648775fedb33df5d889c6ee297   experiments
+NAME              STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES           SELECTOR
+job.batch/train   Complete   1/1           8s         9s    train        busybox:1.37.0   batch.kubernetes.io/controller-uid=81418c7f-98d5-4059-b330-fff87c81a984
+
+NAME              READY   STATUS      RESTARTS   AGE   IP           NODE               NOMINATED NODE   READINESS GATES
+pod/train-fxqgp   0/1     Completed   0          9s    10.244.2.7   p6-launch-worker   <none>           <none>
+::notice title=P6 초기 구성::Argo CD v3.6.4 core + ApplicationSet · cpu-baseline: terraform apply 0.4초(Apply complete! Resources: 6 added, 0 changed, 0 destroyed.) → push → Application 동기화 1.4초 → Job 완료(합계 10.6초 · AppProject · ApplicationSet 적용 포함)

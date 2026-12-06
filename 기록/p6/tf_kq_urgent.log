@@ -1,0 +1,584 @@
+module.experiment["agent-09"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-09]
+module.experiment["agent-14"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-14]
+module.experiment["agent-21"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-21]
+module.experiment["agent-29"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-29]
+module.experiment["kq-team-a"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-kq-team-a]
+module.experiment["agent-12"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-12]
+module.experiment["agent-08"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-08]
+module.experiment["gpu-notoleration"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-gpu-notoleration]
+module.experiment["kq-reclaim"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-kq-reclaim]
+module.experiment["agent-25"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-25]
+module.experiment["gpu-overquota"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-gpu-overquota]
+module.experiment["agent-26"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-26]
+module.experiment["agent-27"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-27]
+module.experiment["agent-15"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-15]
+module.experiment["agent-23"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-23]
+module.experiment["agent-18"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-18]
+module.experiment["agent-01"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-01]
+module.experiment["agent-13"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-13]
+module.experiment["kq-borrow"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-kq-borrow]
+module.experiment["agent-07"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-07]
+module.experiment["agent-24"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-24]
+module.experiment["agent-06"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-06]
+module.experiment["agent-05"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-05]
+module.experiment["agent-02"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-02]
+module.experiment["agent-16"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-16]
+module.experiment["agent-03"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-03]
+module.experiment["agent-20"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-20]
+module.experiment["agent-11"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-11]
+module.experiment["agent-22"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-22]
+module.experiment["agent-17"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-17]
+module.experiment["cpu-baseline"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-cpu-baseline]
+module.experiment["cpu-sweep"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-cpu-sweep]
+module.experiment["agent-19"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-19]
+module.experiment["agent-04"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-04]
+module.experiment["kq-team-b"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-kq-team-b]
+module.experiment["agent-10"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-10]
+module.experiment["agent-30"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-30]
+module.experiment["agent-28"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-agent-28]
+module.experiment["kq-team-b"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-kq-team-b/runner]
+module.experiment["agent-12"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-12/runner]
+module.experiment["agent-09"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-09/runner]
+module.experiment["agent-17"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-17/runner]
+module.experiment["gpu-notoleration"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-gpu-notoleration/runner]
+module.experiment["kq-borrow"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-kq-borrow/runner]
+module.experiment["kq-reclaim"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-kq-reclaim/runner]
+module.experiment["agent-21"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-21/runner]
+module.experiment["gpu-overquota"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-gpu-overquota/runner]
+module.experiment["agent-16"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-16/runner]
+module.experiment["agent-27"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-27/runner]
+module.experiment["agent-01"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-01/runner]
+module.experiment["agent-04"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-04/runner]
+module.experiment["agent-28"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-28/runner]
+module.experiment["cpu-sweep"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-cpu-sweep/runner]
+module.experiment["agent-26"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-26/runner]
+module.experiment["agent-08"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-08/runner]
+module.experiment["agent-15"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-15/runner]
+module.experiment["kq-team-a"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-kq-team-a/runner]
+module.experiment["agent-13"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-13/runner]
+module.experiment["agent-07"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-07/runner]
+module.experiment["agent-22"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-22/runner]
+module.experiment["agent-30"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-30/runner]
+module.experiment["agent-11"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-11/runner]
+module.experiment["agent-06"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-06/runner]
+module.experiment["agent-02"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-02/runner]
+module.experiment["agent-25"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-25/runner]
+module.experiment["agent-18"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-18/runner]
+module.experiment["agent-23"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-23/runner]
+module.experiment["agent-03"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-03/runner]
+module.experiment["agent-14"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-14/runner]
+module.experiment["agent-10"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-10/runner]
+module.experiment["cpu-baseline"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-cpu-baseline/runner]
+module.experiment["agent-29"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-29/runner]
+module.experiment["agent-05"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-05/runner]
+module.experiment["agent-08"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-08/experiment-read]
+module.experiment["agent-19"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-19/runner]
+module.experiment["agent-24"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-24/runner]
+module.experiment["agent-20"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-agent-20/runner]
+module.experiment["cpu-baseline"].kubernetes_role_v1.runner: Refreshing state... [id=exp-cpu-baseline/experiment-read]
+module.experiment["gpu-notoleration"].kubernetes_role_v1.runner: Refreshing state... [id=exp-gpu-notoleration/experiment-read]
+module.experiment["cpu-sweep"].kubernetes_role_v1.runner: Refreshing state... [id=exp-cpu-sweep/experiment-read]
+module.experiment["agent-01"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-01/experiment-read]
+module.experiment["agent-17"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-17/experiment-read]
+module.experiment["kq-reclaim"].kubernetes_role_v1.runner: Refreshing state... [id=exp-kq-reclaim/experiment-read]
+module.experiment["agent-18"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-18/experiment-read]
+module.experiment["agent-25"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-25/experiment-read]
+module.experiment["agent-14"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-14/experiment-read]
+module.experiment["agent-16"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-16/experiment-read]
+module.experiment["agent-27"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-27/experiment-read]
+module.experiment["agent-23"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-23/experiment-read]
+module.experiment["agent-19"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-19/experiment-read]
+module.experiment["agent-06"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-06/experiment-read]
+module.experiment["agent-21"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-21/experiment-read]
+module.experiment["kq-borrow"].kubernetes_role_v1.runner: Refreshing state... [id=exp-kq-borrow/experiment-read]
+module.experiment["agent-26"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-26/experiment-read]
+module.experiment["agent-30"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-30/experiment-read]
+module.experiment["agent-05"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-05/experiment-read]
+module.experiment["agent-10"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-10/experiment-read]
+module.experiment["agent-09"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-09/experiment-read]
+module.experiment["agent-24"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-24/experiment-read]
+module.experiment["agent-20"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-20/experiment-read]
+module.experiment["agent-12"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-12/experiment-read]
+module.experiment["agent-07"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-07/experiment-read]
+module.experiment["agent-02"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-02/experiment-read]
+module.experiment["agent-03"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-03/experiment-read]
+module.experiment["kq-team-b"].kubernetes_role_v1.runner: Refreshing state... [id=exp-kq-team-b/experiment-read]
+module.experiment["kq-team-a"].kubernetes_role_v1.runner: Refreshing state... [id=exp-kq-team-a/experiment-read]
+module.experiment["agent-22"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-22/experiment-read]
+module.experiment["agent-11"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-11/experiment-read]
+module.experiment["agent-15"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-15/experiment-read]
+module.experiment["gpu-overquota"].kubernetes_role_v1.runner: Refreshing state... [id=exp-gpu-overquota/experiment-read]
+module.experiment["agent-28"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-28/experiment-read]
+module.experiment["agent-13"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-13/experiment-read]
+module.experiment["agent-29"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-29/experiment-read]
+module.experiment["agent-04"].kubernetes_role_v1.runner: Refreshing state... [id=exp-agent-04/experiment-read]
+module.experiment["agent-12"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-12/experiment-quota]
+module.experiment["agent-17"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-17/experiment-quota]
+module.experiment["agent-21"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-21/experiment-quota]
+module.experiment["agent-05"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-05/experiment-quota]
+module.experiment["agent-11"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-11/experiment-quota]
+module.experiment["agent-23"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-23/experiment-quota]
+module.experiment["agent-04"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-04/experiment-quota]
+module.experiment["agent-28"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-28/experiment-quota]
+module.experiment["agent-26"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-26/experiment-quota]
+module.experiment["agent-03"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-03/experiment-quota]
+module.experiment["cpu-sweep"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-cpu-sweep/experiment-quota]
+module.experiment["agent-15"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-15/experiment-quota]
+module.experiment["agent-18"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-18/experiment-quota]
+module.experiment["agent-24"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-24/experiment-quota]
+module.experiment["cpu-baseline"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-cpu-baseline/experiment-quota]
+module.experiment["agent-29"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-29/experiment-quota]
+module.experiment["agent-30"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-30/experiment-quota]
+module.experiment["agent-19"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-19/experiment-quota]
+module.experiment["agent-25"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-25/experiment-quota]
+module.experiment["gpu-notoleration"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-gpu-notoleration/experiment-quota]
+module.experiment["kq-team-a"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-kq-team-a/experiment-quota]
+module.experiment["agent-07"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-07/experiment-quota]
+module.experiment["agent-10"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-10/experiment-quota]
+module.experiment["agent-14"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-14/experiment-quota]
+module.experiment["kq-borrow"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-kq-borrow/experiment-quota]
+module.experiment["agent-08"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-08/experiment-quota]
+module.experiment["agent-06"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-06/experiment-quota]
+module.experiment["kq-team-b"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-kq-team-b/experiment-quota]
+module.experiment["agent-27"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-27/experiment-quota]
+module.experiment["agent-20"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-20/experiment-quota]
+module.experiment["kq-reclaim"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-kq-reclaim/experiment-quota]
+module.experiment["agent-13"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-13/experiment-quota]
+module.experiment["agent-16"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-16/experiment-quota]
+module.experiment["agent-02"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-02/experiment-quota]
+module.experiment["agent-09"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-09/experiment-quota]
+module.experiment["agent-22"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-22/experiment-quota]
+module.experiment["agent-01"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-agent-01/experiment-quota]
+module.experiment["gpu-overquota"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-gpu-overquota/experiment-quota]
+module.experiment["agent-23"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-23/experiment-defaults]
+module.experiment["agent-19"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-19/experiment-defaults]
+module.experiment["agent-16"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-16/experiment-defaults]
+module.experiment["agent-02"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-02/experiment-defaults]
+module.experiment["agent-28"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-28/experiment-defaults]
+module.experiment["agent-30"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-30/experiment-defaults]
+module.experiment["agent-05"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-05/experiment-defaults]
+module.experiment["agent-29"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-29/experiment-defaults]
+module.experiment["agent-27"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-27/experiment-defaults]
+module.experiment["agent-06"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-06/experiment-defaults]
+module.experiment["cpu-sweep"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-cpu-sweep/experiment-defaults]
+module.experiment["agent-13"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-13/experiment-defaults]
+module.experiment["cpu-baseline"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-cpu-baseline/experiment-defaults]
+module.experiment["agent-18"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-18/experiment-defaults]
+module.experiment["agent-26"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-26/experiment-defaults]
+module.experiment["agent-22"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-22/experiment-defaults]
+module.experiment["agent-10"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-10/experiment-defaults]
+module.experiment["gpu-notoleration"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-gpu-notoleration/experiment-defaults]
+module.experiment["agent-15"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-15/experiment-defaults]
+module.experiment["agent-20"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-20/experiment-defaults]
+module.experiment["kq-reclaim"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-kq-reclaim/experiment-defaults]
+module.experiment["agent-12"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-12/experiment-defaults]
+module.experiment["gpu-overquota"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-gpu-overquota/experiment-defaults]
+module.experiment["agent-01"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-01/experiment-defaults]
+module.experiment["agent-21"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-21/experiment-defaults]
+module.experiment["agent-11"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-11/experiment-defaults]
+module.experiment["agent-25"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-25/experiment-defaults]
+module.experiment["agent-08"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-08/experiment-defaults]
+module.experiment["kq-borrow"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-kq-borrow/experiment-defaults]
+module.experiment["agent-24"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-24/experiment-defaults]
+module.experiment["agent-04"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-04/experiment-defaults]
+module.experiment["kq-team-a"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-kq-team-a/experiment-defaults]
+module.experiment["agent-14"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-14/experiment-defaults]
+module.experiment["agent-07"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-07/experiment-defaults]
+module.experiment["agent-09"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-09/experiment-defaults]
+module.experiment["kq-team-b"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-kq-team-b/experiment-defaults]
+module.experiment["agent-03"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-03/experiment-defaults]
+module.experiment["agent-17"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-agent-17/experiment-defaults]
+module.experiment["kq-team-b"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-kq-team-b/experiment-read]
+module.experiment["agent-15"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-15/experiment-read]
+module.experiment["agent-04"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-04/experiment-read]
+module.experiment["agent-24"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-24/experiment-read]
+module.experiment["agent-17"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-17/experiment-read]
+module.experiment["kq-borrow"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-kq-borrow/experiment-read]
+module.experiment["agent-23"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-23/experiment-read]
+module.experiment["agent-06"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-06/experiment-read]
+module.experiment["agent-16"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-16/experiment-read]
+module.experiment["gpu-overquota"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-gpu-overquota/experiment-read]
+module.experiment["agent-14"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-14/experiment-read]
+module.experiment["agent-19"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-19/experiment-read]
+module.experiment["agent-20"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-20/experiment-read]
+module.experiment["agent-28"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-28/experiment-read]
+module.experiment["kq-reclaim"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-kq-reclaim/experiment-read]
+module.experiment["agent-27"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-27/experiment-read]
+module.experiment["agent-21"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-21/experiment-read]
+module.experiment["agent-18"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-18/experiment-read]
+module.experiment["agent-08"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-08/experiment-read]
+module.experiment["agent-12"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-12/experiment-read]
+module.experiment["agent-03"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-03/experiment-read]
+module.experiment["agent-05"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-05/experiment-read]
+module.experiment["agent-10"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-10/experiment-read]
+module.experiment["agent-29"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-29/experiment-read]
+module.experiment["agent-22"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-22/experiment-read]
+module.experiment["cpu-baseline"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-cpu-baseline/experiment-read]
+module.experiment["agent-25"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-25/experiment-read]
+module.experiment["agent-07"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-07/experiment-read]
+module.experiment["agent-13"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-13/experiment-read]
+module.experiment["agent-09"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-09/experiment-read]
+module.experiment["kq-team-a"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-kq-team-a/experiment-read]
+module.experiment["cpu-sweep"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-cpu-sweep/experiment-read]
+module.experiment["agent-01"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-01/experiment-read]
+module.experiment["agent-30"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-30/experiment-read]
+module.experiment["agent-11"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-11/experiment-read]
+module.experiment["agent-26"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-26/experiment-read]
+module.experiment["gpu-notoleration"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-gpu-notoleration/experiment-read]
+module.experiment["agent-02"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-agent-02/experiment-read]
+module.experiment["kq-reclaim"].kubernetes_manifest.local_queue[0]: Refreshing state...
+module.experiment["kq-team-b"].kubernetes_manifest.local_queue[0]: Refreshing state...
+module.experiment["kq-borrow"].kubernetes_manifest.local_queue[0]: Refreshing state...
+module.experiment["kq-team-a"].kubernetes_manifest.local_queue[0]: Refreshing state...
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.experiment["kq-urgent"].kubernetes_limit_range_v1.this will be created
+  + resource "kubernetes_limit_range_v1" "this" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "kq-urgent"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-defaults"
+          + namespace        = "exp-kq-urgent"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + limit {
+              + default         = {
+                  + "cpu"    = "100m"
+                  + "memory" = "32Mi"
+                }
+              + default_request = {
+                  + "cpu"    = "10m"
+                  + "memory" = "16Mi"
+                }
+              + max             = {
+                  + "cpu"    = "2"
+                  + "memory" = "512Mi"
+                }
+              + type            = "Container"
+            }
+        }
+    }
+
+  # module.experiment["kq-urgent"].kubernetes_manifest.local_queue[0] will be created
+  + resource "kubernetes_manifest" "local_queue" {
+      + manifest = {
+          + apiVersion = "kueue.x-k8s.io/v1beta2"
+          + kind       = "LocalQueue"
+          + metadata   = {
+              + labels    = {
+                  + "lab/experiment" = "kq-urgent"
+                  + "lab/type"       = "training"
+                  + owner            = "terraform"
+                }
+              + name      = "gpu"
+              + namespace = "exp-kq-urgent"
+            }
+          + spec       = {
+              + clusterQueue = "team-a"
+            }
+        }
+      + object   = {
+          + apiVersion = "kueue.x-k8s.io/v1beta2"
+          + kind       = "LocalQueue"
+          + metadata   = {
+              + annotations                = (known after apply)
+              + creationTimestamp          = (known after apply)
+              + deletionGracePeriodSeconds = (known after apply)
+              + deletionTimestamp          = (known after apply)
+              + finalizers                 = (known after apply)
+              + generateName               = (known after apply)
+              + generation                 = (known after apply)
+              + labels                     = (known after apply)
+              + managedFields              = (known after apply)
+              + name                       = "gpu"
+              + namespace                  = "exp-kq-urgent"
+              + ownerReferences            = (known after apply)
+              + resourceVersion            = (known after apply)
+              + selfLink                   = (known after apply)
+              + uid                        = (known after apply)
+            }
+          + spec       = {
+              + clusterQueue = "team-a"
+              + fairSharing  = {
+                  + weight = (known after apply)
+                }
+              + stopPolicy   = (known after apply)
+            }
+        }
+    }
+
+  # module.experiment["kq-urgent"].kubernetes_namespace_v1.this will be created
+  + resource "kubernetes_namespace_v1" "this" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "kq-urgent"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "exp-kq-urgent"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # module.experiment["kq-urgent"].kubernetes_resource_quota_v1.this will be created
+  + resource "kubernetes_resource_quota_v1" "this" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "kq-urgent"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-quota"
+          + namespace        = "exp-kq-urgent"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + hard = {
+              + "limits.cpu"              = "2"
+              + "limits.memory"           = "512Mi"
+              + "pods"                    = "6"
+              + "requests.cpu"            = "2"
+              + "requests.memory"         = "512Mi"
+              + "requests.nvidia.com/gpu" = "4"
+            }
+        }
+    }
+
+  # module.experiment["kq-urgent"].kubernetes_role_binding_v1.runner will be created
+  + resource "kubernetes_role_binding_v1" "runner" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "kq-urgent"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-read"
+          + namespace        = "exp-kq-urgent"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + role_ref {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "Role"
+          + name      = "experiment-read"
+        }
+
+      + subject {
+          + api_group = (known after apply)
+          + kind      = "ServiceAccount"
+          + name      = "runner"
+          + namespace = "exp-kq-urgent"
+        }
+    }
+
+  # module.experiment["kq-urgent"].kubernetes_role_v1.runner will be created
+  + resource "kubernetes_role_v1" "runner" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "kq-urgent"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-read"
+          + namespace        = "exp-kq-urgent"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + rule {
+          + api_groups     = [
+              + null,
+            ]
+          + resource_names = []
+          + resources      = [
+              + "pods",
+              + "pods/log",
+            ]
+          + verbs          = [
+              + "get",
+              + "list",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "batch",
+            ]
+          + resource_names = []
+          + resources      = [
+              + "jobs",
+            ]
+          + verbs          = [
+              + "get",
+              + "list",
+              + "watch",
+            ]
+        }
+    }
+
+  # module.experiment["kq-urgent"].kubernetes_service_account_v1.runner will be created
+  + resource "kubernetes_service_account_v1" "runner" {
+      + automount_service_account_token = false
+      + default_secret_name             = (known after apply)
+      + id                              = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "kq-urgent"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "runner"
+          + namespace        = "exp-kq-urgent"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+Plan: 7 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ experiment_count = 38 -> 39
+  ~ gpu_quota        = {
+      + exp-kq-urgent        = "4"
+        # (38 unchanged attributes hidden)
+    }
+  ~ namespaces       = [
+        # (37 unchanged elements hidden)
+        "exp-kq-team-b",
+      + "exp-kq-urgent",
+    ]
+module.experiment["kq-urgent"].kubernetes_namespace_v1.this: Creating...
+module.experiment["kq-urgent"].kubernetes_namespace_v1.this: Creation complete after 0s [id=exp-kq-urgent]
+module.experiment["kq-urgent"].kubernetes_service_account_v1.runner: Creating...
+module.experiment["kq-urgent"].kubernetes_limit_range_v1.this: Creating...
+module.experiment["kq-urgent"].kubernetes_resource_quota_v1.this: Creating...
+module.experiment["kq-urgent"].kubernetes_role_v1.runner: Creating...
+module.experiment["kq-urgent"].kubernetes_role_v1.runner: Creation complete after 0s [id=exp-kq-urgent/experiment-read]
+module.experiment["kq-urgent"].kubernetes_limit_range_v1.this: Creation complete after 0s [id=exp-kq-urgent/experiment-defaults]
+module.experiment["kq-urgent"].kubernetes_service_account_v1.runner: Creation complete after 0s [id=exp-kq-urgent/runner]
+module.experiment["kq-urgent"].kubernetes_role_binding_v1.runner: Creating...
+module.experiment["kq-urgent"].kubernetes_role_binding_v1.runner: Creation complete after 0s [id=exp-kq-urgent/experiment-read]
+module.experiment["kq-urgent"].kubernetes_resource_quota_v1.this: Creation complete after 0s [id=exp-kq-urgent/experiment-quota]
+module.experiment["kq-urgent"].kubernetes_manifest.local_queue[0]: Creating...
+module.experiment["kq-urgent"].kubernetes_manifest.local_queue[0]: Creation complete after 0s
+
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+experiment_count = 39
+gpu_quota = {
+  "exp-agent-01" = "0"
+  "exp-agent-02" = "0"
+  "exp-agent-03" = "0"
+  "exp-agent-04" = "0"
+  "exp-agent-05" = "0"
+  "exp-agent-06" = "0"
+  "exp-agent-07" = "0"
+  "exp-agent-08" = "0"
+  "exp-agent-09" = "0"
+  "exp-agent-10" = "0"
+  "exp-agent-11" = "0"
+  "exp-agent-12" = "0"
+  "exp-agent-13" = "0"
+  "exp-agent-14" = "0"
+  "exp-agent-15" = "0"
+  "exp-agent-16" = "0"
+  "exp-agent-17" = "0"
+  "exp-agent-18" = "0"
+  "exp-agent-19" = "0"
+  "exp-agent-20" = "0"
+  "exp-agent-21" = "0"
+  "exp-agent-22" = "0"
+  "exp-agent-23" = "0"
+  "exp-agent-24" = "0"
+  "exp-agent-25" = "0"
+  "exp-agent-26" = "0"
+  "exp-agent-27" = "0"
+  "exp-agent-28" = "0"
+  "exp-agent-29" = "0"
+  "exp-agent-30" = "0"
+  "exp-cpu-baseline" = "0"
+  "exp-cpu-sweep" = "0"
+  "exp-gpu-notoleration" = "4"
+  "exp-gpu-overquota" = "4"
+  "exp-kq-borrow" = "4"
+  "exp-kq-reclaim" = "4"
+  "exp-kq-team-a" = "4"
+  "exp-kq-team-b" = "4"
+  "exp-kq-urgent" = "4"
+}
+namespaces = tolist([
+  "exp-agent-01",
+  "exp-agent-02",
+  "exp-agent-03",
+  "exp-agent-04",
+  "exp-agent-05",
+  "exp-agent-06",
+  "exp-agent-07",
+  "exp-agent-08",
+  "exp-agent-09",
+  "exp-agent-10",
+  "exp-agent-11",
+  "exp-agent-12",
+  "exp-agent-13",
+  "exp-agent-14",
+  "exp-agent-15",
+  "exp-agent-16",
+  "exp-agent-17",
+  "exp-agent-18",
+  "exp-agent-19",
+  "exp-agent-20",
+  "exp-agent-21",
+  "exp-agent-22",
+  "exp-agent-23",
+  "exp-agent-24",
+  "exp-agent-25",
+  "exp-agent-26",
+  "exp-agent-27",
+  "exp-agent-28",
+  "exp-agent-29",
+  "exp-agent-30",
+  "exp-cpu-baseline",
+  "exp-cpu-sweep",
+  "exp-gpu-notoleration",
+  "exp-gpu-overquota",
+  "exp-kq-borrow",
+  "exp-kq-reclaim",
+  "exp-kq-team-a",
+  "exp-kq-team-b",
+  "exp-kq-urgent",
+])

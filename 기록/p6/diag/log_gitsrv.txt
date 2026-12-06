@@ -1,0 +1,100 @@
+[400] Connection from 10.244.2.1:49702
+fatal: the remote end hung up unexpectedly
+[17] [400] Disconnected (with error)
+[401] Connection from 127.0.0.1:47104
+[401] Extended attribute "host": 127.0.0.1:19420
+[401] Extended attribute "protocol": version=2
+[401] Request upload-pack for '/experiments.git'
+[17] [401] Disconnected
+[403] Connection from 127.0.0.1:47110
+[403] Extended attribute "host": 127.0.0.1:19420
+[403] Request receive-pack for '/experiments.git'
+[17] [403] Disconnected
+[412] Connection from 10.244.2.5:42396
+[412] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[412] Request upload-pack for '/experiments.git'
+[17] [412] Disconnected
+[414] Connection from 10.244.2.5:42398
+[414] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local:9418
+[414] Extended attribute "protocol": version=2
+[414] Request upload-pack for '/experiments.git'
+[17] [414] Disconnected
+[418] Connection from 10.244.2.5:42408
+[418] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[418] Request upload-pack for '/experiments.git'
+[17] [418] Disconnected
+[420] Connection from 10.244.2.5:36328
+[420] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[420] Request upload-pack for '/experiments.git'
+[17] [420] Disconnected
+[422] Connection from 10.244.2.1:33428
+fatal: the remote end hung up unexpectedly
+[17] [422] Disconnected (with error)
+[423] Connection from 10.244.2.1:33440
+fatal: the remote end hung up unexpectedly
+[17] [423] Disconnected (with error)
+[424] Connection from 10.244.2.1:33444
+fatal: the remote end hung up unexpectedly
+[17] [424] Disconnected (with error)
+[425] Connection from 127.0.0.1:52764
+[425] Extended attribute "host": 127.0.0.1:19420
+[425] Extended attribute "protocol": version=2
+[425] Request upload-pack for '/experiments.git'
+[17] [425] Disconnected
+[427] Connection from 127.0.0.1:52778
+[427] Extended attribute "host": 127.0.0.1:19420
+[427] Request receive-pack for '/experiments.git'
+[17] [427] Disconnected
+[436] Connection from 10.244.2.5:36332
+[436] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[436] Request upload-pack for '/experiments.git'
+[17] [436] Disconnected
+[438] Connection from 10.244.2.5:36344
+[438] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local:9418
+[438] Extended attribute "protocol": version=2
+[438] Request upload-pack for '/experiments.git'
+[17] [438] Disconnected
+[442] Connection from 10.244.2.5:36360
+[442] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[442] Request upload-pack for '/experiments.git'
+[17] [442] Disconnected
+[444] Connection from 10.244.2.5:36372
+[444] Extended attribute "host": gitsrv.gitsrv.svc.cluster.local
+[444] Request upload-pack for '/experiments.git'
+[17] [444] Disconnected
+[446] Connection from 10.244.2.1:33452
+fatal: the remote end hung up unexpectedly
+[17] [446] Disconnected (with error)
+[447] Connection from 10.244.2.1:33462
+fatal: the remote end hung up unexpectedly
+[17] [447] Disconnected (with error)
+[448] Connection from 10.244.2.1:33570
+fatal: the remote end hung up unexpectedly
+[17] [448] Disconnected (with error)
+[449] Connection from 10.244.2.1:33584
+fatal: the remote end hung up unexpectedly
+[17] [449] Disconnected (with error)
+[450] Connection from 10.244.2.1:33588
+fatal: the remote end hung up unexpectedly
+[17] [450] Disconnected (with error)
+[451] Connection from 10.244.2.1:33598
+fatal: the remote end hung up unexpectedly
+[17] [451] Disconnected (with error)
+[452] Connection from 10.244.2.1:33604
+fatal: the remote end hung up unexpectedly
+[17] [452] Disconnected (with error)
+[453] Connection from 10.244.2.1:44686
+fatal: the remote end hung up unexpectedly
+[17] [453] Disconnected (with error)
+[454] Connection from 10.244.2.1:44692
+fatal: the remote end hung up unexpectedly
+[17] [454] Disconnected (with error)
+[455] Connection from 10.244.2.1:44698
+fatal: the remote end hung up unexpectedly
+[17] [455] Disconnected (with error)
+[456] Connection from 10.244.2.1:44702
+fatal: the remote end hung up unexpectedly
+[17] [456] Disconnected (with error)
+[457] Connection from 10.244.2.1:44704
+fatal: the remote end hung up unexpectedly
+[17] [457] Disconnected (with error)
