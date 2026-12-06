@@ -1,0 +1,1170 @@
+apiVersion: v1
+items:
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:01:14Z"
+    finalizers:
+    - kueue.x-k8s.io/resource-in-use
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: 25c7c0ff-7364-4eaa-8974-8579ae96fc5b
+    name: job-long-1-c7d9d
+    namespace: exp-kq-borrow
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: long-1
+      uid: 25c7c0ff-7364-4eaa-8974-8579ae96fc5b
+    resourceVersion: "4157"
+    uid: df1f6ac9-f41f-4d66-8cba-7daa3111a970
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: long-1
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 600 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    accumulatedPastExecutionTimeSeconds: 17
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:01:31Z"
+      message: 'couldn''t assign flavors to pod set main: insufficient unused quota
+        for nvidia.com/gpu in flavor fake-gpu, 2 more needed'
+      observedGeneration: 1
+      reason: WaitingForQuota
+      status: "False"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:01:29Z"
+      message: 'Preempted to accommodate a workload (UID: f21e2ddf-19df-4ad3-bfe8-012f2b81703b,
+        JobUID: c83e7732-ef1c-4e00-9f2f-9570c86a6e92) due to prioritization in the
+        ClusterQueue; preemptor path: /gpu-pool/team-a; preemptee path: /gpu-pool/team-a'
+      observedGeneration: 1
+      reason: Preempted
+      status: "True"
+      type: Evicted
+    - lastTransitionTime: "2026-12-06T17:01:31Z"
+      message: The workload has no reservation
+      observedGeneration: 1
+      reason: NoReservation
+      status: "False"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:01:29Z"
+      message: 'Preempted to accommodate a workload (UID: f21e2ddf-19df-4ad3-bfe8-012f2b81703b,
+        JobUID: c83e7732-ef1c-4e00-9f2f-9570c86a6e92) due to prioritization in the
+        ClusterQueue; preemptor path: /gpu-pool/team-a; preemptee path: /gpu-pool/team-a'
+      reason: InClusterQueue
+      status: "True"
+      type: Preempted
+    - lastTransitionTime: "2026-12-06T17:01:31Z"
+      message: 'Preempted to accommodate a workload (UID: f21e2ddf-19df-4ad3-bfe8-012f2b81703b,
+        JobUID: c83e7732-ef1c-4e00-9f2f-9570c86a6e92) due to prioritization in the
+        ClusterQueue; preemptor path: /gpu-pool/team-a; preemptee path: /gpu-pool/team-a'
+      observedGeneration: 1
+      reason: Preempted
+      status: "True"
+      type: Requeued
+    - lastTransitionTime: "2026-12-06T17:01:31Z"
+      message: Not all pods are ready or succeeded
+      observedGeneration: 1
+      reason: WaitForStart
+      status: "False"
+      type: PodsReady
+    resourceRequests:
+    - name: main
+      resources:
+        cpu: 100m
+        memory: 32Mi
+        nvidia.com/gpu: "2"
+    schedulingStats:
+      evictions:
+      - count: 1
+        reason: Preempted
+        underlyingCause: ""
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:01:14Z"
+    finalizers:
+    - kueue.x-k8s.io/resource-in-use
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: f8e3a003-5cda-49be-a6ad-ada279c9b770
+    name: job-long-2-36be5
+    namespace: exp-kq-borrow
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: long-2
+      uid: f8e3a003-5cda-49be-a6ad-ada279c9b770
+    resourceVersion: "4183"
+    uid: 0ec31528-aa4d-4045-9b66-a14181ef1252
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: long-2
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 600 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    accumulatedPastExecutionTimeSeconds: 8
+    admission:
+      clusterQueue: team-a
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:01:49Z"
+      message: Quota reserved in ClusterQueue team-a
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:01:49Z"
+      message: 'Previously: Preempted to accommodate a workload (UID: 7d795808-4ec4-4685-9614-0a9bddd85755,
+        JobUID: 74ef6de2-2133-4fab-89c6-28db9f0e6acf) due to reclamation within the
+        cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a'
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "False"
+      type: Evicted
+    - lastTransitionTime: "2026-12-06T17:01:49Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:01:49Z"
+      message: 'Previously: Preempted to accommodate a workload (UID: 7d795808-4ec4-4685-9614-0a9bddd85755,
+        JobUID: 74ef6de2-2133-4fab-89c6-28db9f0e6acf) due to reclamation within the
+        cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a'
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "False"
+      type: Preempted
+    - lastTransitionTime: "2026-12-06T17:01:22Z"
+      message: 'Preempted to accommodate a workload (UID: 7d795808-4ec4-4685-9614-0a9bddd85755,
+        JobUID: 74ef6de2-2133-4fab-89c6-28db9f0e6acf) due to reclamation within the
+        cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a'
+      observedGeneration: 1
+      reason: Preempted
+      status: "True"
+      type: Requeued
+    - lastTransitionTime: "2026-12-06T17:01:51Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Started
+      status: "True"
+      type: PodsReady
+    schedulingStats:
+      evictions:
+      - count: 1
+        reason: Preempted
+        underlyingCause: ""
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:01:21Z"
+    finalizers:
+    - kueue.x-k8s.io/resource-in-use
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: 74ef6de2-2133-4fab-89c6-28db9f0e6acf
+    name: job-reclaim-4f726
+    namespace: exp-kq-reclaim
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: reclaim
+      uid: 74ef6de2-2133-4fab-89c6-28db9f0e6acf
+    resourceVersion: "3982"
+    uid: 7d795808-4ec4-4685-9614-0a9bddd85755
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: reclaim
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 600 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-b
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:01:23Z"
+      message: Quota reserved in ClusterQueue team-b
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:01:23Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:01:24Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Started
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:00:26Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: ae1ecc35-7d4f-4b23-93e0-5a046a22e6d3
+    name: job-a1-dbd98
+    namespace: exp-kq-team-a
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: a1
+      uid: ae1ecc35-7d4f-4b23-93e0-5a046a22e6d3
+    resourceVersion: "3615"
+    uid: 4cfd3f8c-1d1f-41af-b5a1-ee1a29352383
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: a1
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-a
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:00:40Z"
+      message: Quota reserved in ClusterQueue team-a
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:00:40Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:00:53Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:00:53Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:00:26Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: 9b5e581c-2143-4639-a2dc-40e205941691
+    name: job-a2-8cc0c
+    namespace: exp-kq-team-a
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: a2
+      uid: 9b5e581c-2143-4639-a2dc-40e205941691
+    resourceVersion: "3496"
+    uid: f08494f1-282f-4ee0-a272-3782d05cea4c
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: a2
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-a
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:00:26Z"
+      message: Quota reserved in ClusterQueue team-a
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:00:26Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:00:39Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:00:39Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:00:26Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: cbc3ece3-9627-4c75-a65d-e724c6ce0c03
+    name: job-a3-2dfe6
+    namespace: exp-kq-team-a
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: a3
+      uid: cbc3ece3-9627-4c75-a65d-e724c6ce0c03
+    resourceVersion: "3740"
+    uid: 7dfa2189-8c76-41ed-afa0-e9ecd1a5a06e
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: a3
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-a
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:00:54Z"
+      message: Quota reserved in ClusterQueue team-a
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:00:54Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:01:07Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:01:07Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:00:26Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: 8129496d-97e1-4880-b2c9-fe9360492f7b
+    name: job-b1-348bb
+    namespace: exp-kq-team-b
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: b1
+      uid: 8129496d-97e1-4880-b2c9-fe9360492f7b
+    resourceVersion: "3494"
+    uid: f2f7f74c-0532-4501-ae18-72f784fdfb84
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: b1
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-b
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:00:26Z"
+      message: Quota reserved in ClusterQueue team-b
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:00:26Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:00:39Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:00:39Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:00:26Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: cd39d201-b47d-433e-948d-f47c7ecd44f4
+    name: job-b2-ad0a7
+    namespace: exp-kq-team-b
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: b2
+      uid: cd39d201-b47d-433e-948d-f47c7ecd44f4
+    resourceVersion: "3739"
+    uid: 973d21d0-1fef-4ee2-87a8-cd0c86516ab3
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: b2
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-b
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:00:54Z"
+      message: Quota reserved in ClusterQueue team-b
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:00:54Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:01:07Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:01:07Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:00:26Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: 04b3f95b-6524-4c5e-a759-7d06f42d8e7f
+    name: job-b3-b1266
+    namespace: exp-kq-team-b
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: b3
+      uid: 04b3f95b-6524-4c5e-a759-7d06f42d8e7f
+    resourceVersion: "3617"
+    uid: 828b6b43-130e-4b8e-9331-bd91c3e658a9
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: b3
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 10 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 0
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-b
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:00:40Z"
+      message: Quota reserved in ClusterQueue team-b
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:00:40Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:00:53Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:00:53Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+- apiVersion: kueue.x-k8s.io/v1beta2
+  kind: Workload
+  metadata:
+    creationTimestamp: "2026-12-06T17:01:29Z"
+    generation: 1
+    labels:
+      kueue.x-k8s.io/job-uid: c83e7732-ef1c-4e00-9f2f-9570c86a6e92
+    name: job-urgent-570a0
+    namespace: exp-kq-urgent
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: urgent
+      uid: c83e7732-ef1c-4e00-9f2f-9570c86a6e92
+    resourceVersion: "4150"
+    uid: f21e2ddf-19df-4ad3-bfe8-012f2b81703b
+  spec:
+    active: true
+    podSets:
+    - count: 1
+      name: main
+      template:
+        metadata:
+          labels:
+            batch.kubernetes.io/job-name: urgent
+            lab/gpu: "true"
+            lab/type: training
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - |
+              trap 'echo "SIGTERM $(date -u +%T)"; exit 143' TERM
+              echo "start $(date -u +%T) node $NODE_NAME"
+              i=0
+              while [ $i -lt 15 ]; do sleep 1; i=$((i + 1)); done
+              echo "done $(date -u +%T)"
+            command:
+            - sh
+            - -c
+            env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: spec.nodeName
+            image: busybox:1.37.0
+            imagePullPolicy: IfNotPresent
+            name: train
+            resources:
+              limits:
+                cpu: 500m
+                memory: 64Mi
+                nvidia.com/gpu: "2"
+              requests:
+                cpu: 100m
+                memory: 32Mi
+                nvidia.com/gpu: "2"
+            terminationMessagePath: /dev/termination-log
+            terminationMessagePolicy: File
+          dnsPolicy: ClusterFirst
+          restartPolicy: Never
+          schedulerName: default-scheduler
+          securityContext: {}
+          serviceAccount: runner
+          serviceAccountName: runner
+          terminationGracePeriodSeconds: 5
+      topologyRequest:
+        podIndexLabel: batch.kubernetes.io/job-completion-index
+    priority: 1000
+    priorityClassRef:
+      group: kueue.x-k8s.io
+      kind: WorkloadPriorityClass
+      name: urgent
+    queueName: gpu
+  status:
+    admission:
+      clusterQueue: team-a
+      podSetAssignments:
+      - count: 1
+        flavors:
+          cpu: fake-gpu
+          memory: fake-gpu
+          nvidia.com/gpu: fake-gpu
+        name: main
+        resourceUsage:
+          cpu: 100m
+          memory: 32Mi
+          nvidia.com/gpu: "2"
+    conditions:
+    - lastTransitionTime: "2026-12-06T17:01:31Z"
+      message: Quota reserved in ClusterQueue team-a
+      observedGeneration: 1
+      reason: QuotaReserved
+      status: "True"
+      type: QuotaReserved
+    - lastTransitionTime: "2026-12-06T17:01:31Z"
+      message: The workload is admitted
+      observedGeneration: 1
+      reason: Admitted
+      status: "True"
+      type: Admitted
+    - lastTransitionTime: "2026-12-06T17:01:48Z"
+      message: Reached expected number of succeeded pods
+      observedGeneration: 1
+      reason: Succeeded
+      status: "True"
+      type: Finished
+    - lastTransitionTime: "2026-12-06T17:01:48Z"
+      message: All pods reached readiness and the workload is running
+      observedGeneration: 1
+      reason: Recovered
+      status: "True"
+      type: PodsReady
+kind: List
+metadata:
+  resourceVersion: ""

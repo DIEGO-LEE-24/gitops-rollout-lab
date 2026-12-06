@@ -1,0 +1,2 @@
+run=47676109755-1 sha=bc0d25f4c771f7aa6acc9d8de769eb2155cea0d5 ref=lab/p6-experiment-launch job=success 기록시각=2026-12-06T17:01:56Z
+static=success cluster=success bootstrap=success launch=success guard=success scale=success cleanup=success kueue=success

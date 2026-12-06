@@ -1,0 +1,81 @@
+NAMESPACE              NAME                             REQUEST                                                                                       LIMIT                                            AGE
+exp-agent-01           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-02           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-03           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-04           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-05           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-06           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-07           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-08           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-09           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-10           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-11           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-12           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-13           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-14           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-15           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-16           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m29s
+exp-agent-17           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-18           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m29s
+exp-agent-19           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-20           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-21           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-22           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-23           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-24           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-25           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-26           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-27           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-28           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-agent-29           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m30s
+exp-agent-30           resourcequota/experiment-quota   pods: 1/2, requests.cpu: 10m/100m, requests.memory: 16Mi/64Mi, requests.nvidia.com/gpu: 0/0   limits.cpu: 50m/100m, limits.memory: 32Mi/64Mi   2m31s
+exp-cpu-baseline       resourcequota/experiment-quota   pods: 0/4, requests.cpu: 0/1, requests.memory: 0/512Mi, requests.nvidia.com/gpu: 0/0          limits.cpu: 0/1, limits.memory: 0/512Mi          3m15s
+exp-cpu-sweep          resourcequota/experiment-quota   pods: 0/6, requests.cpu: 0/2, requests.memory: 0/512Mi, requests.nvidia.com/gpu: 0/0          limits.cpu: 0/2, limits.memory: 0/512Mi          2m47s
+exp-gpu-notoleration   resourcequota/experiment-quota   pods: 1/4, requests.cpu: 100m/1, requests.memory: 32Mi/512Mi, requests.nvidia.com/gpu: 1/4    limits.cpu: 500m/1, limits.memory: 64Mi/512Mi    2m35s
+exp-gpu-overquota      resourcequota/experiment-quota   pods: 0/4, requests.cpu: 0/1, requests.memory: 0/512Mi, requests.nvidia.com/gpu: 0/4          limits.cpu: 0/1, limits.memory: 0/512Mi          2m35s
+exp-kq-borrow          resourcequota/experiment-quota   pods: 1/6, requests.cpu: 100m/2, requests.memory: 32Mi/512Mi, requests.nvidia.com/gpu: 2/4    limits.cpu: 500m/2, limits.memory: 64Mi/512Mi    42s
+exp-kq-reclaim         resourcequota/experiment-quota   pods: 1/6, requests.cpu: 100m/2, requests.memory: 32Mi/512Mi, requests.nvidia.com/gpu: 2/4    limits.cpu: 500m/2, limits.memory: 64Mi/512Mi    35s
+exp-kq-team-a          resourcequota/experiment-quota   pods: 0/6, requests.cpu: 0/2, requests.memory: 0/512Mi, requests.nvidia.com/gpu: 0/4          limits.cpu: 0/2, limits.memory: 0/512Mi          90s
+exp-kq-team-b          resourcequota/experiment-quota   pods: 0/6, requests.cpu: 0/2, requests.memory: 0/512Mi, requests.nvidia.com/gpu: 0/4          limits.cpu: 0/2, limits.memory: 0/512Mi          90s
+exp-kq-urgent          resourcequota/experiment-quota   pods: 0/6, requests.cpu: 0/2, requests.memory: 0/512Mi, requests.nvidia.com/gpu: 0/4          limits.cpu: 0/2, limits.memory: 0/512Mi          27s
+
+NAMESPACE              NAME                             CREATED AT
+exp-agent-01           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-02           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-03           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-04           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-05           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-06           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-07           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-08           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-09           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-10           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-11           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-12           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-13           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-14           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-15           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-16           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-17           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-18           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-19           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-20           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-21           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-22           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-23           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-24           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-25           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-26           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-27           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-28           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-29           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-agent-30           limitrange/experiment-defaults   2026-12-06T16:59:23Z
+exp-cpu-baseline       limitrange/experiment-defaults   2026-12-06T16:58:39Z
+exp-cpu-sweep          limitrange/experiment-defaults   2026-12-06T16:59:07Z
+exp-gpu-notoleration   limitrange/experiment-defaults   2026-12-06T16:59:19Z
+exp-gpu-overquota      limitrange/experiment-defaults   2026-12-06T16:59:19Z
+exp-kq-borrow          limitrange/experiment-defaults   2026-12-06T17:01:12Z
+exp-kq-reclaim         limitrange/experiment-defaults   2026-12-06T17:01:19Z
+exp-kq-team-a          limitrange/experiment-defaults   2026-12-06T17:00:24Z
+exp-kq-team-b          limitrange/experiment-defaults   2026-12-06T17:00:24Z
+exp-kq-urgent          limitrange/experiment-defaults   2026-12-06T17:01:27Z

@@ -1,0 +1,300 @@
+exp-agent-26           2m19s       Normal    SuccessfulCreate               replicaset/agent-8b8bc8d87                               Created pod: agent-8b8bc8d87-92c28
+exp-agent-26           2m19s       Normal    ScalingReplicaSet              deployment/agent                                         Scaled up replica set agent-8b8bc8d87 from 0 to 1
+exp-agent-22           2m19s       Normal    Pulled                         pod/agent-8b8bc8d87-zvxxd                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-14           2m19s       Normal    Started                        pod/agent-8b8bc8d87-kld7n                                Container started
+argocd                 2m19s       Normal    OperationCompleted             application/exp-agent-26                                 Sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-10           2m19s       Normal    Started                        pod/agent-8b8bc8d87-vl7nh                                Container started
+exp-agent-14           2m19s       Normal    Created                        pod/agent-8b8bc8d87-kld7n                                Container created
+argocd                 2m19s       Normal    ResourceUpdated                application/exp-agent-10                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m19s       Normal    ResourceUpdated                application/exp-agent-16                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m19s       Normal    ResourceUpdated                application/exp-agent-16                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-16/agent)
+exp-agent-14           2m19s       Normal    Pulled                         pod/agent-8b8bc8d87-kld7n                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 2m19s       Normal    ResourceUpdated                application/exp-agent-17                                 Updated sync status: OutOfSync -> Synced
+exp-agent-23           2m19s       Normal    ScalingReplicaSet              deployment/agent                                         Scaled up replica set agent-8b8bc8d87 from 0 to 1
+exp-agent-10           2m19s       Warning   Unhealthy                      pod/agent-8b8bc8d87-vl7nh                                Readiness probe failed: Get "http://10.244.2.25:8080/healthz": dial tcp 10.244.2.25:8080: connect: connection refused
+exp-agent-18           2m19s       Warning   Unhealthy                      pod/agent-8b8bc8d87-bg76d                                Readiness probe failed: Get "http://10.244.2.28:8080/healthz": dial tcp 10.244.2.28:8080: connect: connection refused
+argocd                 2m19s       Normal    OperationStarted               application/exp-agent-18                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+argocd                 2m19s       Normal    ResourceUpdated                application/exp-agent-18                                 Updated sync status: OutOfSync -> Synced
+exp-agent-23           2m19s       Normal    SuccessfulCreate               replicaset/agent-8b8bc8d87                               Created pod: agent-8b8bc8d87-wchfs
+argocd                 2m19s       Normal    ResourceUpdated                application/exp-agent-18                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-18/agent)
+exp-agent-12           2m19s       Warning   Unhealthy                      pod/agent-8b8bc8d87-cbdtd                                Readiness probe failed: Get "http://10.244.2.29:8080/healthz": dial tcp 10.244.2.29:8080: connect: connection refused
+exp-agent-12           2m19s       Normal    Started                        pod/agent-8b8bc8d87-cbdtd                                Container started
+exp-agent-23           2m19s       Normal    Scheduled                      pod/agent-8b8bc8d87-wchfs                                Successfully assigned exp-agent-23/agent-8b8bc8d87-wchfs to p6-launch-worker
+argocd                 2m19s       Normal    OperationStarted               application/exp-agent-21                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+argocd                 2m19s       Normal    OperationStarted               application/exp-agent-22                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+argocd                 2m19s       Normal    OperationCompleted             application/exp-agent-23                                 Sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-22           2m18s       Normal    Started                        pod/agent-8b8bc8d87-zvxxd                                Container started
+exp-agent-29           2m18s       Normal    ScalingReplicaSet              deployment/agent                                         Scaled up replica set agent-8b8bc8d87 from 0 to 1
+exp-agent-30           2m18s       Normal    SuccessfulCreate               replicaset/agent-8b8bc8d87                               Created pod: agent-8b8bc8d87-6tfq6
+exp-agent-30           2m18s       Normal    ScalingReplicaSet              deployment/agent                                         Scaled up replica set agent-8b8bc8d87 from 0 to 1
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-05                                 Updated health status: Progressing -> Healthy
+argocd                 2m18s       Normal    OperationStarted               application/exp-agent-23                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+exp-agent-24           2m18s       Normal    Created                        pod/agent-8b8bc8d87-g9cpc                                Container created
+argocd                 2m18s       Normal    OperationCompleted             application/exp-agent-30                                 Sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-25           2m18s       Normal    Started                        pod/agent-8b8bc8d87-gcvrz                                Container started
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-22                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-22/agent)
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-22                                 Updated sync status: OutOfSync -> Synced
+exp-agent-30           2m18s       Normal    Scheduled                      pod/agent-8b8bc8d87-6tfq6                                Successfully assigned exp-agent-30/agent-8b8bc8d87-6tfq6 to p6-launch-worker
+exp-agent-23           2m18s       Normal    Created                        pod/agent-8b8bc8d87-wchfs                                Container created
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-21                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-21/agent)
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-21                                 Updated sync status: OutOfSync -> Synced
+exp-gpu-overquota      2m18s       Warning   FailedCreate                   job/train                                                Error creating: pods "train-96dsv" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+exp-agent-23           2m18s       Normal    Pulled                         pod/agent-8b8bc8d87-wchfs                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-29           2m18s       Normal    SuccessfulCreate               replicaset/agent-8b8bc8d87                               Created pod: agent-8b8bc8d87-p6ndt
+exp-agent-25           2m18s       Warning   Unhealthy                      pod/agent-8b8bc8d87-gcvrz                                Readiness probe failed: Get "http://10.244.2.31:8080/healthz": dial tcp 10.244.2.31:8080: connect: connection refused
+exp-agent-21           2m18s       Normal    Pulled                         pod/agent-8b8bc8d87-84whb                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-21           2m18s       Normal    Created                        pod/agent-8b8bc8d87-84whb                                Container created
+exp-agent-29           2m18s       Normal    Scheduled                      pod/agent-8b8bc8d87-p6ndt                                Successfully assigned exp-agent-29/agent-8b8bc8d87-p6ndt to p6-launch-worker
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-08                                 Updated health status: Progressing -> Healthy
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-09                                 Updated health status: Progressing -> Healthy
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-02                                 Updated health status: Progressing -> Healthy
+exp-agent-24           2m18s       Normal    Pulled                         pod/agent-8b8bc8d87-g9cpc                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-21           2m18s       Normal    Started                        pod/agent-8b8bc8d87-84whb                                Container started
+argocd                 2m18s       Normal    OperationStarted               application/exp-agent-26                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-17                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-17/agent)
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-25                                 Updated sync status: OutOfSync -> Synced
+exp-agent-22           2m18s       Normal    Created                        pod/agent-8b8bc8d87-zvxxd                                Container created
+argocd                 2m18s       Normal    ResourceUpdated                application/exp-agent-25                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-25/agent)
+exp-agent-28           2m17s       Normal    SuccessfulCreate               replicaset/agent-8b8bc8d87                               Created pod: agent-8b8bc8d87-n7sdk
+exp-agent-28           2m17s       Normal    Scheduled                      pod/agent-8b8bc8d87-n7sdk                                Successfully assigned exp-agent-28/agent-8b8bc8d87-n7sdk to p6-launch-worker
+exp-agent-27           2m17s       Normal    ScalingReplicaSet              deployment/agent                                         Scaled up replica set agent-8b8bc8d87 from 0 to 1
+exp-agent-27           2m17s       Normal    SuccessfulCreate               replicaset/agent-8b8bc8d87                               Created pod: agent-8b8bc8d87-bd96s
+argocd                 2m17s       Normal    OperationCompleted             application/exp-agent-27                                 Sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-24           2m17s       Normal    Started                        pod/agent-8b8bc8d87-g9cpc                                Container started
+exp-agent-27           2m17s       Normal    Scheduled                      pod/agent-8b8bc8d87-bd96s                                Successfully assigned exp-agent-27/agent-8b8bc8d87-bd96s to p6-launch-worker
+exp-agent-30           2m17s       Normal    Created                        pod/agent-8b8bc8d87-6tfq6                                Container created
+exp-agent-26           2m17s       Warning   Unhealthy                      pod/agent-8b8bc8d87-92c28                                Readiness probe failed: Get "http://10.244.2.36:8080/healthz": dial tcp 10.244.2.36:8080: connect: connection refused
+exp-agent-26           2m17s       Normal    Started                        pod/agent-8b8bc8d87-92c28                                Container started
+exp-agent-26           2m17s       Normal    Created                        pod/agent-8b8bc8d87-92c28                                Container created
+exp-agent-26           2m17s       Normal    Pulled                         pod/agent-8b8bc8d87-92c28                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-28           2m17s       Normal    ScalingReplicaSet              deployment/agent                                         Scaled up replica set agent-8b8bc8d87 from 0 to 1
+exp-agent-23           2m17s       Warning   Unhealthy                      pod/agent-8b8bc8d87-wchfs                                Readiness probe failed: Get "http://10.244.2.35:8080/healthz": dial tcp 10.244.2.35:8080: connect: connection refused
+argocd                 2m17s       Normal    ResourceUpdated                application/exp-agent-11                                 Updated health status: Progressing -> Healthy
+argocd                 2m17s       Normal    OperationCompleted             application/exp-agent-28                                 Sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m17s       Normal    OperationCompleted             application/exp-agent-29                                 Sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m17s       Normal    OperationStarted               application/exp-agent-30                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+exp-agent-30           2m17s       Normal    Pulled                         pod/agent-8b8bc8d87-6tfq6                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-24           2m17s       Warning   Unhealthy                      pod/agent-8b8bc8d87-g9cpc                                Readiness probe failed: Get "http://10.244.2.34:8080/healthz": dial tcp 10.244.2.34:8080: connect: connection refused
+exp-agent-23           2m17s       Normal    Started                        pod/agent-8b8bc8d87-wchfs                                Container started
+exp-agent-29           2m16s       Normal    Pulled                         pod/agent-8b8bc8d87-p6ndt                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-28           2m16s       Normal    Created                        pod/agent-8b8bc8d87-n7sdk                                Container created
+argocd                 2m16s       Normal    OperationStarted               application/exp-agent-29                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+exp-agent-30           2m16s       Normal    Started                        pod/agent-8b8bc8d87-6tfq6                                Container started
+argocd                 2m16s       Normal    OperationCompleted             application/exp-agent-10                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-23                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-23/agent)
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-26                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-26/agent)
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-23                                 Updated sync status: OutOfSync -> Synced
+exp-agent-27           2m16s       Normal    Pulled                         pod/agent-8b8bc8d87-bd96s                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-15                                 Updated health status: Progressing -> Healthy
+exp-agent-27           2m16s       Normal    Created                        pod/agent-8b8bc8d87-bd96s                                Container created
+argocd                 2m16s       Normal    OperationStarted               application/exp-agent-28                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+exp-agent-29           2m16s       Normal    Created                        pod/agent-8b8bc8d87-p6ndt                                Container created
+argocd                 2m16s       Normal    OperationCompleted             application/exp-agent-22                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m16s       Normal    OperationCompleted             application/exp-agent-16                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-24                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-24                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-24/agent)
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-26                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-20                                 Updated health status: Progressing -> Healthy
+argocd                 2m16s       Normal    ResourceUpdated                application/exp-agent-13                                 Updated health status: Progressing -> Healthy
+argocd                 2m16s       Normal    OperationCompleted             application/exp-agent-17                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m16s       Normal    OperationStarted               application/exp-agent-27                                 Initiated automated sync to 'ac72a1e0efb37af402569f7e8b8a46e473f97a7e'
+exp-agent-28           2m16s       Normal    Pulled                         pod/agent-8b8bc8d87-n7sdk                                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-agent-29           2m15s       Normal    Started                        pod/agent-8b8bc8d87-p6ndt                                Container started
+exp-agent-27           2m15s       Warning   Unhealthy                      pod/agent-8b8bc8d87-bd96s                                Readiness probe failed: Get "http://10.244.2.39:8080/healthz": dial tcp 10.244.2.39:8080: connect: connection refused
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-17                                 Updated health status: Progressing -> Healthy
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-18                                 Updated health status: Progressing -> Healthy
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-18                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-28           2m15s       Normal    Started                        pod/agent-8b8bc8d87-n7sdk                                Container started
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-25                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-28           2m15s       Warning   Unhealthy                      pod/agent-8b8bc8d87-n7sdk                                Readiness probe failed: Get "http://10.244.2.40:8080/healthz": dial tcp 10.244.2.40:8080: connect: connection refused
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-12                                 Updated health status: Progressing -> Healthy
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-14                                 Updated health status: Progressing -> Healthy
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-26                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-23                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-27                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-30                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-29                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-29                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-29/agent)
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-24                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m15s       Normal    OperationCompleted             application/exp-agent-21                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+exp-agent-27           2m15s       Normal    Started                        pod/agent-8b8bc8d87-bd96s                                Container started
+exp-agent-29           2m15s       Warning   Unhealthy                      pod/agent-8b8bc8d87-p6ndt                                Readiness probe failed: Get "http://10.244.2.38:8080/healthz": dial tcp 10.244.2.38:8080: connect: connection refused
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-10                                 Updated health status: Progressing -> Healthy
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-30                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-30/agent)
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-16                                 Updated health status: Progressing -> Healthy
+argocd                 2m15s       Normal    ResourceUpdated                application/exp-agent-29                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-25                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-30                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    OperationCompleted             application/exp-agent-30                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-22                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-23                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    OperationCompleted             application/exp-agent-29                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-27                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-27/agent)
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-27                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-26                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-21                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-27                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-28                                 Updated health status: Progressing -> Healthy
+argocd                 2m14s       Normal    OperationCompleted             application/exp-agent-28                                 Partial sync operation to ac72a1e0efb37af402569f7e8b8a46e473f97a7e succeeded
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-28                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-28                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-28/agent)
+argocd                 2m14s       Normal    ResourceUpdated                application/exp-agent-24                                 Updated health status: Progressing -> Healthy
+argocd                 2m9s        Normal    ResourceUpdated                application/exp-gpu-finetune                             Updated sync status: Synced -> OutOfSync
+argocd                 2m9s        Normal    ResourceUpdated                application/exp-gpu-finetune                             Updated health status: Healthy -> Progressing (Caused by batch/Job:exp-gpu-finetune/train)
+argocd                 2m9s        Normal    ResourceUpdated                application/exp-gpu-finetune                             Updated health status: Progressing -> Missing
+exp-gpu-overquota      2m2s        Warning   FailedCreate                   job/train                                                Error creating: pods "train-w2xhv" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+kueue-system           109s        Normal    ScalingReplicaSet              deployment/kueue-controller-manager                      Scaled up replica set kueue-controller-manager-5d56c9cd5 from 0 to 1
+kueue-system           109s        Normal    SuccessfulCreate               replicaset/kueue-controller-manager-5d56c9cd5            Created pod: kueue-controller-manager-5d56c9cd5-j7mbm
+kueue-system           109s        Normal    Pulling                        pod/kueue-controller-manager-5d56c9cd5-j7mbm             Pulling image "registry.k8s.io/kueue/kueue:v0.20.9"
+kueue-system           109s        Normal    Scheduled                      pod/kueue-controller-manager-5d56c9cd5-j7mbm             Successfully assigned kueue-system/kueue-controller-manager-5d56c9cd5-j7mbm to p6-launch-worker
+kueue-system           106s        Normal    Started                        pod/kueue-controller-manager-5d56c9cd5-j7mbm             Container started
+kueue-system           106s        Normal    Created                        pod/kueue-controller-manager-5d56c9cd5-j7mbm             Container created
+kueue-system           106s        Normal    Pulled                         pod/kueue-controller-manager-5d56c9cd5-j7mbm             Successfully pulled image "registry.k8s.io/kueue/kueue:v0.20.9" in 3.057s (3.057s including waiting). Image size: 69340838 bytes.
+kueue-system           103s        Normal    LeaderElection                 lease/c1f6bfd2.kueue.x-k8s.io                            kueue-controller-manager-5d56c9cd5-j7mbm_4331ef87-38dd-4402-91bd-14e77bf0d1b3 became leader
+exp-gpu-overquota      90s         Warning   FailedCreate                   job/train                                                Error creating: pods "train-6xx4n" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status:  -> Missing
+argocd                 87s         Normal    OperationCompleted             application/exp-kq-team-b                                Sync operation to aa2999ca4ca50fcc0f7063e5f0ffb8c2781b8568 succeeded
+argocd                 87s         Normal    OperationStarted               application/exp-kq-team-a                                Initiated automated sync to 'aa2999ca4ca50fcc0f7063e5f0ffb8c2781b8568'
+exp-kq-team-a          87s         Normal    Resumed                        job/a2                                                   Job resumed
+exp-kq-team-a          87s         Normal    SuccessfulCreate               job/a2                                                   Created pod: a2-8l6wj
+exp-kq-team-a          87s         Normal    Suspended                      job/a2                                                   Job suspended
+exp-kq-team-b          87s         Normal    Scheduled                      pod/b1-s8gkg                                             Successfully assigned exp-kq-team-b/b1-s8gkg to p6-launch-worker2
+argocd                 87s         Normal    OperationCompleted             application/exp-kq-team-a                                Sync operation to aa2999ca4ca50fcc0f7063e5f0ffb8c2781b8568 succeeded
+argocd                 87s         Normal    OperationStarted               application/exp-kq-team-a                                Initiated automated sync to 'aa2999ca4ca50fcc0f7063e5f0ffb8c2781b8568'
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated sync status: OutOfSync -> Synced
+exp-kq-team-b          87s         Normal    Suspended                      job/b1                                                   Job suspended
+exp-kq-team-b          87s         Normal    Suspended                      job/b3                                                   Job suspended
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-a/a1, batch/Job:exp-kq-team-a/a2, batch/Job:exp-kq-team-a/a3)
+exp-kq-team-b          87s         Normal    SuccessfulCreate               job/b1                                                   Created pod: b1-s8gkg
+exp-kq-team-b          87s         Normal    Resumed                        job/b1                                                   Job resumed
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated sync status:  -> OutOfSync
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status:  -> Missing
+exp-kq-team-a          87s         Normal    Scheduled                      pod/a2-8l6wj                                             Successfully assigned exp-kq-team-a/a2-8l6wj to p6-launch-worker2
+exp-kq-team-a          87s         Normal    Suspended                      job/a1                                                   Job suspended
+exp-kq-team-a          87s         Normal    Suspended                      job/a3                                                   Job suspended
+argocd                 87s         Normal    OperationStarted               application/exp-kq-team-b                                Initiated automated sync to 'aa2999ca4ca50fcc0f7063e5f0ffb8c2781b8568'
+exp-kq-team-b          87s         Normal    Suspended                      job/b2                                                   Job suspended
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-b/b1, batch/Job:exp-kq-team-b/b2, batch/Job:exp-kq-team-b/b3)
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Missing -> Progressing (Caused by batch/Job:exp-kq-team-b/b1, batch/Job:exp-kq-team-b/b2, batch/Job:exp-kq-team-b/b3)
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated sync status: OutOfSync -> Synced
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Missing -> Progressing (Caused by batch/Job:exp-kq-team-a/a2, batch/Job:exp-kq-team-a/a3)
+argocd                 87s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated sync status:  -> OutOfSync
+argocd                 86s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-b/b1)
+exp-kq-team-a          86s         Normal    Pulled                         pod/a2-8l6wj                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 86s         Normal    OperationCompleted             application/exp-kq-team-a                                Partial sync operation to aa2999ca4ca50fcc0f7063e5f0ffb8c2781b8568 succeeded
+argocd                 86s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-a/a2)
+exp-kq-team-a          86s         Normal    Created                        pod/a2-8l6wj                                             Container created
+exp-kq-team-a          86s         Normal    Started                        pod/a2-8l6wj                                             Container started
+exp-kq-team-b          86s         Normal    Started                        pod/b1-s8gkg                                             Container started
+exp-kq-team-b          86s         Normal    Created                        pod/b1-s8gkg                                             Container created
+exp-kq-team-b          86s         Normal    Pulled                         pod/b1-s8gkg                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 74s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-b/b2, batch/Job:exp-kq-team-b/b3)
+argocd                 74s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-a/a1, batch/Job:exp-kq-team-a/a3)
+exp-kq-team-b          74s         Normal    Completed                      job/b1                                                   Job completed
+exp-kq-team-a          74s         Normal    Completed                      job/a2                                                   Job completed
+exp-kq-team-b          73s         Normal    SuccessfulCreate               job/b3                                                   Created pod: b3-g7fpq
+exp-kq-team-a          73s         Normal    Resumed                        job/a1                                                   Job resumed
+exp-kq-team-b          73s         Normal    Resumed                        job/b3                                                   Job resumed
+argocd                 73s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-a/a1)
+argocd                 73s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-b/b3)
+exp-kq-team-a          73s         Normal    SuccessfulCreate               job/a1                                                   Created pod: a1-mdjwr
+exp-kq-team-b          73s         Normal    Scheduled                      pod/b3-g7fpq                                             Successfully assigned exp-kq-team-b/b3-g7fpq to p6-launch-worker2
+exp-kq-team-a          73s         Normal    Scheduled                      pod/a1-mdjwr                                             Successfully assigned exp-kq-team-a/a1-mdjwr to p6-launch-worker2
+exp-kq-team-b          72s         Normal    Created                        pod/b3-g7fpq                                             Container created
+exp-kq-team-b          72s         Normal    Started                        pod/b3-g7fpq                                             Container started
+exp-kq-team-a          72s         Normal    Pulled                         pod/a1-mdjwr                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-team-a          72s         Normal    Created                        pod/a1-mdjwr                                             Container created
+exp-kq-team-a          72s         Normal    Started                        pod/a1-mdjwr                                             Container started
+exp-kq-team-b          72s         Normal    Pulled                         pod/b3-g7fpq                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 60s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-a/a3)
+argocd                 60s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-b/b2)
+exp-kq-team-b          60s         Normal    Completed                      job/b3                                                   Job completed
+exp-kq-team-a          60s         Normal    Completed                      job/a1                                                   Job completed
+exp-kq-team-a          59s         Normal    SuccessfulCreate               job/a3                                                   Created pod: a3-r9jvb
+exp-kq-team-b          59s         Normal    Scheduled                      pod/b2-5zn99                                             Successfully assigned exp-kq-team-b/b2-5zn99 to p6-launch-worker2
+exp-kq-team-b          59s         Normal    Resumed                        job/b2                                                   Job resumed
+exp-kq-team-b          59s         Normal    SuccessfulCreate               job/b2                                                   Created pod: b2-5zn99
+exp-kq-team-a          59s         Normal    Scheduled                      pod/a3-r9jvb                                             Successfully assigned exp-kq-team-a/a3-r9jvb to p6-launch-worker2
+exp-kq-team-a          59s         Normal    Resumed                        job/a3                                                   Job resumed
+exp-kq-team-b          58s         Normal    Pulled                         pod/b2-5zn99                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-team-a          58s         Normal    Started                        pod/a3-r9jvb                                             Container started
+exp-kq-team-a          58s         Normal    Created                        pod/a3-r9jvb                                             Container created
+exp-kq-team-a          58s         Normal    Pulled                         pod/a3-r9jvb                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 58s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-a/a3)
+argocd                 58s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-b/b2)
+exp-kq-team-b          58s         Normal    Created                        pod/b2-5zn99                                             Container created
+exp-kq-team-b          58s         Normal    Started                        pod/b2-5zn99                                             Container started
+exp-kq-team-a          46s         Normal    Completed                      job/a3                                                   Job completed
+argocd                 46s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Healthy
+argocd                 46s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Healthy
+exp-kq-team-b          46s         Normal    Completed                      job/b2                                                   Job completed
+argocd                 39s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-borrow/long-2, batch/Job:exp-kq-borrow/long-1)
+argocd                 39s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated sync status: OutOfSync -> Synced
+exp-kq-borrow          39s         Normal    SuccessfulCreate               job/long-1                                               Created pod: long-1-fn4kf
+exp-kq-borrow          39s         Normal    Scheduled                      pod/long-2-bvszp                                         Successfully assigned exp-kq-borrow/long-2-bvszp to p6-launch-worker2
+exp-kq-borrow          39s         Normal    Resumed                        job/long-1                                               Job resumed
+exp-kq-borrow          39s         Normal    Scheduled                      pod/long-1-fn4kf                                         Successfully assigned exp-kq-borrow/long-1-fn4kf to p6-launch-worker2
+exp-kq-borrow          39s         Normal    SuccessfulCreate               job/long-2                                               Created pod: long-2-bvszp
+argocd                 39s         Normal    OperationStarted               application/exp-kq-borrow                                Initiated automated sync to '06e0216fab0c4774f355f5822dcf2142b68d6a8d'
+argocd                 39s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated sync status:  -> OutOfSync
+argocd                 39s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status:  -> Missing
+argocd                 39s         Normal    OperationCompleted             application/exp-kq-borrow                                Sync operation to 06e0216fab0c4774f355f5822dcf2142b68d6a8d succeeded
+argocd                 39s         Normal    OperationStarted               application/exp-kq-borrow                                Initiated automated sync to '06e0216fab0c4774f355f5822dcf2142b68d6a8d'
+argocd                 39s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-borrow/long-1, batch/Job:exp-kq-borrow/long-2)
+exp-kq-borrow          38s         Normal    Started                        pod/long-2-bvszp                                         Container started
+exp-kq-borrow          38s         Normal    Created                        pod/long-2-bvszp                                         Container created
+exp-kq-borrow          38s         Normal    Started                        pod/long-1-fn4kf                                         Container started
+exp-kq-borrow          38s         Normal    Created                        pod/long-1-fn4kf                                         Container created
+exp-kq-borrow          38s         Normal    Pulled                         pod/long-1-fn4kf                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-borrow          38s         Normal    Pulled                         pod/long-2-bvszp                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 38s         Normal    OperationCompleted             application/exp-kq-borrow                                Partial sync operation to 06e0216fab0c4774f355f5822dcf2142b68d6a8d succeeded
+argocd                 32s         Normal    OperationStarted               application/exp-kq-reclaim                               Initiated automated sync to '16a1644d57fe95dbd0aa0f9b27f36b6c129d0ba7'
+exp-kq-borrow          32s         Normal    Killing                        pod/long-2-bvszp                                         Stopping container train
+argocd                 32s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated sync status: OutOfSync -> Synced
+argocd                 32s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated health status:  -> Missing
+argocd                 32s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-reclaim/reclaim)
+argocd                 32s         Normal    OperationCompleted             application/exp-kq-reclaim                               Sync operation to 16a1644d57fe95dbd0aa0f9b27f36b6c129d0ba7 succeeded
+argocd                 32s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated sync status:  -> OutOfSync
+exp-kq-borrow          32s         Normal    SuccessfulDelete               job/long-2                                               Deleted pod: long-2-bvszp
+argocd                 32s         Normal    OperationStarted               application/exp-kq-reclaim                               Initiated automated sync to '16a1644d57fe95dbd0aa0f9b27f36b6c129d0ba7'
+exp-kq-reclaim         32s         Normal    Suspended                      job/reclaim                                              Job suspended
+exp-kq-borrow          31s         Normal    Suspended                      job/long-2                                               Job suspended
+argocd                 31s         Normal    OperationCompleted             application/exp-kq-reclaim                               Partial sync operation to 16a1644d57fe95dbd0aa0f9b27f36b6c129d0ba7 succeeded
+argocd                 30s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-reclaim/reclaim)
+exp-kq-reclaim         30s         Normal    Resumed                        job/reclaim                                              Job resumed
+exp-gpu-overquota      30s         Warning   FailedCreate                   job/train                                                Error creating: pods "train-x6xns" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+exp-kq-reclaim         30s         Normal    Started                        pod/reclaim-s8447                                        Container started
+exp-kq-reclaim         30s         Normal    SuccessfulCreate               job/reclaim                                              Created pod: reclaim-s8447
+exp-kq-reclaim         30s         Normal    Created                        pod/reclaim-s8447                                        Container created
+exp-kq-reclaim         30s         Normal    Pulled                         pod/reclaim-s8447                                        Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-reclaim         30s         Normal    Scheduled                      pod/reclaim-s8447                                        Successfully assigned exp-kq-reclaim/reclaim-s8447 to p6-launch-worker2
+argocd                 24s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated sync status:  -> OutOfSync
+argocd                 24s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status:  -> Missing
+argocd                 24s         Normal    OperationCompleted             application/exp-kq-urgent                                Sync operation to 5aeabdc7121626b1bb55bafb3bd8bdcda716e92c succeeded
+argocd                 24s         Normal    OperationStarted               application/exp-kq-urgent                                Initiated automated sync to '5aeabdc7121626b1bb55bafb3bd8bdcda716e92c'
+exp-kq-borrow          24s         Normal    SuccessfulDelete               job/long-1                                               Deleted pod: long-1-fn4kf
+argocd                 24s         Normal    OperationStarted               application/exp-kq-urgent                                Initiated automated sync to '5aeabdc7121626b1bb55bafb3bd8bdcda716e92c'
+exp-kq-borrow          24s         Normal    Killing                        pod/long-1-fn4kf                                         Stopping container train
+exp-kq-urgent          24s         Normal    Suspended                      job/urgent                                               Job suspended
+exp-kq-borrow          23s         Normal    Suspended                      job/long-1                                               Job suspended
+argocd                 23s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated sync status: OutOfSync -> Synced
+argocd                 23s         Normal    OperationCompleted             application/exp-kq-urgent                                Partial sync operation to 5aeabdc7121626b1bb55bafb3bd8bdcda716e92c succeeded
+argocd                 23s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-urgent/urgent)
+exp-kq-urgent          22s         Normal    Scheduled                      pod/urgent-kxqmb                                         Successfully assigned exp-kq-urgent/urgent-kxqmb to p6-launch-worker2
+exp-kq-urgent          22s         Normal    Resumed                        job/urgent                                               Job resumed
+exp-kq-urgent          22s         Normal    SuccessfulCreate               job/urgent                                               Created pod: urgent-kxqmb
+argocd                 22s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-urgent/urgent)
+exp-kq-urgent          22s         Normal    Started                        pod/urgent-kxqmb                                         Container started
+exp-kq-urgent          22s         Normal    Created                        pod/urgent-kxqmb                                         Container created
+exp-kq-urgent          22s         Normal    Pulled                         pod/urgent-kxqmb                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 22s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-borrow/long-2, batch/Job:exp-kq-borrow/long-1)
+exp-kq-urgent          5s          Normal    Completed                      job/urgent                                               Job completed
+exp-gpu-notoleration   5s          Warning   FailedScheduling               pod/train-2d9xd                                          0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+argocd                 4s          Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status: Progressing -> Healthy
+exp-kq-borrow          3s          Normal    Created                        pod/long-2-8zrs2                                         Container created
+exp-kq-borrow          3s          Normal    Started                        pod/long-2-8zrs2                                         Container started
+exp-kq-borrow          3s          Normal    Resumed                        job/long-2                                               Job resumed
+exp-kq-borrow          3s          Normal    SuccessfulCreate               job/long-2                                               Created pod: long-2-8zrs2
+exp-kq-borrow          3s          Normal    Pulled                         pod/long-2-8zrs2                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 3s          Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-borrow/long-2)
+exp-kq-borrow          3s          Normal    Scheduled                      pod/long-2-8zrs2                                         Successfully assigned exp-kq-borrow/long-2-8zrs2 to p6-launch-worker2

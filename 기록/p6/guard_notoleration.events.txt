@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON             OBJECT            MESSAGE
+1s          Warning   FailedScheduling   pod/train-2d9xd   0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+1s          Normal    SuccessfulCreate   job/train         Created pod: train-2d9xd
