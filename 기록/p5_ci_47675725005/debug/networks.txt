@@ -1,0 +1,3 @@
+p5-onprem [{"Subnet":"10.10.0.0/24","Gateway":"10.10.0.1"}] p5-onprem-svc=10.10.0.10/24 p5-gw-onprem=10.10.0.2/24 p5-onprem-client=10.10.0.20/24 
+p5-wan [{"Subnet":"203.0.113.0/24","Gateway":"203.0.113.1"}] p5-gw-cloud=203.0.113.20/24 p5-gw-onprem=203.0.113.10/24 
+p5-cloud [{"Subnet":"172.30.0.0/24","IPRange":"172.30.0.0/25","Gateway":"172.30.0.1"}] p5-gw-cloud=172.30.0.200/24 p5-cloud-control-plane=172.30.0.2/24 

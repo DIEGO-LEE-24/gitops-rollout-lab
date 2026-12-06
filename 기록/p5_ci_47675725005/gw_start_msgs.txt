@@ -1,0 +1,1 @@
+onprem: p5gw[onprem] 16:53:54 mss clamp ok p5gw[onprem] 16:53:54 firewall ok (onprem)  cloud: p5gw[cloud] 16:53:54 mss clamp ok p5gw[cloud] 16:53:54 firewall ok (cloud) 

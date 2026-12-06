@@ -1,0 +1,11 @@
+p5gw[cloud] 16:53:54 base routes ok
+p5gw[cloud] 16:53:54 mss clamp ok
+p5gw[cloud] 16:53:54 firewall ok (cloud)
+p5gw[cloud] 16:53:54 wg0 up (10.99.0.2/24 mtu 1420 peer 203.0.113.10:51820)
+p5gw[cloud] 16:53:54 ready
+p5gw[cloud] 16:54:42 wg0 down
+p5gw[cloud] 16:54:57 base routes ok
+p5gw[cloud] 16:54:57 mss clamp ok
+p5gw[cloud] 16:54:57 firewall ok (cloud)
+p5gw[cloud] 16:54:57 wg0 up (10.99.0.2/24 mtu 1420 peer 203.0.113.10:51820)
+p5gw[cloud] 16:54:57 ready
