@@ -33,7 +33,7 @@ experiments/<이름>/experiment.yaml ─┬─ Terraform 모듈 experiment → e
 
 ## Kueue 구성
 - GPU는 위와 같은 가짜 확장 자원 4개다. Kueue는 이 숫자를 할당량으로 셀 뿐이고, 장치를 나누거나 붙이지 않는다
-- ClusterQueue `team-a` · `team-b`: GPU 명목 할당량 각 2 · 같은 cohort라 한쪽이 비면 최대 4까지 빌림 · `reclaimWithinCohort: Any`(빌려준 쪽이 제 몫을 쓰려 하면 빌린 워크로드를 선점) · `withinClusterQueue: LowerPriority`(같은 큐 안에서 높은 우선순위가 낮은 것을 선점)
+- ClusterQueue `team-a` · `team-b`: GPU 명목 할당량 각 2 · 같은 cohort라 한쪽이 비면 상대 몫 2개를 빌려 최대 4개까지 씀 · `reclaimWithinCohort: Any`(빌려준 쪽이 제 몫을 쓰려 하면 빌린 워크로드를 선점) · `withinClusterQueue: LowerPriority`(같은 큐 안에서 높은 우선순위가 낮은 것을 선점)
 - ResourceFlavor `fake-gpu`: GPU 노드 nodeSelector(`nvidia.com/gpu.present=true`) · toleration을 Kueue가 허용 때 Job에 붙인다 → Kueue Job 매니페스트에는 nodeSelector · toleration이 없다
 - Job 제출 경로는 측정 1과 같다: `scenarios/kq-*` 폴더 커밋 → `terraform apply`(네임스페이스 · 할당량 · LocalQueue) → push → ApplicationSet → Argo CD가 Job 생성 → Kueue 웹훅이 suspend → 할당량이 나면 Kueue가 풀어 줌(kubectl로 Job을 직접 만들지 않음)
 - Job은 라벨 `kueue.x-k8s.io/queue-name: gpu`(LocalQueue) · 우선순위는 라벨 `kueue.x-k8s.io/priority-class: urgent`. 컨테이너는 SIGTERM을 받으면 바로 끝나도록 trap을 두었고, 선점 뒤 다시 허용되면 새 파드로 처음부터 돈다(`backoffLimit: 6` · 체크포인트 없음)
