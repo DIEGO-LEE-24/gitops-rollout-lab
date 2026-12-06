@@ -1,0 +1,3 @@
+# CI에서 go build로 만든 artifactcheck(이미지에 복사) — 커밋하지 않음
+build/
+__pycache__/

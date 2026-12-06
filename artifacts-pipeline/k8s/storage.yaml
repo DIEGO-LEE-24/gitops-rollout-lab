@@ -1,0 +1,64 @@
+# [Claude Code 구현 · 12-06 · 사용자 검토 전] P2 저장소: S3 호환 서버(Versity Gateway · posix 백엔드) + PVC + 서비스.
+# MinIO 공식 이미지(minio/minio · minio/mc)는 12-06 확인 때 Docker Hub · quay.io · ghcr.io 모두 익명으로 받을 수 없어
+# (레지스트리 401/403 · Docker Hub 저장소 404) 공식 이미지가 있는 Apache-2.0 S3 서버 versity/versitygw로 바꿨다.
+# 이미지는 태그 + 다이제스트 고정(v1.11.0 · 12-06 레지스트리 docker-content-digest로 확인한 목록 다이제스트).
+# 객체는 PVC 안 /data/buckets/<버킷>/<키> 파일로, 메타데이터는 /data/meta(sidecar)에 둔다(파일 시스템 xattr에 기대지 않음).
+# 자격 증명은 스크립트가 실행 때 무작위로 만든 Secret s3-cred(저장소에 값 없음).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: s3-data
+  namespace: p2-artifacts
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: s3
+  namespace: p2-artifacts
+  labels: {app: s3}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}   # PVC(RWO)를 새 파드가 이어받게
+  selector:
+    matchLabels: {app: s3}
+  template:
+    metadata:
+      labels: {app: s3}
+    spec:
+      containers:
+        - name: versitygw
+          image: docker.io/versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
+          command: ["/bin/sh", "-c"]
+          args:
+            - mkdir -p /data/buckets /data/meta && exec versitygw --port :7070 --health /health posix --sidecar /data/meta /data/buckets
+          env:
+            - name: ROOT_ACCESS_KEY_ID
+              valueFrom: {secretKeyRef: {name: s3-cred, key: access}}
+            - name: ROOT_SECRET_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: s3-cred, key: secret}}
+          ports:
+            - {name: s3, containerPort: 7070}
+          readinessProbe:
+            httpGet: {path: /health, port: 7070}
+            periodSeconds: 2
+            failureThreshold: 3
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: s3-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: s3
+  namespace: p2-artifacts
+spec:
+  selector: {app: s3}
+  ports:
+    - {name: s3, port: 7070, targetPort: 7070}
