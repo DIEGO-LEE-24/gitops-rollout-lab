@@ -37,7 +37,7 @@ models/current.json   {"run_id", "manifest_key", "manifest_sha256", "accuracy", 
 ### MinIO 대신 Versity Gateway를 쓴 이유
 
 - 처음 지시는 MinIO 공식 이미지(`minio/minio` · `minio/mc`)였다.
-- 2026-12-06 확인: Docker Hub 저장소 API 404, 레지스트리 익명 토큰으로 `minio/minio:latest` · `RELEASE.2025-09-07T16-13-09Z` 매니페스트 401, `minio/mc` 태그 목록 401, quay.io API 401, ghcr.io 403. 익명으로 받을 수 있는 공식 이미지가 없었다.
+- 2026-12-06 확인: Docker Hub 저장소 API 404, 레지스트리 익명 토큰으로 `minio/minio:latest` · `RELEASE.2025-09-07T16-13-09Z` 매니페스트 401, `minio/mc` 태그 목록 401, quay.io API 401, ghcr.io 403. 당시 확인한 이 경로 · 태그에서는 공식 이미지를 익명으로 받지 못했다(다른 경로 · 인증 사용은 확인하지 않음).
 - 그래서 공식 이미지가 있는 Apache-2.0 S3 서버 `versity/versitygw`로 바꿨다. 버킷 · 점검은 `minio/mc` 대신 같은 이미지 안의 S3 SDK(minio-py)로 한다.
 - 메타데이터는 sidecar 디렉터리(`/data/meta`)에 둔다(파일 시스템 xattr에 기대지 않음).
 
