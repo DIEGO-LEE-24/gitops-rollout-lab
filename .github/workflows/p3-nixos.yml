@@ -1,0 +1,83 @@
+# [Claude Code 구현 · 12-07 · 사용자 검토 전] P3 · NixOS 검증 호스트를 선언으로 관리 · 세대 복구(A → B → A)를 GitHub Actions에서 실행.
+# 하는 일: Nix 설치(KVM 켬) → flake.lock의 nixpkgs narHash를 실제 내려받은 원본과 대조
+#          → NixOS VM 시험(nixos-host/test.nix): 선언한 설정 A로 새 VM 부팅 → 설정 B(경로 오타)로 전환 · 서비스 실패
+#          → 이전 세대로 롤백 · 서비스 복구 → 단계별 시스템 경로 · 프로필 세대 · 서비스 상태를 annotations로 냄.
+# actions는 커밋 SHA로 고정(12-07 git ls-remote로 확인: checkout v7 · install-nix-action v32.1.0).
+name: p3-nixos-host
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - lab/p3-nixos-host
+      - main
+    paths:
+      - "nixos-host/**"
+      - ".github/workflows/p3-nixos.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: p3-nixos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  p3:
+    name: P3 NixOS 세대 복구
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          enable_kvm: true
+          extra_nix_config: |
+            system-features = nixos-test benchmark big-parallel kvm
+
+      - name: KVM · Nix 확인
+        run: |
+          set -euo pipefail
+          ls -l /dev/kvm
+          nix --version
+          echo "::notice title=P3 runner::$(nix --version) · /dev/kvm $(stat -c '%A' /dev/kvm) · cpu $(nproc) · $(lsb_release -ds)"
+
+      - name: nixpkgs 고정 확인(flake.lock ↔ 실제 원본)
+        working-directory: nixos-host
+        run: |
+          set -euo pipefail
+          rev=$(jq -r .nodes.nixpkgs.locked.rev flake.lock)
+          lock_hash=$(jq -r .nodes.nixpkgs.locked.narHash flake.lock)
+          lock_lm=$(jq -r .nodes.nixpkgs.locked.lastModified flake.lock)
+          nix flake prefetch --json "github:NixOS/nixpkgs/$rev" > "$RUNNER_TEMP/prefetch.json"
+          got_hash=$(jq -r .hash "$RUNNER_TEMP/prefetch.json")
+          got_lm=$(jq -r '.locked.lastModified // "?"' "$RUNNER_TEMP/prefetch.json")
+          echo "rev=$rev lock=$lock_hash/$lock_lm prefetch=$got_hash/$got_lm"
+          if [ "$lock_hash" != "$got_hash" ]; then
+            echo "::error title=P3 nixpkgs::rev $rev · lock $lock_hash $lock_lm · 실제 $got_hash $got_lm"
+            exit 1
+          fi
+          echo "::notice title=P3 nixpkgs::nixos-26.05 rev $rev · narHash $lock_hash 일치 · lastModified lock $lock_lm 실제 $got_lm"
+          nix flake metadata --no-update-lock-file
+
+      - name: NixOS VM 시험(A → B → A)
+        id: vmtest
+        working-directory: nixos-host
+        run: |
+          set -euo pipefail
+          start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          nix build --no-update-lock-file -L .#checks.x86_64-linux.p3-generations 2>&1 | tee "$RUNNER_TEMP/p3_build.log"
+          end=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          test -z "$(git status --porcelain -- flake.lock)"
+          echo "::notice title=P3 vmtest::nix build 성공 · $start ~ $end · 결과 $(readlink -f result)"
+          cat result/p3_results.txt
+
+      - name: 결과 → annotations
+        if: always()
+        run: |
+          python3 -X utf8 nixos-host/ci_notices.py "$RUNNER_TEMP/p3_build.log" "${{ steps.vmtest.outcome }}"
+          {
+            echo "### P3 결과 (커밋 ${GITHUB_SHA::7})"
+            grep -ho 'P3RESULT .*' "$RUNNER_TEMP/p3_build.log" 2>/dev/null | sed 's/^/- /' || echo "- P3RESULT 줄 없음"
+          } >> "$GITHUB_STEP_SUMMARY"

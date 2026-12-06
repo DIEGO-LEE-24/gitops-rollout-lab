@@ -1,0 +1,30 @@
+# [Claude Code 작성 · 12-07 · 사용자 검토 전] P3 실행 기록 요약 (GitHub Actions · p3-nixos-host · run 47665348883 · 커밋 9ad5ca6)
+# 주소: https://github.com/DIEGO-LEE-24/gitops-rollout-lab/actions/runs/47665348883
+# 시각(runs API): 2026-12-06 15:11:09Z ~ 15:12:14Z (KST 12-07 00:11:09 ~ 00:12:14) · 결론 success
+#   작업(jobs API) 15:11:17Z ~ 15:12:13Z · VM 시험 단계(nix build) 15:11:36Z ~ 15:12:12Z
+# 앞 실행 47665331972(커밋 d189200)는 바로 뒤 push(__pycache__ 삭제)로 동시 실행 규칙(cancel-in-progress)에 따라 취소됨
+# 값 출처: 작업 annotations(시험 스크립트가 찍은 P3RESULT 줄 → nixos-host/ci_notices.py) · 공개 API로 읽음
+# 구현 · 실행: Claude Code(지원자 지시) · 사용자 검토 일시: (빈칸)
+
+러너: Ubuntu 24.04.5 LTS · cpu 4 · /dev/kvm crw-rw-rw- · Nix 2.36.0(cachix/install-nix-action v32.1.0)
+nixpkgs: nixos-26.05 rev 64ac961a07ffd23b52f06ae9f6e6fc84dad7906e
+  narHash sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo= · flake.lock ↔ nix flake prefetch 일치 · lastModified 1796369363 일치
+시험 결과 경로: /nix/store/5jrvwyrp2xz197nhk8v1s2cgs19h1k85-vm-test-run-p3-verifier-generations
+
+새 VM 부팅(설정 A 선언 그대로 · 시험의 첫 부팅 1회)
+  시스템 A = /nix/store/i5dg0pvdyra37rxjmgsjd9nzapqw9kgl-nixos-system-machine-test
+  설정 B(specialisation broken) = /nix/store/bf33w0r9drhrbs07nlyr7ppbhk82yqh5-nixos-system-machine-test
+  서비스 계정: verifier:x:996:994:P3 verifier service account:/var/empty:/run/current-system/sw/bin/nologin
+  패키지: /nix/store/dkxa4ccb250cssapl1p3wnwrd22vhm3n-curl-8.23.0-bin/bin/curl · /nix/store/6xykgw2bgwf1hc3299142m17xf4qzkys-jq-1.8.2-bin/bin/jq
+
+단계 · /run/current-system · 시스템 프로필 · verifier-http · 상태 점검(curl | jq -r .status)
+  A  · i5dg0pvd…(시스템 A) · system-1-link(1세대 current) · active(running · Result=success) · rc=0 status=ok
+  B  · bf33w0r9…(설정 B)   · system-2-link(2세대 current) · failed(failed · Result=exit-code) · rc=7 status=-
+  A2 · i5dg0pvd…(A와 같음 sameAsA=yes) · system-1-link(1세대 current) · active(running · Result=success) · rc=0 status=ok
+
+B 전환: nix-env --set(2세대) → switch-to-configuration switch 종료코드 4 · "warning: the following units failed: verifier-http.service"
+B 서비스 로그: verifier: status file not readable: /etc/verifier/status.jsn → Control process exited, code=exited, status=1/FAILURE → Failed with result 'exit-code' → Failed to start
+B 상태 점검 rc=7 = curl 연결 실패(포트 8080에 듣는 프로세스 없음)
+롤백: nix-env --rollback "switching profile from version 2 to 1" → switch-to-configuration switch 종료코드 0
+세대 목록(VM 시각): 1세대 2026-12-06 15:12:07 · 2세대 2026-12-06 15:12:08
+최종: "A -> B -> A passed"(시험 스크립트 assert 전부 통과 · nix build 성공 · 1회 실행)
