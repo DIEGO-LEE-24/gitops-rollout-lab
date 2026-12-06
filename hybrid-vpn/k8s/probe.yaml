@@ -1,0 +1,12 @@
+# 장애 시험용 1초 확인 파드: 클라우드 파드 → 터널 → 온프레미스 서비스 /probe (제한 0.8초 · 매번 새 연결).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: probe
+  labels: {app: probe}
+spec:
+  containers:
+    - name: probe
+      image: p5-net:ci
+      imagePullPolicy: Never
+      command: ["python3", "-u", "/opt/p5/p5probe.py", "http://10.10.0.10:8080/probe", "1.0", "0.8"]

@@ -1,0 +1,99 @@
+# P5 실행 기록 요약 (GitHub Actions · p5-hybrid-vpn #3 · run 47675049048 · 커밋 b581747)
+# 주소: https://github.com/DIEGO-LEE-24/gitops-rollout-lab/actions/runs/47675049048
+# 시각(runs API): created_at · run_started_at 2026-12-06T16:46:15Z ~ updated_at 16:48:36Z (KST 12-07 01:46:15 ~ 01:48:36) · 결론 success · 시도 1
+# 작업(jobs API): p5 16:46:20Z ~ 16:48:35Z · 15단계 모두 success
+# 값 출처: 기록 가지 ci-records/p5-47675049048-1(커밋 10caa36)의 기록/p5_ci_47675049048/
+#          results.env · s2_wan.pcap/txt · s2_lan.pcap/txt · s3_nft_*.txt · s4a_*.txt · probe.log · s4_readiness_watch.log
+#          · s5b_ping_df_*.txt · debug/(게이트웨이 · 노드 · 러너 상태)
+
+환경
+  러너 커널 7.0.0-1020-azure(Ubuntu 24.04) · docker 28.0.4 · wireguard 모듈 1.0.0(sudo modprobe wireguard)
+  nft 모듈: nf_tables · nft_ct · nft_reject_inet · nf_conntrack 불러옴 / nft_rt · nft_exthdr는 modprobe 실패(내장으로 보임 · MSS 규칙은 두 게이트웨이 모두 "mss clamp ok")
+  kind v0.33.0 · 노드 p5-cloud-control-plane 172.30.0.2 · kubelet v1.37.0
+  이미지 p5-net:ci = docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    + wireguard-tools-wg 1.0.20260223-r0 · iproute2-minimal 7.0.0-r0 · nftables 1.1.6-r1 · tcpdump 4.99.6-r1
+    · curl 8.23.0-r0 · iputils-ping/-tracepath 20250605-r2 · python3 3.14.10-r2
+  WAN IPv6 끔: 브리지 br-p5wan disable_ipv6=1 · 포트 veth61b55be=1 veth9115f12=1(4b 재시작 뒤 veth0270b72=1 veth9115f12=1)
+  공개키(실행 때 생성): onprem khS4P35+HcBJ… · cloud KjAQo/uUe+cv… → 5a 뒤 cloud xbK51VcZctpj…  (개인키는 러너 임시 디렉터리에만 · 기록 폴더 유출 확인 "없음")
+
+단계 시각(jobs API · UTC)
+  이미지 빌드 16:46:24 ~ 16:46:28
+  P5-0 구성 16:46:28 ~ 16:47:13   (터널 양방향 첫 확인 817ms · 핸드셰이크 3초 전)
+  P5-1 연결 16:47:13 ~ 16:47:14
+  P5-2 캡처 16:47:14 ~ 16:47:21
+  P5-3 방화벽 16:47:21 ~ 16:47:21
+  P5-4 장애 16:47:21 ~ 16:48:17
+  P5-5 키 · 전송 16:48:17 ~ 16:48:29
+
+1 연결(양방향 · 부정 확인)
+  클라우드 toolbox 파드 → 10.10.0.10:8080 rc=0 · 「onprem-svc m=cloud-to-onprem client=172.30.0.2:48286」
+  온프레미스 클라이언트 10.10.0.20 → 172.30.0.2:30080 rc=0 · 「cloud-api m=onprem-to-cloud client=10.244.0.1:34807」
+  tracepath 클라우드→온프레미스: 1 10.244.0.1 · 2 172.30.0.200 · 3 172.30.0.200 pmtu 1420 · 3 10.99.0.1 · 4 10.99.0.1 !H · Resume pmtu 1420
+  tracepath 온프레미스→클라우드: 1 10.10.0.2 · 2 10.10.0.2 pmtu 1420 · 2 10.99.0.2 · 3 172.30.0.2 reached · Resume pmtu 1420 hops 3 back 3
+  16:47:14.018Z 양쪽 p5gw down(wg0 삭제)
+    gw-onprem ip route get 172.30.0.2 → RTNETLINK answers: Host is unreachable
+    gw-cloud  ip route get 10.10.0.10 → RTNETLINK answers: Host is unreachable
+    클라우드→온프레미스 rc=7 「curl: (7) Failed to connect to 10.10.0.10:8080 after 0 ms: Could not connect to server」
+    온프레미스→클라우드 rc=7 「curl: (7) Failed to connect to 172.30.0.2:30080 after 0 ms: Could not connect to server」
+  16:47:14.497Z 양쪽 p5gw up → 양방향 성공까지 286ms(0.5초 간격 확인) · onprem-dependent 다시 Ready
+
+2 암호화 증거(gw-onprem 안에서 WAN eth1 · LAN eth0 동시 tcpdump)
+  표지 P5MARK-ea0adab5d87c · 요청 16:47:17.260Z ~ 16:47:19.424Z(캡처는 그 2초 앞부터 ~ 뒤 2초 넘어까지)
+  WAN 프레임 42개 = UDP 51820 40개 + 그 밖의 IPv4 0개 + ARP 2개(게이트웨이끼리 유니캐스트 확인) + IPv6 0개
+    표지 0회(pcap 바이트 검색) · UDP 길이 96×30, 240×4, 192×2, 176×2, 144×2
+  LAN(tcp 8080/30080) 패킷 40개 · 표지 4회
+    「GET /echo?m=P5MARK-ea0adab5d87c」(172.30.0.2.48302 > 10.10.0.10.8080) · 「onprem-svc m=P5MARK-… client=172.30.0.2:48302」
+    「GET /echo?m=P5MARK-…」(클라이언트 → NodePort) · 「cloud-api m=P5MARK-… client=10.244.0.1:38606」
+  LAN에서 본 SYN의 MSS: 1380×4 · 1460×4
+
+3 방화벽(gw-onprem nftables inet p5 forward · 기본 drop)
+  A1 클라우드 파드 → 10.10.0.10:8080   rc=0 http=200
+  A2 클라우드 파드 → 10.10.0.10:9090   rc=7 「Failed to connect to 10.10.0.10:9090 after 0 ms」 http=000
+  A3 온프레미스 클라이언트 → :9090(같은 LAN · 대조군) rc=0 http=200
+  A4 gw-cloud(src 10.99.0.2) → :8080   rc=7 「Failed to connect to 10.10.0.10:8080 after 0 ms」 http=000
+  카운터(시험 앞 → 뒤): cloud-to-svc-allow 10 → 12 · cloud-other-deny 1 → 3
+  시험 뒤 규칙 전체 카운터: established 138 · cloud-to-svc-allow 11(목록 출력 시점) · cloud-other-deny 3 · onprem-to-cloud-allow 7 · default-drop 0
+    (결과 줄의 12와 목록의 11은 읽은 순서가 달라서 생긴 차이 — 목록을 먼저 저장하고 값을 나중에 읽음)
+
+4 장애 · 복구(probe 파드 1초 간격 · 제한 0.8초 · 확인 68회 = 성공 33 · 실패 35)
+  4a WAN UDP 51820 버림(gw-onprem eth1 들어옴 · 나감)
+    끊음 16:47:30.262Z · 되살림 16:47:50.325Z(20.063초)
+    마지막 성공 16:47:29.706Z(#8) · 첫 실패 16:47:30.706Z(#9 · 끊은 뒤 0.444초 · URLError timed_out)
+    마지막 실패 16:47:49.706Z(#28) · 첫 성공 16:47:50.706Z(#29 · 되살린 뒤 0.381초)
+    실패 20회 · 실패 지속 20.000초 · 첫 실패 뒤 되살리기 전 성공 0회 · 끊은 직후 성공 0회
+    버림 규칙 카운터 들어옴 31 패킷/3896 바이트 · 나감 6/592
+    끊은 지 10초 시점 gw-onprem wg show: latest handshake 26 seconds ago · transfer 12.29 KiB received, 13.47 KiB sent
+    준비 상태(러너 0.5초 관찰): False 첫 관찰 16:47:35.123Z(+4.861초 · lastTransitionTime 16:47:34Z) → True 첫 관찰 16:47:51.311Z(되살린 뒤 +0.986초 · lastTransitionTime 16:47:50Z)
+  4b gw-cloud docker stop -t 2 / docker start
+    정지 16:47:56.061Z(stop 반환 188ms) · 시작 16:48:11.065Z(15.004초) · 시작 뒤 wg0 확인 239ms
+    마지막 성공 16:47:55.706Z(#34) · 첫 실패 16:47:56.706Z(#35 · 0.645초) · 마지막 실패 16:48:10.706Z(#49) · 첫 성공 16:48:11.706Z(#50 · 시작 뒤 0.641초)
+    실패 15회 · 실패 지속 15.000초 · 첫 실패 뒤 다시 시작 전 성공 0회
+    준비 상태: False 첫 관찰 16:48:00.246Z(+4.185초 · lastTransitionTime 16:47:59Z) → True 첫 관찰 16:48:11.978Z(+0.913초 · lastTransitionTime 16:48:11Z)
+  readinessProbe: exec curl -m 1 http://10.10.0.10:8080/healthz · periodSeconds 2 · timeoutSeconds 3 · failureThreshold 2
+
+5 추가
+  5a 키 교체(클라우드 게이트웨이)
+    16:48:20.859Z ~ 16:48:21.020Z 명령 3개 161ms: 온프레미스 wg set peer 새키(allowed-ips 172.30.0.0/24,10.244.0.0/16,10.99.0.2/32)
+      → 클라우드 wg set private-key 새키 → 온프레미스 wg set peer 옛키 remove
+    확인: 16:48:20.706Z(#59) 성공 · 16:48:21.706Z(#60) 성공 → 실패 0회(1초 간격 확인으로는 끊김이 잡히지 않음)
+    온프레미스 피어 목록 = xbK51VcZctpjhfKWs8l6ferU7nQvbnX74VPkzbwrj00= 하나 · 클라우드 공개키 = 같은 값 · 새 피어 핸드셰이크 확인 때 5초 전
+  5b 1 MiB 전송 · MTU
+    온프레미스 서비스 → 클라우드 파드 /blob 1048576바이트 · HTTP 200 · 0.046568초
+    클라우드 cloud-api → 온프레미스 클라이언트(NodePort) 1048576바이트 · HTTP 200 · 0.049173초
+    sha256 두 방향 모두 bc6956bf2c4245896d2593c9e9d704a16e910471ac254b476da3fdc0b29d2b47 = 서버 X-Sha256 헤더
+    gw-onprem wg transfer(rx tx): 4788 5344 → 13924 1119904 → 1127644 1130368 (첫 전송 동안 송신 +1114560 · 둘째 동안 수신 +1113720)
+    wg0 MTU 1420
+    ping -M do -s 1392 10.99.0.1(gw-cloud에서) rc=0 · 2 packets transmitted, 2 received, 0% packet loss
+    ping -M do -s 1393 10.99.0.1 rc=1 · "ping: sendmsg: Message too large" · 1 packets transmitted, 0 received, +1 errors
+
+앞선 실행(같은 가지)
+  #1 run 47674225963 · 커밋 7e8da2b · 모든 단계 진행 · 요약 단계 상태 ok(결론은 API로 확인하지 않음) · 기록 가지 ci-records/p5-47674225963-1
+     WAN 캡처에 IPv6 링크 로컬 router solicitation 1개(ff02::2) → 다음 커밋에서 WAN IPv6 끔
+  #2 run 47674757269 · 커밋 b479a48 · P5-3 실패: nft 카운터를 읽는 awk가 첫 일치에서 끝나 앞 명령이 SIGPIPE(rc 141) → pipefail
+     · 같은 실행의 WAN 캡처에 IPv6 RS 1개가 남음(게이트웨이 eth에는 IPv6 주소가 없어 러너 쪽 veth에서 나온 것으로 보임 · 추정)
+     → #3에서 awk 고침 · veth IPv6 끔(#3 WAN IPv6 0개)
+
+참고(관찰한 사실)
+  - 온프레미스 서비스가 본 클라우드 쪽 출발지는 노드 주소 172.30.0.2였다(파드 출발지가 노드 주소로 바뀌어 나감). NodePort로 들어온 요청의 출발지는 클러스터 안에서 10.244.0.1로 바뀌었다.
+  - 4a · 4b의 실패는 모두 0.8초 시간 초과(URLError timed_out)였다.
+  - 시각 분해능: 확인 1초 · 준비 상태 관찰 0.5초 · lastTransitionTime은 초 단위. 1회 실행 값이다.

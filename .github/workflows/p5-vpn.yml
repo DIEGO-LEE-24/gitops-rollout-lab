@@ -1,0 +1,139 @@
+# P5 · 온프레미스 ↔ 클라우드 사이트 간 VPN(WireGuard) 연결 운영을 GitHub Actions 일회용 러너에서 돌린다.
+# 온프레미스 = docker 망 10.10.0.0/24(게이트웨이 · 서비스 · 클라이언트), 클라우드 = kind 클러스터(docker 망 172.30.0.0/24),
+# WAN = 두 게이트웨이만 붙는 docker 망 203.0.113.0/24. 터널은 러너 커널의 wireguard 모듈을 쓴다.
+# 하는 일: 이미지 빌드 → P5-0 구성 → P5-1 양방향 연결 · 부정 확인 → P5-2 암호화 증거(WAN/LAN 캡처)
+#          → P5-3 방화벽 허용/거부 → P5-4 장애 · 복구(1초 확인 · 준비 상태 전환) → P5-5 키 교체 · 1 MiB · MTU
+#          → 요약 · 상태 덤프 → 기록 아티팩트 → 정리 → 기록 가지 ci-records/p5-<실행 번호>-<시도>.
+# 키는 실행 때 러너 임시 디렉터리에서 만들고 기록에는 공개키만 남긴다. 외부 서비스 · 저장소 비밀값 없음.
+# 주요 값은 ::notice 주석으로 낸다. actions는 저장소의 다른 워크플로와 같은 커밋 SHA로 고정.
+name: p5-hybrid-vpn
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [lab/p5-hybrid-vpn, main]
+    paths:
+      - "hybrid-vpn/**"
+      - "!hybrid-vpn/README.md"
+      - ".github/workflows/p5-vpn.yml"
+
+permissions:
+  contents: write   # 기록 가지 push용(이 저장소 안만)
+
+concurrency:
+  group: p5-vpn-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KIND_VERSION: v0.33.0
+  KUBECTL_VERSION: v1.37.0
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  p5:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      P5_OUT: 기록/p5_ci_${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: 러너 · 커널 모듈(wireguard · nftables)
+        run: |
+          set -euo pipefail
+          mkdir -p "$P5_OUT"
+          if ! sudo modprobe wireguard; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)"
+            sudo modprobe wireguard
+          fi
+          for m in nf_tables nft_ct nft_reject_inet nft_rt nft_exthdr nf_conntrack; do
+            if sudo modprobe "$m" 2>/dev/null; then echo "$m ok"; else echo "$m 불러오기 실패(내장일 수 있음)"; fi
+          done | tee "$P5_OUT/modules.txt"
+          echo "::notice title=P5 runner::$(nproc) CPU · $(free -m | awk '/^Mem:/{print $2}')MB · 커널 $(uname -r) · wireguard 모듈 $(cat /sys/module/wireguard/version 2>/dev/null || echo '?') · docker $(docker version --format '{{.Server.Version}}') · 커밋 ${GITHUB_SHA::7}"
+
+      - name: 도구 설치(kind · kubectl · 체크섬 확인)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLo kind "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          curl -fsSLo kind.sha256sum "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64.sha256sum"
+          echo "$(cut -d' ' -f1 kind.sha256sum)  kind" | sha256sum -c -
+          curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          curl -fsSLo kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          install -m 0755 kind kubectl "$HOME/bin/"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: 이미지 빌드(p5-net:ci · 게이트웨이 · 서비스 · 파드 공용)
+        run: |
+          set -euo pipefail
+          if ! docker build -t p5-net:ci hybrid-vpn/image > "$P5_OUT/image_build.log" 2>&1; then
+            echo "::error title=P5 docker build::$(tail -c 900 "$P5_OUT/image_build.log" | tr '\n' ' ')"
+            exit 1
+          fi
+          tail -3 "$P5_OUT/image_build.log"
+          echo "::notice title=P5 image::$(docker run --rm p5-net:ci sh -c 'echo alpine $(cat /etc/alpine-release) · $(wg --version | cut -d" " -f1-2) · $(nft --version) · $(tcpdump --version 2>&1 | head -1) · $(python3 --version)') · $(docker image inspect p5-net:ci --format '{{.Size}}' | awk '{printf "%.0fMB", $1/1e6}')"
+
+      - name: P5-0 망 · kind · 키 · 게이트웨이 · 경로 · 작업 부하
+        timeout-minutes: 8
+        run: bash hybrid-vpn/scripts/p5_0_up.sh 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: P5-1 양방향 연결 · 터널 내림(부정 확인) · 다시 올림
+        timeout-minutes: 3
+        run: bash hybrid-vpn/scripts/p5_1_connect.sh 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: P5-2 암호화 증거(WAN · LAN 동시 캡처)
+        timeout-minutes: 3
+        run: bash hybrid-vpn/scripts/p5_2_capture.sh 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: P5-3 방화벽 허용 · 거부
+        timeout-minutes: 3
+        run: bash hybrid-vpn/scripts/p5_3_acl.sh 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: P5-4 장애 · 복구(WAN UDP 차단 · 클라우드 게이트웨이 정지)
+        timeout-minutes: 8
+        run: bash hybrid-vpn/scripts/p5_4_outage.sh 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: P5-5 키 교체 · 1 MiB 전송 · MTU
+        timeout-minutes: 4
+        run: bash hybrid-vpn/scripts/p5_5_extra.sh 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: 요약 · 상태 덤프(작업 요약 칸)
+        if: always()
+        run: bash hybrid-vpn/scripts/p5_9_summary.sh ${{ job.status == 'success' && 'ok' || 'failed' }} 2>&1 | tee -a "$P5_OUT/steps.log"
+
+      - name: 기록 올리기(아티팩트)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: p5-vpn-records-${{ github.run_id }}
+          path: ${{ env.P5_OUT }}/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: 정리(클러스터 · 컨테이너 · 망)
+        if: always()
+        run: |
+          kind delete cluster --name p5-cloud || true
+          docker rm -f p5-gw-onprem p5-gw-cloud p5-onprem-svc p5-onprem-client >/dev/null 2>&1 || true
+          docker network rm p5-onprem p5-wan p5-cloud >/dev/null 2>&1 || true
+          rm -rf "$RUNNER_TEMP/p5keys"
+
+      - name: 기록 가지에 커밋(ci-records/p5-<실행 번호>-<시도>)
+        if: always()
+        run: |
+          set -euo pipefail
+          br="ci-records/p5-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$br"
+          mkdir -p "$P5_OUT"
+          git add -f "$P5_OUT"
+          if git diff --cached --quiet; then echo "새 기록 없음"; echo "empty" > "$P5_OUT/EMPTY"; git add -f "$P5_OUT"; fi
+          git commit -q -m "CI 기록 P5 ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (커밋 ${GITHUB_SHA::7})"
+          git push -q origin "$br"
+          echo "올린 가지: $br"

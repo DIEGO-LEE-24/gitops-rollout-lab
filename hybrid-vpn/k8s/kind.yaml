@@ -1,0 +1,9 @@
+# P5 「클라우드」 쪽: kind 노드 1개. 노드는 미리 만든 docker 망 p5-cloud(172.30.0.0/24)에 붙는다
+# (KIND_EXPERIMENTAL_DOCKER_NETWORK=p5-cloud). 파드 · 서비스 대역은 온프레미스 10.10.0.0/24와 겹치지 않게 적어 둠.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  podSubnet: 10.244.0.0/16
+  serviceSubnet: 10.96.0.0/16
+nodes:
+  - role: control-plane
