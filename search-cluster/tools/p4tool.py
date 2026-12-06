@@ -328,9 +328,18 @@ def cmd_hwatch(a):
 # ---------------------------------------------------------------- 요약
 
 
+def _valid(row):
+    try:
+        float(row.get("epoch") or "")
+    except ValueError:
+        return False
+    return bool(row.get("t")) and (row.get("result") is not None or row.get("status") is not None)
+
+
 def read_csv(path):
+    """다른 프로세스가 아직 쓰는 중인 마지막 줄(잘린 줄)은 건너뛴다."""
     with open(path, newline="") as f:
-        return list(csv.DictReader(f))
+        return [r for r in csv.DictReader(f) if _valid(r)]
 
 
 def pct(values, p):

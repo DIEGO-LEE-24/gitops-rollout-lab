@@ -103,6 +103,19 @@ class ChecksumTest(unittest.TestCase):
         self.assertIn("2026-11-28", json.dumps(p4tool.query_for(4 * 26 + 3)[1]))
 
 
+class ReadCsvTest(unittest.TestCase):
+    def test_skips_truncated_last_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "q.csv")
+            with open(path, "w", newline="") as f:
+                f.write(",".join(p4tool.Q_HEADER) + "\n")
+                f.write("2026-12-07T00:00:00.000Z,100.000,0,match,200,ok,1,5.0,1,3,0,\n")
+                f.write("2026-12-07T00:00:00.200Z,100.2")
+            rows = p4tool.read_csv(path)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(p4tool.qsummary(rows)["ok"], 1)
+
+
 class CsvHeaderTest(unittest.TestCase):
     def test_headers_unique(self):
         for h in (p4tool.Q_HEADER, p4tool.H_HEADER):
