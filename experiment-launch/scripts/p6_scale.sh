@@ -37,11 +37,12 @@ main() {
 		fi
 		[ -z "$t_all_exist" ] && [ "$c_exist" -ge "$N" ] && t_all_exist=$(t) && echo "$(hms "$t_all_exist") Application $N개 모두 생성(push +$(dt "$t2" "$t_all_exist")초)"
 		[ -z "$t_all_sync" ] && [ "$c_sync" -ge "$N" ] && t_all_sync=$(t) && echo "$(hms "$t_all_sync") $N개 모두 동기화(push +$(dt "$t2" "$t_all_sync")초)"
-		if [ "$c_healthy" -ge "$N" ]; then
+		if [ -z "$t_all_healthy" ] && [ "$c_healthy" -ge "$N" ]; then
 			t_all_healthy=$(t)
 			echo "$(hms "$t_all_healthy") $N개 모두 Healthy(push +$(dt "$t2" "$t_all_healthy")초)"
-			break
 		fi
+		# 동기화 작업 완료(Succeeded)와 Healthy는 순서가 바뀔 수 있다(Deployment가 먼저 Available) — 둘 다 볼 때까지 본다
+		[ -n "$t_all_healthy" ] && [ -n "$t_all_sync" ] && break
 		n=$((n + 1))
 		if [ $((n % 5)) -eq 0 ]; then
 			echo "$(utc) 생성 $c_exist · 동기화 $c_sync · Healthy $c_healthy / $N"
@@ -84,7 +85,12 @@ main() {
 	res S_PUSH_TO_ALL_APPS_S "$([ -n "$t_all_exist" ] && dt "$t2" "$t_all_exist" || echo 미달)"
 	res S_PUSH_TO_ALL_SYNCED_S "$([ -n "$t_all_sync" ] && dt "$t2" "$t_all_sync" || echo 미달)"
 	res S_PUSH_TO_ALL_HEALTHY_S "$([ -n "$t_all_healthy" ] && dt "$t2" "$t_all_healthy" || echo 미달)"
-	res S_TOTAL_S "$([ -n "$t_all_healthy" ] && dt "$t0" "$t_all_healthy" || echo 미달)"
+	local t_done=""   # 동기화 · Healthy가 모두 끝난 시각(둘 중 늦은 쪽)
+	if [ -n "$t_all_healthy" ] && [ -n "$t_all_sync" ]; then
+		t_done=$(awk -v a="$t_all_sync" -v b="$t_all_healthy" 'BEGIN { print (a > b) ? a : b }')
+	fi
+	res S_TOTAL_S "$([ -n "$t_done" ] && dt "$t0" "$t_done" || echo 미달)"
+	res S_PUSH_TO_ALL_DONE_S "$([ -n "$t_done" ] && dt "$t2" "$t_done" || echo 미달)"
 	res S_READY "$ready/$N"
 	res S_NOT_HEALTHY "${bad:-없음}"
 	res S_RETRIES "$retries"
@@ -94,7 +100,7 @@ main() {
 	res S_SRV_FIRST_APP_CREATED "$first_create"
 	res S_SRV_LAST_SYNC_FINISHED "$last_sync"
 	res S_SRV_LAST_AVAILABLE "$last_avail"
-	note "규모 $N개" "terraform apply $(dt "$t0" "$t1")초($tfsum) · push→Application ${N}개 생성 $([ -n "$t_all_exist" ] && dt "$t2" "$t_all_exist" || echo 미달)초 · →모두 동기화 $([ -n "$t_all_sync" ] && dt "$t2" "$t_all_sync" || echo 미달)초 · →모두 Healthy $([ -n "$t_all_healthy" ] && dt "$t2" "$t_all_healthy" || echo 미달)초 · 합계 $([ -n "$t_all_healthy" ] && dt "$t0" "$t_all_healthy" || echo 미달)초 · Ready $ready/$N · 재시작 $restarts · 동기화 재시도 $retries · 실패 ${bad:-없음}"
+	note "규모 $N개" "terraform apply $(dt "$t0" "$t1")초($tfsum) · push→Application ${N}개 생성 $([ -n "$t_all_exist" ] && dt "$t2" "$t_all_exist" || echo 미달)초 · →모두 동기화 $([ -n "$t_all_sync" ] && dt "$t2" "$t_all_sync" || echo 미달)초 · →모두 Healthy $([ -n "$t_all_healthy" ] && dt "$t2" "$t_all_healthy" || echo 미달)초 · 합계(동기화 · Healthy 모두) $([ -n "$t_done" ] && dt "$t0" "$t_done" || echo 미달)초 · Ready $ready/$N · 재시작 $restarts · 동기화 재시도 $retries · 실패 ${bad:-없음}"
 	local sadded
 	sadded=$(sed -nE 's/.*Resources: ([0-9]+) added.*/\1/p' <<<"$tfsum")
 	res S_TF_ADDED "${sadded:-?}"
@@ -120,7 +126,7 @@ main() {
 	res P_GPU_NODE_PODS "$on_gpu_all"
 	note "가드레일 배치" "GPU를 요청하지 않은 exp-* 파드 ${cpu_total}개 중 GPU 노드에 놓인 것 ${cpu_on_gpu}개 · GPU 요청 파드는 GPU 노드 ${gpu_on_gpu}개 · 다른 노드 ${gpu_else}개 · 미배치 ${gpu_none}개 · GPU 노드의 전체 파드 $on_gpu_all"
 
-	if [ -z "$t_all_healthy" ] || [ "$cpu_on_gpu" != 0 ] || [ "$gpu_else" != 0 ]; then
+	if [ -z "$t_done" ] || [ "$cpu_on_gpu" != 0 ] || [ "$gpu_else" != 0 ]; then
 		fail_note "규모 · 배치" "기대와 다름: Healthy $c_healthy/$N · GPU 노드의 CPU 파드 $cpu_on_gpu · 다른 노드의 GPU 파드 $gpu_else · Healthy 아님 ${bad:-없음}"
 		exit 1
 	fi

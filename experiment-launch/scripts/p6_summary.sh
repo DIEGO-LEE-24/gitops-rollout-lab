@@ -19,7 +19,7 @@ v() { local x; x=$(grep -E "^$1=" "$RES" 2>/dev/null | tail -1 | cut -d= -f2-); 
 	echo
 	echo "#### 측정 2 에이전트 $(v S_N)개 한 번에"
 	echo "- terraform apply $(v S_TF_APPLY_S)초($(v S_TF_SUMMARY)) · push $(v S_PUSH_S)초"
-	echo "- push → Application 모두 생성 $(v S_PUSH_TO_ALL_APPS_S)초 · 모두 동기화 $(v S_PUSH_TO_ALL_SYNCED_S)초 · 모두 Healthy $(v S_PUSH_TO_ALL_HEALTHY_S)초 · 합계(terraform 시작부터) $(v S_TOTAL_S)초"
+	echo "- push → Application 모두 생성 $(v S_PUSH_TO_ALL_APPS_S)초 · 모두 동기화 $(v S_PUSH_TO_ALL_SYNCED_S)초 · 모두 Healthy $(v S_PUSH_TO_ALL_HEALTHY_S)초 · 둘 다 $(v S_PUSH_TO_ALL_DONE_S)초 · 합계(terraform 시작부터) $(v S_TOTAL_S)초"
 	echo "- Ready $(v S_READY) · Healthy 아님 $(v S_NOT_HEALTHY) · 동기화 재시도 합계 $(v S_RETRIES) · 컨테이너 재시작 $(v S_RESTARTS) · Running 아닌 파드 $(v S_NOT_RUNNING) · 노드 분포 $(v S_NODES)"
 	echo
 	echo "#### 측정 3 가드레일"
@@ -37,11 +37,11 @@ v() { local x; x=$(grep -E "^$1=" "$RES" 2>/dev/null | tail -1 | cut -d= -f2-); 
 		awk -F'	' '{ line="|"; for (i=1;i<=NF;i++) line=line " " $i " |"; print line;
 			if (NR==1) { sep="|"; for (i=1;i<=NF;i++) sep=sep "---|"; print sep } }' "$REC/kueue_contention.tsv"
 	fi
-	echo "- 경합: 허용 순서 $(v K1_ORDER) · 전체 소요 $(v K1_MAKESPAN_SRV_S)초(서버) · push→마지막 완료 $(v K1_MAKESPAN_OBS_S)초(관찰) · GPU 사용 최대 Kueue $(v K1_PEAK_CQ)($(v K1_PEAK_CQ_DETAIL)) · 노드 $(v K1_PEAK_NODE)"
+	echo "- 경합: 허용 회차(관찰 · 같은 회차는 +) $(v K1_ORDER) · 전체 소요 $(v K1_MAKESPAN_SRV_S)초(서버) · push→마지막 완료 $(v K1_MAKESPAN_OBS_S)초(관찰) · GPU 사용 최대 Kueue $(v K1_PEAK_CQ)($(v K1_PEAK_CQ_DETAIL)) · 노드 $(v K1_PEAK_NODE)"
 	echo "- Kueue가 붙인 배치 조건: $(v K1_INJECTED)"
 	echo "- 빌리기: $(v K2_BORROW_USAGE) · $(v K2_BORROW_ADMIT_OBS)"
 	echo "- 되찾기: 선점 $(v K2_RECLAIM_VICTIM) · Preempted $(v K2_RECLAIM_PREEMPTED) · $(v K2_RECLAIM_SRV) · $(v K2_RECLAIM_OBS) · 뒤 $(v K2_RECLAIM_USAGE)"
-	echo "- 우선순위: 선점 $(v K3_VICTIM) · Preempted $(v K3_PREEMPTED) · $(v K3_SRV) · $(v K3_OBS) · 뒤 $(v K3_USAGE) · urgent 완료 $(v K3_URGENT_FINISHED_OBS) · 다시 들어온 것 $(v K3_READMITTED)"
+	echo "- 우선순위: 선점 $(v K3_VICTIM) · Preempted $(v K3_PREEMPTED) · $(v K3_SRV) · $(v K3_OBS) · 뒤 $(v K3_USAGE) · urgent 완료 $(v K3_URGENT_FINISHED_OBS) · 다시 들어온 것 $(v K3_READMITTED) · 그 2초 뒤 $(v K3_FINAL_USAGE)"
 } >"$REC/summary.md"
 cat "$REC/summary.md" >>"${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 exit 0

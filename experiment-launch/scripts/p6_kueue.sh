@@ -134,13 +134,12 @@ phase_contention() {
 		exit 1
 	fi
 	"${KC[@]}" get workloads -A -o json | jq '[.items[] | select(.metadata.namespace | startswith("exp-kq-team-"))]' >"$REC/kueue_contention.workloads.json"
-	printf '허용 순서\tJob\tClusterQueue\tWorkload 생성(서버)\tAdmitted(서버)\t대기(서버 · 초)\tpush→Admitted(관찰 · 초)\tJob 시작(서버)\tJob 완료(서버)\t실행(서버 · 초)\t노드\n' >"$KROWS"
-	local i=0
+	printf '허용 회차(관찰)\tJob\tClusterQueue\tWorkload 생성(서버)\tAdmitted(서버)\t대기(서버 · 초)\tpush→Admitted(관찰 · 초)\tJob 시작(서버)\tJob 완료(서버)\t실행(서버 · 초)\t노드\n' >"$KROWS"
+	local i=0 prev_adm=""
 	for k in "${ORDER[@]}"; do
 		case "$seen" in *" $k "*) continue ;; esac
 		case "$k" in exp-kq-team-*) ;; *) continue ;; esac
 		seen="$seen$k "
-		i=$((i + 1))
 		ns=${k%/*}
 		job=${k#*/}
 		wj=$(wl_json "$ns" "$job")
@@ -155,7 +154,14 @@ phase_contention() {
 		[ -z "$first_c" ] || [[ "$created" < "$first_c" ]] && first_c=$created
 		[ -z "$last_c" ] || [[ "$comp" > "$last_c" ]] && last_c=$comp
 		gt "${FIN[$k]}" "$last_obs" && last_obs=${FIN[$k]}
-		order="$order${order:+ → }$job"
+		# 같은 관찰 회차에 함께 보인 Job은 순서를 가르지 못하므로 회차로 묶는다(「a3+b2 → …」)
+		if [ "${ADM[$k]}" != "$prev_adm" ]; then
+			i=$((i + 1))
+			prev_adm=${ADM[$k]}
+			order="$order${order:+ → }$job"
+		else
+			order="$order+$job"
+		fi
 		printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$i" "$job" "$cq" "$created" "$adm" "$(iso_dt "$created" "$adm")" \
 			"$(dt "$KQ_T_PUSH" "${ADM[$k]}")" "$start" "$comp" "$(iso_dt "$start" "$comp")" "$node" >>"$KROWS"
 	done
@@ -180,7 +186,7 @@ phase_contention() {
 	res K1_TF_SUMMARY "$KQ_TFSUM"
 	res K1_INJECTED "nodeSelector $nsel · toleration $tol"
 	res K1_NOT_ON_GPU_NODE "$nodes_bad"
-	note "Kueue 경합" "GPU 2개짜리 Job 6개 한 번에 · 허용 순서 $order · 대기(서버 Workload 생성→Admitted) $waits · 전체 소요 $(iso_dt "$first_c" "$last_c")초(서버) · GPU 사용 최대 Kueue $PEAK_CQ/4 · 노드 $PEAK_NODE/4"
+	note "Kueue 경합" "GPU 2개짜리 Job 6개 한 번에 · 허용 회차 $order · 대기(서버 Workload 생성→Admitted) $waits · 전체 소요 $(iso_dt "$first_c" "$last_c")초(서버) · GPU 사용 최대 Kueue $PEAK_CQ/4 · 노드 $PEAK_NODE/4"
 	if [ "$PEAK_CQ" -gt 4 ] || [ "$PEAK_NODE" -gt 4 ] || [ "$nodes_bad" != 0 ]; then
 		fail_note "Kueue 경합" "기대와 다름: GPU 최대 Kueue $PEAK_CQ · 노드 $PEAK_NODE(4 이하 기대) · GPU 노드 밖 $nodes_bad"
 		exit 1
@@ -295,7 +301,9 @@ phase_priority() {
 	done
 	res K3_URGENT_FINISHED_OBS "$([ -n "${FIN[exp-kq-urgent/urgent]:-}" ] && echo "push+$(dt "$t_push3" "${FIN[exp-kq-urgent/urgent]}")초" || echo 관찰 안 됨)"
 	res K3_READMITTED "${readm:-90초 안에 관찰 안 됨}"
-	echo "$(utc) urgent 완료 뒤 다시 들어온 것: ${readm:-90초 안에 관찰 안 됨} · $(cq_gpu)"
+	sleep 2
+	res K3_FINAL_USAGE "$(cq_gpu)"
+	echo "$(utc) urgent 완료 뒤 다시 들어온 것: ${readm:-90초 안에 관찰 안 됨} · 2초 뒤 ClusterQueue $(cq_gpu)"
 }
 
 main() {
