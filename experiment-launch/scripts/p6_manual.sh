@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # P6-8 측정 6: 같은 GPU 실험(scenarios/gpu-finetune)을 두 경로로 번갈아 N회씩 착수해 비교한다.
-#   수동: kubectl 명령 8개(생성 7 = 네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job + 완료 확인 1)
+#   수동: 자원 제출 kubectl 7개(네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job) — 표의 「작업자 명령 8」은 완료 확인 1을 더한 값
+#   완료 확인은 두 경로 모두 같은 자동 조회(wait_job_complete)라 제출 단계로 비교하면 7 ↔ 3
 #   GitOps: 실험 폴더 커밋 뒤 terraform apply → push → ApplicationSet(웹훅 대신 refresh 주석) → Argo CD가 Job 적용
 # 공통 조건: 같은 클러스터 · 같은 이미지(GPU 노드에 이미 있음) · 매니페스트/폴더는 시작 전에 준비 · 완료는 같은 0.5초 조회(wait_job_complete)
 # 시작(t0) = 첫 명령 직전(수동) · terraform apply 직전(GitOps, 측정 1과 같은 기준). 서버 시각은 1초 단위라 ±1초 오차.
@@ -32,7 +33,7 @@ automountServiceAccountToken: false
 Y
 }
 
-wait_gpu_idle() { # 앞 단계(Kueue)의 GPU 파드가 GPU 노드에서 끝날 때까지(최대 180초)
+wait_gpu_idle() { # 앞 단계에서 GPU를 요청한 파드가 GPU 노드에서 끝날 때까지(최대 180초) · 워크플로에서는 Kueue 단계(P6-7) 앞에서 돈다
 	local end=$(($(date +%s) + 180)) n
 	while [ "$(date +%s)" -lt "$end" ]; do
 		n=$("${KC[@]}" get pods -A --field-selector "spec.nodeName=$GPU_NODE" -o json |

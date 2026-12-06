@@ -124,17 +124,17 @@ Kueue 설치(릴리스 manifests.yaml SHA-256 확인 · 큐 구성 적용) 19.7�
 - Argo CD 쪽: Kueue가 막 만든 Job을 suspend해 Application health가 Suspended → 허용 뒤 Progressing → 완료 뒤 Healthy로 바뀌었다. Kueue가 nodeSelector · toleration · suspend를 바꾼 뒤에도 Application은 Synced로 남았다(처음 생성 때 말고는 OutOfSync 이벤트 없음 · 셋 다 매니페스트에 없는 필드)
 
 ### 측정 6 · 같은 실험의 수동 절차 대비(run 47700223208 · 각 5회 번갈아 · `scripts/p6_manual.sh`)
-같은 클러스터 · 같은 GPU 실험(`scenarios/gpu-finetune` · GPU 2개 · 1초×10회) · 같은 이미지(GPU 노드에 이미 있음)로 두 경로를 번갈아 돌렸다. Kueue 설치 전 · GPU 노드가 빈 때. 매니페스트(수동)와 실험 폴더 커밋(GitOps)은 시작 전에 준비하고, 완료는 두 경로 모두 같은 0.5초 조회로 본다.
+같은 클러스터 · 같은 GPU 실험(`scenarios/gpu-finetune` · GPU 2개 · 1초×10회) · 같은 이미지(GPU 노드에 이미 있음)로 두 경로를 번갈아 돌렸다. 워크플로 단계 P6-6b로 Kueue 단계(P6-7) 앞에서 돌았다(측정 6 시작 20:54:31Z · Kueue 단계 시작 20:56:56Z · `p6_manual.log` · `p6_kueue.log`). 시작 전에 GPU를 요청한 파드가 GPU 노드에 없는지 확인한다. 매니페스트(수동)와 실험 폴더 커밋(GitOps)은 시작 전에 준비하고, 완료는 두 경로 모두 같은 0.5초 조회로 본다.
 
-- 수동: kubectl 명령 8개 = 생성 7(네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job) + 완료 확인 1. 스크립트가 명령을 연달아 실행한 값이라 사람이 명령을 치거나 YAML을 고치는 시간은 들어 있지 않다(사람 기준의 하한).
-- GitOps: commit 뒤 `terraform apply` → push → ApplicationSet(웹훅 대신 refresh 주석) → Argo CD가 Job 적용. 작업자 명령 3개(commit · apply · push). 시작 기준은 측정 1과 같은 apply 직전.
+- 수동: 자원 제출 kubectl 7개(네임스페이스 · 할당량 · LimitRange · 서비스 계정 · Role · RoleBinding · Job). 기록 표의 「작업자 명령 8」은 완료 확인 1을 더한 값이고, 완료 확인은 두 경로 모두 같은 자동 조회라 제출 단계로 비교하면 7 ↔ 3이다. 시작(t0)은 첫 kubectl 직전. 스크립트가 명령을 연달아 실행한 값이라 사람이 명령을 치거나 YAML을 고치는 시간은 들어 있지 않다(사람 기준의 하한).
+- GitOps: commit 뒤 `terraform apply` → push → ApplicationSet(웹훅 대신 refresh 주석) → Argo CD가 Job 적용. 제출 단계 3개(commit · apply · push). 시작(t0)은 측정 1과 같은 기준인 커밋 뒤 apply 직전(커밋 시간은 빠짐).
 
-| 경로 | 작업자 명령 | 시작→Job 완료(관찰) 중앙값 · 범위 | 시작→컨테이너 시작(서버 · 1초 단위) |
+| 경로 | 자원 제출 단계 | 시작→Job 완료(관찰) 중앙값 · 범위 | 시작→컨테이너 시작(서버 · 1초 단위) |
 |---|---|---|---|
-| 수동(kubectl 8개 · 스크립트) | 8 | **13.3초** · 12.7~13.9 | 0초(같은 초) · 5회 모두 |
+| 수동(kubectl · 스크립트) | 7 | **13.3초** · 12.7~13.9 | 0초(같은 초) · 5회 모두 |
 | GitOps(Terraform · Argo CD) | 3 | **15.7초** · 15.1~16.2 | 2~3초 |
 
-- 벽시계로는 GitOps 경로가 중앙값 2.4초 느렸다(terraform apply · push · 동기화 몫). 줄어든 것은 작업자 명령 수(8 → 3)와, 실험 정의가 Git 커밋 · Terraform state로 남는다는 점이다. 사람이 직접 치는 수동 절차의 소요 시간은 재지 않았다.
+- 벽시계로는 GitOps 경로가 중앙값 2.4초 느렸다(terraform apply · push · 동기화 몫). 줄어든 것은 제출 단계 수(7 → 3)와, 실험 정의가 Git 커밋 · Terraform state로 남는다는 점이다. 사람이 직접 치는 수동 절차의 소요 시간은 재지 않았다.
 - 같은 실행의 측정 1(gpu-finetune)은 14.7초였다(위 표는 run 47676109755의 15.7초).
 
 ## 한계
@@ -143,7 +143,7 @@ Kueue 설치(릴리스 manifests.yaml SHA-256 확인 · 큐 구성 적용) 19.7�
 - 워크로드는 busybox 대역(실제 학습 · 에이전트 아님) · 이미지는 미리 받아 두어 착수 시간에 이미지 내려받기가 없다
 - terraform apply 시간은 로컬 state · 같은 러너의 kind API 기준이다(원격 backend · 상태 잠금 · 리뷰 · 승인 단계 없음)
 - Git webhook 대신 push 직후 ApplicationSet · Application에 refresh 주석을 단다. 클러스터 안 git 서버는 인증이 없고 emptyDir라 실행마다 비어서 시작한다. Argo CD는 core 설치(UI · API 서버 · SSO 없음)
-- 1회 실행 값이다(같은 측정이 들어간 앞선 실행 2회는 참고로만 적음 · 통계 아님). 관찰 시각은 조회 루프 기준이라 실제 전환보다 늦을 수 있고, 서버 시각은 1초 단위다
+- 측정 1~5는 1회 실행 값이다(같은 측정이 들어간 앞선 실행 2회는 참고로만 적음 · 통계 아님). 측정 6만 후속 실행(run 47700223208)의 각 5회 중앙값이다. 관찰 시각은 조회 루프 기준이라 실제 전환보다 늦을 수 있고, 서버 시각은 1초 단위다
 - NetworkPolicy는 쓰지 않았다 — 실험 간 네트워크 격리는 확인하지 않았다(격리는 네임스페이스 · 할당량 · RBAC까지)
 - 할당량 초과 실험은 Argo CD에서 Synced/Progressing으로 남아 실패로 보이지 않는다. 이 실습은 이벤트로 확인했고, 경보 · 정책 검사(예: 머지 전 할당량 대조)는 넣지 않았다
 - Kueue: ClusterQueue 2개 · Job 10개 규모. 공정 분배(fair sharing) · TAS · MultiKueue · waitForPodsReady는 쓰지 않았다. 경합 대기 시간은 10초짜리 Job 길이로 정해진 값이다. LocalQueue는 Terraform `kubernetes_manifest`라 Kueue CRD가 있어야 plan이 되고, 드리프트 시험(측정 4)은 Kueue 설치 전이라 LocalQueue는 대상이 아니다
