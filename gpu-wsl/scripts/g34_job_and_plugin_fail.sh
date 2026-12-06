@@ -24,7 +24,7 @@ t0=$(date +%s.%N); echo "$(ts) plugin 정지(nodeSelector 불일치로 재생성
 $K -n kube-system wait --for=delete pod -l name=nvidia-device-plugin-ds --timeout=120s >/dev/null 2>&1 || true
 echo "$(ts) plugin 파드 없음 · capacity=$(cap) allocatable=$(alloc)"
 for i in $(seq 1 90); do a=$(alloc); [ "$a" = "0" ] || [ -z "$a" ] && break; sleep 1; done
-echo "$(ts) allocatable='$(alloc)' capacity='$(cap)' (정지 뒤 $(printf '%.1f' "$(echo "$(date +%s.%N) - $t0" | bc)")s)"
+el=$(printf '%.1f' "$(echo "$(date +%s.%N) - $t0" | bc)"); echo "$(ts) allocatable='$(alloc)' capacity='$(cap)' (정지 뒤 ${el}s · 조회 전 계산)"
 job gpu-vectoradd-2; sleep 6
 p2=$($K get pod -l job-name=gpu-vectoradd-2 -o jsonpath='{.items[0].metadata.name}'); u2=$($K get pod $p2 -o jsonpath='{.metadata.uid}')
 echo "$(ts) 새 GPU Job 파드 $p2 uid=$u2 phase=$($K get pod $p2 -o jsonpath='{.status.phase}')"
