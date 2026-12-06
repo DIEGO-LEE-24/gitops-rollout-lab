@@ -31,6 +31,17 @@ v() { local x; x=$(grep -E "^$1=" "$RES" 2>/dev/null | tail -1 | cut -d= -f2-); 
 	echo
 	echo "#### 측정 4 할당량 드리프트"
 	echo "- requests.nvidia.com/gpu $(v D_QUOTA) · plan 종료코드 $(v D_PLAN_CODES) · 차이 $(v D_DIFF) · 드리프트 시각 $(v D_TIME)"
+	echo
+	echo "#### 측정 5 Kueue GPU 경합(Kueue $(v K_VERSION) · 가짜 GPU 4)"
+	if [ -s "$REC/kueue_contention.tsv" ]; then
+		awk -F'	' '{ line="|"; for (i=1;i<=NF;i++) line=line " " $i " |"; print line;
+			if (NR==1) { sep="|"; for (i=1;i<=NF;i++) sep=sep "---|"; print sep } }' "$REC/kueue_contention.tsv"
+	fi
+	echo "- 경합: 허용 순서 $(v K1_ORDER) · 전체 소요 $(v K1_MAKESPAN_SRV_S)초(서버) · push→마지막 완료 $(v K1_MAKESPAN_OBS_S)초(관찰) · GPU 사용 최대 Kueue $(v K1_PEAK_CQ)($(v K1_PEAK_CQ_DETAIL)) · 노드 $(v K1_PEAK_NODE)"
+	echo "- Kueue가 붙인 배치 조건: $(v K1_INJECTED)"
+	echo "- 빌리기: $(v K2_BORROW_USAGE) · $(v K2_BORROW_ADMIT_OBS)"
+	echo "- 되찾기: 선점 $(v K2_RECLAIM_VICTIM) · Preempted $(v K2_RECLAIM_PREEMPTED) · $(v K2_RECLAIM_SRV) · $(v K2_RECLAIM_OBS) · 뒤 $(v K2_RECLAIM_USAGE)"
+	echo "- 우선순위: 선점 $(v K3_VICTIM) · Preempted $(v K3_PREEMPTED) · $(v K3_SRV) · $(v K3_OBS) · 뒤 $(v K3_USAGE) · urgent 완료 $(v K3_URGENT_FINISHED_OBS) · 다시 들어온 것 $(v K3_READMITTED)"
 } >"$REC/summary.md"
 cat "$REC/summary.md" >>"${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 exit 0

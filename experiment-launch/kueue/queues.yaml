@@ -1,0 +1,72 @@
+# P6 Kueue 구성(클러스터 단위 · p6_kueue.sh가 kubectl로 적용). 네임스페이스 단위 LocalQueue는 Terraform 모듈 몫.
+# GPU는 가짜 확장 자원 nvidia.com/gpu(GPU 노드 status에 써 넣은 4개)다. device plugin · 실제 GPU 없음.
+#  - ResourceFlavor fake-gpu: 이 할당량으로 들어간 파드에 GPU 노드 nodeSelector · toleration을 Kueue가 붙인다
+#    (Job 매니페스트에는 nodeSelector · toleration이 없다)
+#  - ClusterQueue team-a · team-b: 같은 cohort gpu-pool · 각각 GPU 명목 할당량 2 → 남는 쪽 것을 빌려 최대 4
+#    · reclaimWithinCohort: Any — 빌려준 쪽이 제 몫을 다시 쓰려 하면 빌린 워크로드를 선점해 되찾는다
+#    · withinClusterQueue: LowerPriority — 같은 큐 안에서는 우선순위가 높은 워크로드가 낮은 것을 선점한다
+#  - WorkloadPriorityClass urgent(1000): 라벨 kueue.x-k8s.io/priority-class: urgent를 단 Job(없으면 0)
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: fake-gpu
+spec:
+  nodeLabels:
+    nvidia.com/gpu.present: "true"
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: team-a
+spec:
+  cohortName: gpu-pool
+  namespaceSelector: {}
+  queueingStrategy: BestEffortFIFO
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+      flavors:
+        - name: fake-gpu
+          resources:
+            - name: cpu
+              nominalQuota: 2
+            - name: memory
+              nominalQuota: 1Gi
+            - name: nvidia.com/gpu
+              nominalQuota: 2
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: team-b
+spec:
+  cohortName: gpu-pool
+  namespaceSelector: {}
+  queueingStrategy: BestEffortFIFO
+  preemption:
+    reclaimWithinCohort: Any
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+      flavors:
+        - name: fake-gpu
+          resources:
+            - name: cpu
+              nominalQuota: 2
+            - name: memory
+              nominalQuota: 1Gi
+            - name: nvidia.com/gpu
+              nominalQuota: 2
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: WorkloadPriorityClass
+metadata:
+  name: urgent
+value: 1000
+description: "급한 실험(선점 시험용)"

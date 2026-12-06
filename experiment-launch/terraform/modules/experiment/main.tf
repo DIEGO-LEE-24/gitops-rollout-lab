@@ -100,3 +100,22 @@ resource "kubernetes_role_binding_v1" "runner" {
     namespace = kubernetes_namespace_v1.this.metadata[0].name
   }
 }
+
+# Kueue LocalQueue(선택) — 어느 팀 ClusterQueue의 GPU 할당량을 쓸지는 실험 명세의 queue 값으로 정한다.
+# Job은 라벨 kueue.x-k8s.io/queue-name: gpu로 이 큐에 들어간다. CRD(kueue.x-k8s.io/v1beta2)가 설치된 뒤에만 쓴다(queue가 빈 실험은 0개).
+resource "kubernetes_manifest" "local_queue" {
+  count = var.queue == "" ? 0 : 1
+  manifest = {
+    apiVersion = "kueue.x-k8s.io/v1beta2"
+    kind       = "LocalQueue"
+    metadata = {
+      name      = "gpu"
+      namespace = local.namespace
+      labels    = local.labels
+    }
+    spec = {
+      clusterQueue = var.queue
+    }
+  }
+  depends_on = [kubernetes_namespace_v1.this]
+}

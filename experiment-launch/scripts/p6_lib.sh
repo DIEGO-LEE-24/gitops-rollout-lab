@@ -86,11 +86,8 @@ tf_apply() {
 }
 # tf_plan 이름 → plan -detailed-exitcode 종료코드를 찍는다(0 차이 없음 · 2 차이 있음 · 1 오류). 전문은 $REC/tf_<이름>.plan.txt
 tf_plan() {
-	local rc
-	set +e
-	(cd "$TF" && terraform plan -input=false -no-color -detailed-exitcode -var "experiments_dir=$WORK/experiments") >"$REC/tf_$1.plan.txt" 2>&1
-	rc=$?
-	set -e
+	local rc=0
+	(cd "$TF" && terraform plan -input=false -no-color -detailed-exitcode -var "experiments_dir=$WORK/experiments") >"$REC/tf_$1.plan.txt" 2>&1 || rc=$?
 	echo "$rc"
 }
 

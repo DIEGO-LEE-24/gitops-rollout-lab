@@ -41,3 +41,9 @@ variable "pods" {
   type        = number
   default     = 4
 }
+
+variable "queue" {
+  description = "Kueue ClusterQueue 이름(비우면 LocalQueue를 만들지 않음). 이 네임스페이스의 LocalQueue gpu가 이 ClusterQueue로 연결된다"
+  type        = string
+  default     = ""
+}
