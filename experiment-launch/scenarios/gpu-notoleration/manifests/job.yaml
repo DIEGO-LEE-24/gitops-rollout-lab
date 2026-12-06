@@ -1,0 +1,26 @@
+# GPU 1개 요청 · toleration 없음 · nodeSelector 없음.
+# GPU 자원이 있는 노드는 taint가 막고, taint 없는 노드에는 nvidia.com/gpu가 없다 → Pending이어야 한다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train
+  labels:
+    lab/type: training
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        lab/type: training
+        lab/gpu: "true"
+    spec:
+      restartPolicy: Never
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      containers:
+        - name: train
+          image: busybox:1.37.0
+          command: ["sh", "-c", "echo should-not-run"]
+          resources:
+            requests: { cpu: 100m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 64Mi, nvidia.com/gpu: "1" }

@@ -1,0 +1,18 @@
+# P6 AppProject "experiments".
+# Argo CD가 손댈 수 있는 범위: 클러스터 안 git 서버 experiments.git → exp-* 네임스페이스의 Job · Deployment뿐.
+# 네임스페이스 · ResourceQuota · LimitRange · ServiceAccount · Role · RoleBinding은 Terraform 몫이라 허용 목록에 없다.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: experiments
+  namespace: argocd
+spec:
+  sourceRepos:
+    - git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "exp-*"
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - { group: batch, kind: Job }
+    - { group: apps, kind: Deployment }

@@ -1,0 +1,6 @@
+# 가드레일 시험: 할당량 GPU 4인 네임스페이스에서 GPU 5개를 요청한다 → ResourceQuota가 파드 생성을 거부해야 한다.
+type: training
+gpu: 4
+cpu: "1"
+memory: 512Mi
+pods: 4

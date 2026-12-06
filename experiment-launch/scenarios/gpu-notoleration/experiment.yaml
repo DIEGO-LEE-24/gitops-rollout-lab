@@ -1,0 +1,6 @@
+# 가드레일 시험: GPU 1개를 요청하지만 GPU 노드 taint를 허용하지 않는 Job → 어느 노드에도 놓이지 않아야 한다.
+type: training
+gpu: 4
+cpu: "1"
+memory: 512Mi
+pods: 4

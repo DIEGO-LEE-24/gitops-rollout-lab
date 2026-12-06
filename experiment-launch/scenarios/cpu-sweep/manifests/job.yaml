@@ -1,0 +1,30 @@
+# CPU 병렬 Job — 3개 파드가 동시에 돈다(완료 3 · 병렬 3). GPU 노드 taint를 허용하지 않는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sweep
+  labels:
+    lab/type: training
+spec:
+  backoffLimit: 0
+  completions: 3
+  parallelism: 3
+  completionMode: Indexed
+  template:
+    metadata:
+      labels:
+        lab/type: training
+        lab/gpu: "false"
+    spec:
+      restartPolicy: Never
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      containers:
+        - name: sweep
+          image: busybox:1.37.0
+          command: ["sh", "-c"]
+          args:
+            - for e in 1 2 3 4 5; do echo "trial $JOB_COMPLETION_INDEX epoch $e/5"; sleep 1; done; echo done
+          resources:
+            requests: { cpu: 100m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 64Mi }

@@ -1,0 +1,28 @@
+# CPU 「학습」 Job — 실제 학습이 아니라 1초씩 5회 기록하는 짧은 작업(착수 경로를 재려는 대역).
+# GPU 노드 taint를 허용하지 않으므로 GPU 노드에는 놓이지 않는다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train
+  labels:
+    lab/type: training
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        lab/type: training
+        lab/gpu: "false"
+    spec:
+      restartPolicy: Never
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      containers:
+        - name: train
+          image: busybox:1.37.0
+          command: ["sh", "-c"]
+          args:
+            - for e in 1 2 3 4 5; do echo "epoch $e/5 cpu"; sleep 1; done; echo done
+          resources:
+            requests: { cpu: 100m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 64Mi }

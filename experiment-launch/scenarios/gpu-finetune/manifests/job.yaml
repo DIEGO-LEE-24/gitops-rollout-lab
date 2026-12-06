@@ -1,0 +1,39 @@
+# GPU 「학습」 Job — nvidia.com/gpu 2개 요청 + GPU 노드 nodeSelector · toleration.
+# GPU 노드의 nvidia.com/gpu는 노드 status에 써 넣은 가짜 확장 자원이다(device plugin · 실제 장치 없음).
+# 스케줄러 · ResourceQuota 계산만 진짜이고, 컨테이너 안에는 GPU가 보이지 않는다. 1초씩 10회 기록하고 끝난다.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train
+  labels:
+    lab/type: training
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        lab/type: training
+        lab/gpu: "true"
+    spec:
+      restartPolicy: Never
+      serviceAccountName: runner
+      automountServiceAccountToken: false
+      nodeSelector:
+        nvidia.com/gpu.present: "true"
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: train
+          image: busybox:1.37.0
+          command: ["sh", "-c"]
+          args:
+            - echo "node $NODE_NAME · nvidia.com/gpu 2 요청(가짜 확장 자원 · 장치 없음)"; for e in 1 2 3 4 5 6 7 8 9 10; do echo "epoch $e/10"; sleep 1; done; echo done
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef: { fieldPath: spec.nodeName }
+          resources:
+            requests: { cpu: 100m, memory: 32Mi }
+            limits: { cpu: 500m, memory: 64Mi, nvidia.com/gpu: "2" }

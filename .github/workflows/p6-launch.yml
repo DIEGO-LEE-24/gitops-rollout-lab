@@ -1,0 +1,145 @@
+# P6: Terraform · GitOps로 실험 착수 자동화 — GitHub Actions 일회용 러너에서 끝까지 돌린다.
+# 하는 일: kind(control-plane 1 + worker 2 · worker2 = 「GPU 노드」: 라벨 · taint · 가짜 확장 자원 nvidia.com/gpu 4)
+#          → 클러스터 안 git 서버 + Argo CD core(ApplicationSet) → experiments/<이름>/experiment.yaml 하나로
+#            Terraform(네임스페이스 · 할당량 · LimitRange · 권한)과 ApplicationSet(Application · Job/Deployment)을 함께 움직임
+#          → 측정 1 새 실험 착수 시간 · 측정 2 에이전트 30개 한 번에 · 측정 3 가드레일 · 측정 4 할당량 드리프트
+#          → notice 주석 · 작업 요약 칸 · 기록 가지(ci-records/p6-<실행 번호>-<시도>) → 클러스터 삭제.
+# 실제 GPU · NVIDIA device plugin은 없다. 비밀값 없음. 쓰기 권한은 기록 가지 push용(이 저장소 안만).
+# actions는 다른 워크플로와 같은 커밋 SHA(v7)로 고정. 도구는 체크섬 확인 뒤 설치.
+name: p6-experiment-launch
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - lab/p6-experiment-launch
+      - main
+    paths:
+      - "experiment-launch/**"
+      - "!experiment-launch/README.md"
+      - "gitops/cluster/gitsrv.yaml"
+      - ".github/workflows/p6-launch.yml"
+
+permissions:
+  contents: write   # 기록 가지 push용(이 저장소 안만)
+
+concurrency:
+  group: p6-launch-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KIND_VERSION: v0.33.0
+  KUBECTL_VERSION: v1.37.0
+  TERRAFORM_VERSION: 1.17.3
+  AGENT_COUNT: "30"
+
+jobs:
+  p6:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: 러너 사양
+        run: |
+          nproc; free -m | head -2; docker --version
+          echo "커밋 ${GITHUB_SHA::7} · 실행 ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+      - name: 도구 설치(kind · kubectl · terraform · 체크섬 확인)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLo kind "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64"
+          curl -fsSLo kind.sha256sum "https://github.com/kubernetes-sigs/kind/releases/download/${KIND_VERSION}/kind-linux-amd64.sha256sum"
+          echo "$(cut -d' ' -f1 kind.sha256sum)  kind" | sha256sum -c -
+          curl -fsSLo kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+          curl -fsSLo kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          curl -fsSLo tf.zip "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
+          curl -fsSLo tf.sums "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_SHA256SUMS"
+          echo "$(grep "_linux_amd64.zip" tf.sums | cut -d' ' -f1)  tf.zip" | sha256sum -c -
+          unzip -q tf.zip terraform
+          install -m 0755 kind kubectl terraform "$HOME/bin/"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          # 노드 3개 kind에서 파일 감시 한도 부족을 피한다(kind 알려진 문제 안내의 값)
+          sudo sysctl -w fs.inotify.max_user_watches=524288 fs.inotify.max_user_instances=512
+
+      - name: 정적 점검(셸 문법 · terraform fmt · validate · 실험 명세)
+        id: static
+        run: |
+          set -euo pipefail
+          for f in experiment-launch/scripts/*.sh; do bash -n "$f"; done
+          cd experiment-launch/terraform
+          terraform fmt -check -recursive -diff
+          terraform init -backend=false -input=false -no-color >/dev/null
+          terraform validate -no-color
+          cd ..
+          for f in experiments/*/experiment.yaml scenarios/*/experiment.yaml templates/agent/experiment.yaml; do
+            grep -qE '^type: (training|agent)$' "$f" || { echo "type 없음: $f"; exit 1; }
+            [ -d "$(dirname "$f")/manifests" ] || { echo "manifests/ 없음: $f"; exit 1; }
+          done
+
+      - name: P6-1 kind 클러스터 · GPU 노드 꾸미기 · git 서버
+        id: cluster
+        run: bash experiment-launch/scripts/p6_cluster.sh
+
+      - name: P6-2 Argo CD core + ApplicationSet · 초기 실험(cpu-baseline)
+        id: bootstrap
+        run: bash experiment-launch/scripts/p6_bootstrap.sh
+
+      - name: P6-3 측정 1 새 실험 착수(gpu-finetune · cpu-sweep)
+        id: launch
+        run: bash experiment-launch/scripts/p6_launch.sh
+
+      - name: P6-4 측정 3 가드레일(GPU 할당량 초과 · toleration 없음)
+        id: guard
+        run: bash experiment-launch/scripts/p6_guard_gpu.sh
+
+      - name: P6-5 측정 2 에이전트 30개 한 번에 + 배치 확인
+        id: scale
+        timeout-minutes: 12
+        run: bash experiment-launch/scripts/p6_scale.sh
+
+      - name: P6-6 측정 3 폴더 삭제 · 측정 4 할당량 드리프트
+        id: cleanup
+        run: bash experiment-launch/scripts/p6_cleanup.sh
+
+      - name: 요약(작업 요약 칸)
+        if: always()
+        run: bash experiment-launch/scripts/p6_summary.sh
+
+      - name: 진단 묶음(항상 · 실패면 주석도)
+        if: always()
+        run: bash experiment-launch/scripts/p6_diag.sh "${{ job.status }}"
+
+      - name: 기록 올리기(아티팩트)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: p6-launch-records-${{ github.run_id }}
+          path: 기록/p6/
+          retention-days: 30
+
+      - name: 기록 가지에 커밋(ci-records/p6-<실행 번호>-<시도>)
+        if: always()
+        run: |
+          set -euo pipefail
+          br="ci-records/p6-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p 기록/p6
+          {
+            echo "run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} ref=${GITHUB_REF_NAME} job=${{ job.status }} 기록시각=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "static=${{ steps.static.outcome }} cluster=${{ steps.cluster.outcome }} bootstrap=${{ steps.bootstrap.outcome }} launch=${{ steps.launch.outcome }} guard=${{ steps.guard.outcome }} scale=${{ steps.scale.outcome }} cleanup=${{ steps.cleanup.outcome }}"
+          } > 기록/p6/steps.txt
+          cat 기록/p6/steps.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$br"
+          git add -f 기록/p6/
+          if git diff --cached --quiet; then echo "새 기록 없음"; exit 0; fi
+          git commit -q -m "CI 기록 p6 ${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} (커밋 ${GITHUB_SHA::7} · ${{ job.status }})"
+          git push -q origin "$br"
+          echo "올린 가지: $br"
+
+      - name: 클러스터 삭제
+        if: always()
+        run: kind delete cluster --name p6-launch || true
