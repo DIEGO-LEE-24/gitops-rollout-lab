@@ -42,6 +42,13 @@ v() { local x; x=$(grep -E "^$1=" "$RES" 2>/dev/null | tail -1 | cut -d= -f2-); 
 	echo "- 빌리기: $(v K2_BORROW_USAGE) · $(v K2_BORROW_ADMIT_OBS)"
 	echo "- 되찾기: 선점 $(v K2_RECLAIM_VICTIM) · Preempted $(v K2_RECLAIM_PREEMPTED) · $(v K2_RECLAIM_SRV) · $(v K2_RECLAIM_OBS) · 뒤 $(v K2_RECLAIM_USAGE)"
 	echo "- 우선순위: 선점 $(v K3_VICTIM) · Preempted $(v K3_PREEMPTED) · $(v K3_SRV) · $(v K3_OBS) · 뒤 $(v K3_USAGE) · urgent 완료 $(v K3_URGENT_FINISHED_OBS) · 다시 들어온 것 $(v K3_READMITTED) · 그 2초 뒤 $(v K3_FINAL_USAGE)"
+	echo
+	echo "#### 측정 6 수동 절차(kubectl 8개) 대비 GitOps · 각 $(v M6_RUNS)회 번갈아"
+	if [ -s "$REC/manual_vs_gitops.tsv" ]; then
+		awk -F'\t' '{ line="|"; for (i=1;i<=NF;i++) line=line " " $i " |"; print line;
+			if (NR==1) { sep="|"; for (i=1;i<=NF;i++) sep=sep "---|"; print sep } }' "$REC/manual_vs_gitops.tsv"
+	fi
+	echo "- 중앙값(범위): 시작→Job 완료(관찰) 수동 $(v M6_MAN_TOTAL) · GitOps $(v M6_GIT_TOTAL) · 시작→컨테이너 시작(서버) 수동 $(v M6_MAN_START) · GitOps $(v M6_GIT_START) · 시작→Job 생성(서버) 수동 $(v M6_MAN_CREATED) · GitOps $(v M6_GIT_CREATED)"
 } >"$REC/summary.md"
 cat "$REC/summary.md" >>"${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 exit 0

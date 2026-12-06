@@ -4,6 +4,7 @@
 #            Terraform(네임스페이스 · 할당량 · LimitRange · 권한)과 ApplicationSet(Application · Job/Deployment)을 함께 움직임
 #          → 측정 1 새 실험 착수 시간 · 측정 2 에이전트 30개 한 번에 · 측정 3 가드레일 · 측정 4 할당량 드리프트
 #          → 측정 5 Kueue GPU 경합(Job 6개 대기열 · 팀 간 빌리기 · 되찾기 · 우선순위 선점)
+#          → 측정 6 같은 GPU 실험을 수동 절차(kubectl 8개)와 GitOps 경로로 각 5회 번갈아 착수
 #          → notice 주석 · 작업 요약 칸 · 기록 가지(ci-records/p6-<실행 번호>-<시도>) → 클러스터 삭제.
 # 실제 GPU · NVIDIA device plugin은 없다. 비밀값 없음. 쓰기 권한은 기록 가지 push용(이 저장소 안만).
 # actions는 다른 워크플로와 같은 커밋 SHA(v7)로 고정. 도구는 체크섬 확인 뒤 설치.
@@ -113,6 +114,11 @@ jobs:
         timeout-minutes: 15
         run: bash experiment-launch/scripts/p6_kueue.sh
 
+      - name: P6-8 측정 6 수동 절차(kubectl 8개) 대비 GitOps 착수 · 각 5회 번갈아
+        id: manual
+        timeout-minutes: 12
+        run: bash experiment-launch/scripts/p6_manual.sh
+
       - name: 요약(작업 요약 칸)
         if: always()
         run: bash experiment-launch/scripts/p6_summary.sh
@@ -137,7 +143,7 @@ jobs:
           mkdir -p 기록/p6
           {
             echo "run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} ref=${GITHUB_REF_NAME} job=${{ job.status }} 기록시각=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "static=${{ steps.static.outcome }} cluster=${{ steps.cluster.outcome }} bootstrap=${{ steps.bootstrap.outcome }} launch=${{ steps.launch.outcome }} guard=${{ steps.guard.outcome }} scale=${{ steps.scale.outcome }} cleanup=${{ steps.cleanup.outcome }} kueue=${{ steps.kueue.outcome }}"
+            echo "static=${{ steps.static.outcome }} cluster=${{ steps.cluster.outcome }} bootstrap=${{ steps.bootstrap.outcome }} launch=${{ steps.launch.outcome }} guard=${{ steps.guard.outcome }} scale=${{ steps.scale.outcome }} cleanup=${{ steps.cleanup.outcome }} kueue=${{ steps.kueue.outcome }} manual=${{ steps.manual.outcome }}"
           } > 기록/p6/steps.txt
           cat 기록/p6/steps.txt
           git config user.name "github-actions[bot]"
