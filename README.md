@@ -17,9 +17,9 @@
 ## 역할 구분
 | 부분 | 작성 |
 |---|---|
-| `rolloutjudge/judge.go` · `decode.go` · `gitops/terraform/main.tf` · Application의 `syncPolicy` | Claude Code 구현 · 사용자 검토 예정(12-04 사용자 결정 「핵심 코드는 Claude가 짜고 사용자가 검토」 · 처음에는 사용자 몫으로 비워 둔 칸) |
+| `rolloutjudge/judge.go` · `decode.go` · `gitops/terraform/main.tf` · Application의 `syncPolicy` | Claude Code 구현 · 사용자 검토 예정(처음에는 사용자 몫으로 비워 두었다가 12-04에 Claude Code 구현 · 사용자 검토로 바꿈) |
 | CLI 입출력 · 자료형 · 시험 · 시험 자료 · kind/git 서버/앱 매니페스트 · 스크립트 · 채점 | Claude Code로 준비 |
-| `artifactcheck/` 전체(코드 · 시험 76개 · 예제) | Claude Code 구현 · 사용자 검토 예정(12-04 diego-01 요청 · GPT 상담 3순위 · 커밋 f435852) |
+| `artifactcheck/` 전체(코드 · 시험 76개 · 예제) | Claude Code 구현 · 사용자 검토 예정(커밋 f435852) |
 
 ## 상태
 - 2026-12-04 22:50 비운 상태에서 시험 32개 중 빨강 27 · 초록 5(기록/채점_20261204_225032.md) → 구현 뒤 32/32 초록(시험은 고치지 않음). B 실행 결과는 기록/ 참고.
