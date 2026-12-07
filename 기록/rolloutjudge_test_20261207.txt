@@ -1,0 +1,83 @@
+# rolloutjudge 시험 전체 실행 (로컬 · go test -count=1 -v ./...)
+# 시각(KST): 2026-12-07 18:24:13
+# 커밋: 63c80ea · go version go1.27.4 windows/amd64
+# 12-04 기준 32개(판정 13 · 해석 8 · 명령행 11) + 12-06 일시 정지 판정 2개(testdata 14 · 15) = 34개
+
+=== RUN   TestCLIUnknownFlag
+--- PASS: TestCLIUnknownFlag (0.00s)
+=== RUN   TestCLIExtraArgs
+--- PASS: TestCLIExtraArgs (0.00s)
+=== RUN   TestCLIHelp
+--- PASS: TestCLIHelp (0.00s)
+=== RUN   TestCLIMissingFile
+--- PASS: TestCLIMissingFile (0.00s)
+=== RUN   TestCLIUTF16
+--- PASS: TestCLIUTF16 (0.00s)
+=== RUN   TestCLIExitCodes
+=== RUN   TestCLIExitCodes/파일_·_준비_완료
+=== RUN   TestCLIExitCodes/파일_·_진행_중
+=== RUN   TestCLIExitCodes/파일_·_실패
+=== RUN   TestCLIExitCodes/표준입력_·_복구_완료
+--- PASS: TestCLIExitCodes (0.00s)
+    --- PASS: TestCLIExitCodes/파일_·_준비_완료 (0.00s)
+    --- PASS: TestCLIExitCodes/파일_·_진행_중 (0.00s)
+    --- PASS: TestCLIExitCodes/파일_·_실패 (0.00s)
+    --- PASS: TestCLIExitCodes/표준입력_·_복구_완료 (0.00s)
+=== RUN   TestCLIBadInputMessage
+--- PASS: TestCLIBadInputMessage (0.00s)
+=== RUN   TestCLIUTF8BOM
+--- PASS: TestCLIUTF8BOM (0.00s)
+=== RUN   TestDecodeValid
+--- PASS: TestDecodeValid (0.00s)
+=== RUN   TestDecodeErrors
+=== RUN   TestDecodeErrors/빈_입력
+=== RUN   TestDecodeErrors/공백뿐
+=== RUN   TestDecodeErrors/JSON이_아닌_kubectl_출력
+=== RUN   TestDecodeErrors/중간에_잘린_JSON
+=== RUN   TestDecodeErrors/이름_없이_받은_목록
+=== RUN   TestDecodeErrors/Service
+=== RUN   TestDecodeErrors/kind_없는_빈_객체
+--- PASS: TestDecodeErrors (0.00s)
+    --- PASS: TestDecodeErrors/빈_입력 (0.00s)
+    --- PASS: TestDecodeErrors/공백뿐 (0.00s)
+    --- PASS: TestDecodeErrors/JSON이_아닌_kubectl_출력 (0.00s)
+    --- PASS: TestDecodeErrors/중간에_잘린_JSON (0.00s)
+    --- PASS: TestDecodeErrors/이름_없이_받은_목록 (0.00s)
+    --- PASS: TestDecodeErrors/Service (0.00s)
+    --- PASS: TestDecodeErrors/kind_없는_빈_객체 (0.00s)
+=== RUN   TestJudge
+=== RUN   TestJudge/01_ready.json
+=== RUN   TestJudge/02_spec_not_observed.json
+=== RUN   TestJudge/03_old_pods_remaining.json
+=== RUN   TestJudge/04_new_rs_partial.json
+=== RUN   TestJudge/05_updated_not_available.json
+=== RUN   TestJudge/06_deadline_exceeded.json
+=== RUN   TestJudge/07_deadline_stale_generation.json
+=== RUN   TestJudge/08_scaled_to_zero.json
+=== RUN   TestJudge/09_replicas_omitted.json
+=== RUN   TestJudge/10_replicas_omitted_not_ready.json
+=== RUN   TestJudge/11_selfheal_restoring.json
+=== RUN   TestJudge/12_selfheal_restored.json
+=== RUN   TestJudge/13_just_created_no_status.json
+=== RUN   TestJudge/14_paused_new_spec.json
+=== RUN   TestJudge/15_paused_complete.json
+--- PASS: TestJudge (0.00s)
+    --- PASS: TestJudge/01_ready.json (0.00s)
+    --- PASS: TestJudge/02_spec_not_observed.json (0.00s)
+    --- PASS: TestJudge/03_old_pods_remaining.json (0.00s)
+    --- PASS: TestJudge/04_new_rs_partial.json (0.00s)
+    --- PASS: TestJudge/05_updated_not_available.json (0.00s)
+    --- PASS: TestJudge/06_deadline_exceeded.json (0.00s)
+    --- PASS: TestJudge/07_deadline_stale_generation.json (0.00s)
+    --- PASS: TestJudge/08_scaled_to_zero.json (0.00s)
+    --- PASS: TestJudge/09_replicas_omitted.json (0.00s)
+    --- PASS: TestJudge/10_replicas_omitted_not_ready.json (0.00s)
+    --- PASS: TestJudge/11_selfheal_restoring.json (0.00s)
+    --- PASS: TestJudge/12_selfheal_restored.json (0.00s)
+    --- PASS: TestJudge/13_just_created_no_status.json (0.00s)
+    --- PASS: TestJudge/14_paused_new_spec.json (0.00s)
+    --- PASS: TestJudge/15_paused_complete.json (0.00s)
+PASS
+ok  	rolloutjudge	0.514s
+
+# 요약: 시험(가장 작은 단위) 34개 · 실패 0 · 판정 15 · 해석 8 · 명령행 11
