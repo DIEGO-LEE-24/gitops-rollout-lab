@@ -1,0 +1,2 @@
+NAME                                       READY   STATUS    RESTARTS   AGE    IP            NODE               NOMINATED NODE   READINESS GATES
+kueue-controller-manager-5d56c9cd5-p74pd   1/1     Running   0          112s   10.244.2.41   p6-launch-worker   <none>           <none>

@@ -1,0 +1,79 @@
+시각 2026-12-07T07:15:06Z · Kueue v0.20.9 · GPU 경합(가짜 확장 자원 nvidia.com/gpu 4)
+/home/runner/work/_temp/kueue-v0.20.9-manifests.yaml: OK
+Waiting for deployment "kueue-controller-manager" rollout to finish: 0 of 1 updated replicas are available...
+deployment "kueue-controller-manager" successfully rolled out
+apiservice.apiregistration.k8s.io/v1beta2.visibility.kueue.x-k8s.io condition met
+resourceflavor.kueue.x-k8s.io/fake-gpu created
+clusterqueue.kueue.x-k8s.io/team-a created
+clusterqueue.kueue.x-k8s.io/team-b created
+workloadpriorityclass.kueue.x-k8s.io/urgent created
+clusterqueue.kueue.x-k8s.io/team-a condition met
+clusterqueue.kueue.x-k8s.io/team-b condition met
+NAME                                     AGE
+resourceflavor.kueue.x-k8s.io/fake-gpu   0s
+
+NAME                                 COHORT     STRATEGY         PENDING WORKLOADS   ADMITTED WORKLOADS   ACTIVE   REASON
+clusterqueue.kueue.x-k8s.io/team-a   gpu-pool   BestEffortFIFO   0                   0                    True     Ready
+clusterqueue.kueue.x-k8s.io/team-b   gpu-pool   BestEffortFIFO   0                   0                    True     Ready
+
+NAME                                          VALUE
+workloadpriorityclass.kueue.x-k8s.io/urgent   1000
+NAME                                       READY   STATUS    RESTARTS   AGE   IP            NODE               NOMINATED NODE   READINESS GATES
+kueue-controller-manager-5d56c9cd5-p74pd   1/1     Running   0          16s   10.244.2.41   p6-launch-worker   <none>           <none>
+::notice title=P6 Kueue 설치::Kueue v0.20.9(릴리스 manifests.yaml · SHA-256 확인) 18.6초 · ResourceFlavor fake-gpu · ClusterQueue team-a/team-b(cohort gpu-pool · GPU 명목 2씩) · WorkloadPriorityClass urgent(1000)
+07:15:25.587Z Kueue 경합: GPU 2개짜리 Job 6개(team-a 3 · team-b 3) · terraform apply 4.4초(Apply complete! Resources: 14 added, 0 changed, 0 destroyed.) · push → f305181 07:15:30.628Z
+07:15:32.326Z Admitted exp-kq-team-a/a3 (team-a · 1번째)
+07:15:32.326Z Admitted exp-kq-team-b/b1 (team-b · 1번째)
+07:15:44.936Z Finished exp-kq-team-a/a3
+07:15:44.936Z Finished exp-kq-team-b/b1
+07:15:45.961Z Admitted exp-kq-team-a/a2 (team-a · 1번째)
+07:15:45.961Z Admitted exp-kq-team-b/b3 (team-b · 1번째)
+07:15:58.864Z Finished exp-kq-team-a/a2
+07:15:58.864Z Finished exp-kq-team-b/b3
+07:15:59.879Z Admitted exp-kq-team-a/a1 (team-a · 1번째)
+07:15:59.879Z Admitted exp-kq-team-b/b2 (team-b · 1번째)
+07:16:13.020Z Finished exp-kq-team-a/a1
+07:16:13.020Z Finished exp-kq-team-b/b2
+허용 회차(관찰)  Job  ClusterQueue  Workload 생성(서버)   Admitted(서버)        대기(서버 · 초)  push→Admitted(관찰 · 초)  Job 시작(서버)        Job 완료(서버)        실행(서버 · 초)  노드
+1                a3   team-a        2026-12-07T07:15:31Z  2026-12-07T07:15:31Z  0                1.7                       2026-12-07T07:15:31Z  2026-12-07T07:15:44Z  13               p6-launch-worker2
+1                b1   team-b        2026-12-07T07:15:31Z  2026-12-07T07:15:31Z  0                1.7                       2026-12-07T07:15:31Z  2026-12-07T07:15:44Z  13               p6-launch-worker2
+2                a2   team-a        2026-12-07T07:15:31Z  2026-12-07T07:15:45Z  14               15.3                      2026-12-07T07:15:45Z  2026-12-07T07:15:58Z  13               p6-launch-worker2
+2                b3   team-b        2026-12-07T07:15:31Z  2026-12-07T07:15:45Z  14               15.3                      2026-12-07T07:15:45Z  2026-12-07T07:15:58Z  13               p6-launch-worker2
+3                a1   team-a        2026-12-07T07:15:31Z  2026-12-07T07:15:59Z  28               29.3                      2026-12-07T07:15:59Z  2026-12-07T07:16:12Z  13               p6-launch-worker2
+3                b2   team-b        2026-12-07T07:15:31Z  2026-12-07T07:15:59Z  28               29.3                      2026-12-07T07:15:59Z  2026-12-07T07:16:12Z  13               p6-launch-worker2
+전체 소요(서버: 첫 Job 생성 2026-12-07T07:15:31Z → 마지막 완료 2026-12-07T07:16:12Z) 41초 · push→마지막 Finished(관찰) 42.4초
+GPU 사용 최대: Kueue ClusterQueue 합계 4/4 (team-a=2(빌림 0) team-b=2(빌림 0) 합계=4) · GPU 노드 Running 파드 합계 4/4
+Kueue가 붙인 nodeSelector {"nvidia.com/gpu.present":"true"} · toleration [{"effect":"NoSchedule","key":"nvidia.com/gpu","operator":"Exists"}]
+::notice title=P6 Kueue 경합::GPU 2개짜리 Job 6개 한 번에 · 허용 회차 a3+b1 → a2+b3 → a1+b2 · 대기(서버 Workload 생성→Admitted) a3=0s · b1=0s · a2=14s · b3=14s · a1=28s · b2=28s · 전체 소요 41초(서버) · GPU 사용 최대 Kueue 4/4 · 노드 4/4
+07:16:14.724Z Kueue 빌리기: team-b가 빈 동안 team-a 긴 Job 2개 · terraform apply 4.3초(Apply complete! Resources: 7 added, 0 changed, 0 destroyed.) · push → 1371496 07:16:19.644Z
+07:16:21.180Z Admitted exp-kq-borrow/long-1 (team-a · 1번째)
+07:16:21.180Z Admitted exp-kq-borrow/long-2 (team-a · 1번째)
+2026-12-07T07:16:22Z 빌리기 상태: team-a=4(빌림 2) team-b=0(빌림 0) 합계=4
+::notice title=P6 Kueue 빌리기::team-b가 빈 동안 team-a 긴 Job 2개 모두 Admitted(long-1 push+1.5초 · long-2 push+1.5초) · team-a=4(빌림 2) team-b=0(빌림 0) 합계=4
+07:16:22.497Z Kueue 되찾기: team-b Job 1개 · terraform apply 4.2초(Apply complete! Resources: 7 added, 0 changed, 0 destroyed.) · push → f393bf1 07:16:27.411Z
+07:16:29.536Z Admitted 해제 exp-kq-borrow/long-2 (gpu · Evicted=True)
+07:16:29.536Z Admitted exp-kq-reclaim/reclaim (team-b · 1번째)
+2026-12-07T07:16:30Z 되찾기: 선점된 Workload job-long-2-b7183(exp-kq-borrow/long-2) · Preempted True|InCohortReclamation|2026-12-07T07:16:27Z|Preempted to accommodate a workload (UID: f7486f1c-fcc4-43db-8b7e-c960955252ad, JobUID: b2c2b0e2-ee8f-4187-9efa-b392b80a7510) due to reclamation within the cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a · Evicted True|Preempted|2026-12-07T07:16:27Z|Preempted to accommodate a workload (UID: f7486f1c-fcc4-43db-8b7e-c960955252ad, JobUID: b2c2b0e2-ee8f-4187-9efa-b392b80a7510) due to reclamation within the cohort; preemptor path: /gpu-pool/team-b; preemptee path: /gpu-pool/team-a
+  reclaim Workload 생성 2026-12-07T07:16:27Z → Admitted 2026-12-07T07:16:29Z(서버 2초) · 관찰: push → exp-kq-borrow/long-2 해제 +2.1초 → reclaim Admitted +2.1초 · team-a=2(빌림 0) team-b=2(빌림 0) 합계=4
+::notice title=P6 Kueue 되찾기::team-b Job 제출 → team-a의 exp-kq-borrow/long-2 선점(Preempted True|InCohortReclamation|2026-12-07T07:16:27Z) → reclaim Admitted(서버 대기 2초) · team-a=2(빌림 0) team-b=2(빌림 0) 합계=4
+2026-12-07T07:16:30Z 우선순위 시험 전: team-a에서 돌고 있는 것 exp-kq-borrow/long-1 · team-a=2(빌림 0) team-b=2(빌림 0) 합계=4
+07:16:31.048Z Kueue 우선순위: team-a urgent(1000) Job · terraform apply 4.3초(Apply complete! Resources: 7 added, 0 changed, 0 destroyed.) · push → 7b0c637 07:16:36.001Z
+07:16:38.095Z Admitted 해제 exp-kq-borrow/long-1 (gpu · Evicted=True)
+07:16:38.095Z Admitted exp-kq-urgent/urgent (team-a · 1번째)
+2026-12-07T07:16:39Z 우선순위: 선점된 Workload job-long-1-88aa3(exp-kq-borrow/long-1 · 우선순위 0) · Preempted True|InClusterQueue|2026-12-07T07:16:36Z|Preempted to accommodate a workload (UID: f9d2bc39-b970-4252-b217-8b4d254f3352, JobUID: 73c6de69-1793-44a5-9a0e-7879f1bc552e) due to prioritization in the ClusterQueue; preemptor path: /gpu-pool/team-a; preemptee path: /gpu-pool/team-a
+  urgent Workload(우선순위 1000) 생성 2026-12-07T07:16:36Z → Admitted 2026-12-07T07:16:37Z(서버 1초) · 관찰: push → exp-kq-borrow/long-1 해제 +2.1초 → urgent Admitted +2.1초 · team-a=2(빌림 0) team-b=2(빌림 0) 합계=4
+::notice title=P6 Kueue 우선순위 선점::자리가 다 찬 상태에서 urgent(1000) 제출 → exp-kq-borrow/long-1 선점(Preempted True|InClusterQueue|2026-12-07T07:16:36Z) → urgent Admitted(서버 대기 1초) · team-a=2(빌림 0) team-b=2(빌림 0) 합계=4
+07:16:56.607Z Finished exp-kq-urgent/urgent
+07:16:57.316Z Admitted exp-kq-borrow/long-2 (team-a · 2번째)
+2026-12-07T07:16:59Z urgent 완료 뒤 다시 들어온 것: exp-kq-borrow/long-2(push+21.5초 관찰) · 2초 뒤 ClusterQueue team-a=2(빌림 0) team-b=2(빌림 0) 합계=4
+NAMESPACE        NAME                QUEUE   RESERVED IN   ADMITTED   FINISHED   AGE
+exp-kq-borrow    job-long-1-88aa3    gpu                   False                 39s
+exp-kq-borrow    job-long-2-b7183    gpu     team-a        True                  39s
+exp-kq-reclaim   job-reclaim-2abe7   gpu     team-b        True                  32s
+exp-kq-team-a    job-a1-48a2c        gpu     team-a        True       True       88s
+exp-kq-team-a    job-a2-7e11f        gpu     team-a        True       True       88s
+exp-kq-team-a    job-a3-6703d        gpu     team-a        True       True       88s
+exp-kq-team-b    job-b1-fa76f        gpu     team-b        True       True       88s
+exp-kq-team-b    job-b2-64992        gpu     team-b        True       True       88s
+exp-kq-team-b    job-b3-e3f0f        gpu     team-b        True       True       88s
+exp-kq-urgent    job-urgent-9bdc7    gpu     team-a        True       True       23s

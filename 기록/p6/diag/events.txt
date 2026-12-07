@@ -1,0 +1,300 @@
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-26                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-26/agent)
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-20                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-13                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-30                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-18                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    OperationCompleted             application/exp-agent-18                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-30                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-30/agent)
+argocd                 4m57s       Normal    OperationCompleted             application/exp-agent-21                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-21                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    OperationCompleted             application/exp-agent-25                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-27                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-27                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-27/agent)
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-23                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m57s       Normal    OperationCompleted             application/exp-agent-22                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-28                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-28                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-28/agent)
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-24                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-15                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-24                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-24/agent)
+argocd                 4m57s       Normal    OperationCompleted             application/exp-agent-17                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-14                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    OperationCompleted             application/exp-agent-16                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-29                                 Updated health status: Missing -> Progressing (Caused by apps/Deployment:exp-agent-29/agent)
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-29                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-16                                 Updated health status: Progressing -> Healthy
+argocd                 4m57s       Normal    ResourceUpdated                application/exp-agent-22                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-26                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-27                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-23                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-29                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-17                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-30                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-28                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-28                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-30                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-25                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-26                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-24                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-27                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    OperationCompleted             application/exp-agent-29                                 Partial sync operation to 5fabba71f092a3e716f96dc5d9261e12e9f65e32 succeeded
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-24                                 Updated health status: Progressing -> Healthy
+argocd                 4m56s       Normal    ResourceUpdated                application/exp-agent-23                                 Updated health status: Progressing -> Healthy
+argocd                 4m51s       Normal    ResourceUpdated                application/exp-gpu-finetune                             Updated health status: Healthy -> Missing
+argocd                 4m51s       Normal    ResourceUpdated                application/exp-gpu-finetune                             Updated sync status: Synced -> OutOfSync
+exp-gpu-overquota      4m45s       Warning   FailedCreate                   job/train                                                Error creating: pods "train-48sdz" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+exp-man-1              4m33s       Normal    SuccessfulCreate               job/train                                                Created pod: train-ltl8z
+exp-man-1              4m33s       Normal    Created                        pod/train-ltl8z                                          Container created
+exp-man-1              4m33s       Normal    Pulled                         pod/train-ltl8z                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-man-1              4m33s       Normal    Scheduled                      pod/train-ltl8z                                          Successfully assigned exp-man-1/train-ltl8z to p6-launch-worker2
+exp-man-1              4m32s       Normal    Started                        pod/train-ltl8z                                          Container started
+exp-man-1              4m20s       Normal    Completed                      job/train                                                Job completed
+argocd                 4m16s       Normal    ResourceUpdated                application/exp-gpu-ft-1                                 Updated health status: Missing -> Progressing (Caused by batch/Job:exp-gpu-ft-1/train)
+argocd                 4m16s       Normal    OperationCompleted             application/exp-gpu-ft-1                                 Sync operation to ea50b94dc1b655ebdb442c245cb65013916ff041 succeeded
+argocd                 4m16s       Normal    OperationCompleted             application/exp-gpu-ft-1                                 Partial sync operation to ea50b94dc1b655ebdb442c245cb65013916ff041 succeeded
+argocd                 4m16s       Normal    ResourceUpdated                application/exp-gpu-ft-1                                 Updated sync status: OutOfSync -> Synced
+argocd                 4m16s       Normal    OperationStarted               application/exp-gpu-ft-1                                 Initiated automated sync to 'ea50b94dc1b655ebdb442c245cb65013916ff041'
+argocd                 4m16s       Normal    ResourceUpdated                application/exp-gpu-ft-1                                 Updated health status:  -> Missing
+argocd                 4m16s       Normal    ResourceUpdated                application/exp-gpu-ft-1                                 Updated sync status:  -> OutOfSync
+exp-gpu-ft-1           4m16s       Normal    SuccessfulCreate               job/train                                                Created pod: train-h8wl9
+exp-gpu-ft-1           4m16s       Normal    Started                        pod/train-h8wl9                                          Container started
+exp-gpu-ft-1           4m16s       Normal    Created                        pod/train-h8wl9                                          Container created
+exp-gpu-ft-1           4m16s       Normal    Pulled                         pod/train-h8wl9                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-gpu-ft-1           4m16s       Normal    Scheduled                      pod/train-h8wl9                                          Successfully assigned exp-gpu-ft-1/train-h8wl9 to p6-launch-worker2
+argocd                 4m16s       Normal    OperationStarted               application/exp-gpu-ft-1                                 Initiated automated sync to 'ea50b94dc1b655ebdb442c245cb65013916ff041'
+exp-gpu-overquota      4m13s       Warning   FailedCreate                   job/train                                                Error creating: pods "train-fqr44" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+exp-gpu-ft-1           4m3s        Normal    Completed                      job/train                                                Job completed
+argocd                 4m3s        Normal    ResourceUpdated                application/exp-gpu-ft-1                                 Updated health status: Progressing -> Healthy
+exp-man-2              4m2s        Normal    Started                        pod/train-j47tw                                          Container started
+exp-man-2              4m2s        Normal    Scheduled                      pod/train-j47tw                                          Successfully assigned exp-man-2/train-j47tw to p6-launch-worker2
+exp-man-2              4m2s        Normal    Pulled                         pod/train-j47tw                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-man-2              4m2s        Normal    SuccessfulCreate               job/train                                                Created pod: train-j47tw
+exp-man-2              4m2s        Normal    Created                        pod/train-j47tw                                          Container created
+exp-man-2              3m49s       Normal    Completed                      job/train                                                Job completed
+argocd                 3m45s       Normal    OperationStarted               application/exp-gpu-ft-2                                 Initiated automated sync to '0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9'
+argocd                 3m45s       Normal    ResourceUpdated                application/exp-gpu-ft-2                                 Updated health status: Missing -> Progressing (Caused by batch/Job:exp-gpu-ft-2/train)
+exp-gpu-ft-2           3m45s       Normal    Pulled                         pod/train-cb5n7                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-gpu-ft-2           3m45s       Normal    Started                        pod/train-cb5n7                                          Container started
+exp-gpu-ft-2           3m45s       Normal    SuccessfulCreate               job/train                                                Created pod: train-cb5n7
+argocd                 3m45s       Normal    OperationStarted               application/exp-gpu-ft-2                                 Initiated automated sync to '0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9'
+exp-gpu-ft-2           3m45s       Normal    Scheduled                      pod/train-cb5n7                                          Successfully assigned exp-gpu-ft-2/train-cb5n7 to p6-launch-worker2
+argocd                 3m45s       Normal    ResourceUpdated                application/exp-gpu-ft-2                                 Updated sync status: OutOfSync -> Synced
+argocd                 3m45s       Normal    ResourceUpdated                application/exp-gpu-ft-2                                 Updated sync status:  -> OutOfSync
+argocd                 3m45s       Normal    ResourceUpdated                application/exp-gpu-ft-2                                 Updated health status:  -> Missing
+argocd                 3m45s       Normal    OperationCompleted             application/exp-gpu-ft-2                                 Sync operation to 0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9 succeeded
+exp-gpu-ft-2           3m45s       Normal    Created                        pod/train-cb5n7                                          Container created
+argocd                 3m45s       Normal    OperationCompleted             application/exp-gpu-ft-2                                 Partial sync operation to 0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9 succeeded
+argocd                 3m32s       Normal    ResourceUpdated                application/exp-gpu-ft-2                                 Updated health status: Progressing -> Healthy
+exp-gpu-ft-2           3m32s       Normal    Completed                      job/train                                                Job completed
+exp-man-3              3m31s       Normal    Started                        pod/train-tsxcm                                          Container started
+exp-man-3              3m31s       Normal    SuccessfulCreate               job/train                                                Created pod: train-tsxcm
+exp-man-3              3m31s       Normal    Scheduled                      pod/train-tsxcm                                          Successfully assigned exp-man-3/train-tsxcm to p6-launch-worker2
+exp-man-3              3m31s       Normal    Pulled                         pod/train-tsxcm                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-man-3              3m31s       Normal    Created                        pod/train-tsxcm                                          Container created
+exp-man-3              3m18s       Normal    Completed                      job/train                                                Job completed
+exp-gpu-ft-3           3m14s       Normal    Started                        pod/train-lq2dh                                          Container started
+exp-gpu-ft-3           3m14s       Normal    Created                        pod/train-lq2dh                                          Container created
+argocd                 3m14s       Normal    OperationStarted               application/exp-gpu-ft-3                                 Initiated automated sync to '79f22bc3828323edf05fb15930942b8d5ba5ad4d'
+argocd                 3m14s       Normal    OperationCompleted             application/exp-gpu-ft-3                                 Sync operation to 79f22bc3828323edf05fb15930942b8d5ba5ad4d succeeded
+argocd                 3m14s       Normal    ResourceUpdated                application/exp-gpu-ft-3                                 Updated health status: Missing -> Progressing (Caused by batch/Job:exp-gpu-ft-3/train)
+exp-gpu-ft-3           3m14s       Normal    Scheduled                      pod/train-lq2dh                                          Successfully assigned exp-gpu-ft-3/train-lq2dh to p6-launch-worker2
+argocd                 3m14s       Normal    OperationStarted               application/exp-gpu-ft-3                                 Initiated automated sync to '79f22bc3828323edf05fb15930942b8d5ba5ad4d'
+argocd                 3m14s       Normal    ResourceUpdated                application/exp-gpu-ft-3                                 Updated sync status:  -> OutOfSync
+argocd                 3m14s       Normal    OperationCompleted             application/exp-gpu-ft-3                                 Partial sync operation to 79f22bc3828323edf05fb15930942b8d5ba5ad4d succeeded
+exp-gpu-ft-3           3m14s       Normal    SuccessfulCreate               job/train                                                Created pod: train-lq2dh
+exp-gpu-ft-3           3m14s       Normal    Pulled                         pod/train-lq2dh                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 3m14s       Normal    ResourceUpdated                application/exp-gpu-ft-3                                 Updated sync status: OutOfSync -> Synced
+argocd                 3m14s       Normal    ResourceUpdated                application/exp-gpu-ft-3                                 Updated health status:  -> Missing
+exp-gpu-overquota      3m13s       Warning   FailedCreate                   job/train                                                Error creating: pods "train-ml2qw" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+argocd                 3m1s        Normal    ResourceUpdated                application/exp-gpu-ft-3                                 Updated health status: Progressing -> Healthy
+exp-gpu-ft-3           3m1s        Normal    Completed                      job/train                                                Job completed
+exp-man-4              3m          Normal    Scheduled                      pod/train-lld5q                                          Successfully assigned exp-man-4/train-lld5q to p6-launch-worker2
+exp-man-4              3m          Normal    Pulled                         pod/train-lld5q                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-man-4              3m          Normal    Created                        pod/train-lld5q                                          Container created
+exp-man-4              3m          Normal    Started                        pod/train-lld5q                                          Container started
+exp-man-4              3m          Normal    SuccessfulCreate               job/train                                                Created pod: train-lld5q
+exp-man-4              2m47s       Normal    Completed                      job/train                                                Job completed
+exp-gpu-ft-4           2m43s       Normal    Pulled                         pod/train-jrlq8                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-gpu-ft-4           2m43s       Normal    Created                        pod/train-jrlq8                                          Container created
+exp-gpu-ft-4           2m43s       Normal    SuccessfulCreate               job/train                                                Created pod: train-jrlq8
+argocd                 2m43s       Normal    ResourceUpdated                application/exp-gpu-ft-4                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m43s       Normal    ResourceUpdated                application/exp-gpu-ft-4                                 Updated sync status:  -> OutOfSync
+exp-gpu-ft-4           2m43s       Normal    Started                        pod/train-jrlq8                                          Container started
+argocd                 2m43s       Normal    OperationCompleted             application/exp-gpu-ft-4                                 Sync operation to 93a19f41f03bbc5eacf6a498e08fc38719d9756a succeeded
+argocd                 2m43s       Normal    OperationStarted               application/exp-gpu-ft-4                                 Initiated automated sync to '93a19f41f03bbc5eacf6a498e08fc38719d9756a'
+argocd                 2m43s       Normal    OperationStarted               application/exp-gpu-ft-4                                 Initiated automated sync to '93a19f41f03bbc5eacf6a498e08fc38719d9756a'
+argocd                 2m43s       Normal    OperationCompleted             application/exp-gpu-ft-4                                 Partial sync operation to 93a19f41f03bbc5eacf6a498e08fc38719d9756a succeeded
+argocd                 2m43s       Normal    ResourceUpdated                application/exp-gpu-ft-4                                 Updated health status:  -> Missing
+exp-gpu-ft-4           2m43s       Normal    Scheduled                      pod/train-jrlq8                                          Successfully assigned exp-gpu-ft-4/train-jrlq8 to p6-launch-worker2
+argocd                 2m43s       Normal    ResourceUpdated                application/exp-gpu-ft-4                                 Updated health status: Missing -> Progressing (Caused by batch/Job:exp-gpu-ft-4/train)
+argocd                 2m30s       Normal    ResourceUpdated                application/exp-gpu-ft-4                                 Updated health status: Progressing -> Healthy
+exp-gpu-ft-4           2m30s       Normal    Completed                      job/train                                                Job completed
+exp-man-5              2m29s       Normal    Pulled                         pod/train-w2fhk                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-man-5              2m29s       Normal    SuccessfulCreate               job/train                                                Created pod: train-w2fhk
+exp-man-5              2m29s       Normal    Started                        pod/train-w2fhk                                          Container started
+exp-man-5              2m29s       Normal    Scheduled                      pod/train-w2fhk                                          Successfully assigned exp-man-5/train-w2fhk to p6-launch-worker2
+exp-man-5              2m29s       Normal    Created                        pod/train-w2fhk                                          Container created
+exp-man-5              2m16s       Normal    Completed                      job/train                                                Job completed
+exp-gpu-overquota      2m13s       Warning   FailedCreate                   job/train                                                Error creating: pods "train-fr82n" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+exp-gpu-ft-5           2m7s        Normal    Pulled                         pod/train-86999                                          Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-gpu-ft-5           2m7s        Normal    SuccessfulCreate               job/train                                                Created pod: train-86999
+exp-gpu-ft-5           2m7s        Normal    Started                        pod/train-86999                                          Container started
+exp-gpu-ft-5           2m7s        Normal    Created                        pod/train-86999                                          Container created
+exp-gpu-ft-5           2m7s        Normal    Scheduled                      pod/train-86999                                          Successfully assigned exp-gpu-ft-5/train-86999 to p6-launch-worker2
+argocd                 2m7s        Normal    OperationStarted               application/exp-gpu-ft-5                                 Initiated automated sync to '9a6630087621318860b9207cfd11cf930efb07fc'
+argocd                 2m7s        Normal    ResourceUpdated                application/exp-gpu-ft-5                                 Updated sync status:  -> OutOfSync
+argocd                 2m7s        Normal    ResourceUpdated                application/exp-gpu-ft-5                                 Updated health status:  -> Missing
+argocd                 2m7s        Normal    OperationCompleted             application/exp-gpu-ft-5                                 Sync operation to 9a6630087621318860b9207cfd11cf930efb07fc succeeded
+argocd                 2m7s        Normal    ResourceUpdated                application/exp-gpu-ft-5                                 Updated sync status: OutOfSync -> Synced
+argocd                 2m7s        Normal    ResourceUpdated                application/exp-gpu-ft-5                                 Updated health status: Missing -> Progressing (Caused by batch/Job:exp-gpu-ft-5/train)
+argocd                 114s        Normal    ResourceUpdated                application/exp-gpu-ft-5                                 Updated health status: Progressing -> Healthy
+exp-gpu-ft-5           114s        Normal    Completed                      job/train                                                Job completed
+kueue-system           111s        Normal    Scheduled                      pod/kueue-controller-manager-5d56c9cd5-p74pd             Successfully assigned kueue-system/kueue-controller-manager-5d56c9cd5-p74pd to p6-launch-worker
+kueue-system           111s        Normal    ScalingReplicaSet              deployment/kueue-controller-manager                      Scaled up replica set kueue-controller-manager-5d56c9cd5 from 0 to 1
+kueue-system           111s        Normal    SuccessfulCreate               replicaset/kueue-controller-manager-5d56c9cd5            Created pod: kueue-controller-manager-5d56c9cd5-p74pd
+kueue-system           111s        Normal    Pulling                        pod/kueue-controller-manager-5d56c9cd5-p74pd             Pulling image "registry.k8s.io/kueue/kueue:v0.20.9"
+kueue-system           108s        Normal    Started                        pod/kueue-controller-manager-5d56c9cd5-p74pd             Container started
+kueue-system           108s        Normal    Created                        pod/kueue-controller-manager-5d56c9cd5-p74pd             Container created
+kueue-system           108s        Normal    Pulled                         pod/kueue-controller-manager-5d56c9cd5-p74pd             Successfully pulled image "registry.k8s.io/kueue/kueue:v0.20.9" in 2.806s (2.806s including waiting). Image size: 69340838 bytes.
+kueue-system           105s        Normal    LeaderElection                 lease/c1f6bfd2.kueue.x-k8s.io                            kueue-controller-manager-5d56c9cd5-p74pd_2b45d344-d7e0-4439-9da7-fde43bcb3fe6 became leader
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-b/b1)
+exp-kq-team-b          89s         Normal    Pulled                         pod/b1-57k7k                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 89s         Normal    OperationStarted               application/exp-kq-team-b                                Initiated automated sync to 'f3051811c1d0eae223f039f65316b871682fa9cf'
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated sync status:  -> OutOfSync
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated sync status:  -> OutOfSync
+argocd                 89s         Normal    OperationStarted               application/exp-kq-team-a                                Initiated automated sync to 'f3051811c1d0eae223f039f65316b871682fa9cf'
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-team-a/a1, batch/Job:exp-kq-team-a/a2, batch/Job:exp-kq-team-a/a3)
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status:  -> Missing
+exp-kq-team-a          89s         Normal    Suspended                      job/a2                                                   Job suspended
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-a/a3)
+exp-kq-team-a          89s         Normal    SuccessfulCreate               job/a3                                                   Created pod: a3-9ptfr
+exp-kq-team-b          89s         Normal    Suspended                      job/b2                                                   Job suspended
+exp-kq-team-a          89s         Normal    Suspended                      job/a1                                                   Job suspended
+argocd                 89s         Normal    OperationCompleted             application/exp-kq-team-b                                Sync operation to f3051811c1d0eae223f039f65316b871682fa9cf succeeded
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated sync status: OutOfSync -> Synced
+exp-kq-team-a          89s         Normal    Scheduled                      pod/a3-9ptfr                                             Successfully assigned exp-kq-team-a/a3-9ptfr to p6-launch-worker2
+exp-kq-team-a          89s         Normal    Pulled                         pod/a3-9ptfr                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-team-b/b1, batch/Job:exp-kq-team-b/b2, batch/Job:exp-kq-team-b/b3)
+exp-kq-team-b          89s         Normal    Resumed                        job/b1                                                   Job resumed
+exp-kq-team-b          89s         Normal    SuccessfulCreate               job/b1                                                   Created pod: b1-57k7k
+exp-kq-team-a          89s         Normal    Created                        pod/a3-9ptfr                                             Container created
+exp-kq-team-a          89s         Normal    Started                        pod/a3-9ptfr                                             Container started
+exp-kq-team-b          89s         Normal    Suspended                      job/b1                                                   Job suspended
+exp-kq-team-b          89s         Normal    Started                        pod/b1-57k7k                                             Container started
+exp-kq-team-b          89s         Normal    Created                        pod/b1-57k7k                                             Container created
+exp-kq-team-b          89s         Normal    Suspended                      job/b3                                                   Job suspended
+exp-kq-team-b          89s         Normal    Scheduled                      pod/b1-57k7k                                             Successfully assigned exp-kq-team-b/b1-57k7k to p6-launch-worker2
+exp-kq-team-a          89s         Normal    Suspended                      job/a3                                                   Job suspended
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated sync status: OutOfSync -> Synced
+argocd                 89s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status:  -> Missing
+argocd                 89s         Normal    OperationCompleted             application/exp-kq-team-a                                Sync operation to f3051811c1d0eae223f039f65316b871682fa9cf succeeded
+exp-kq-team-a          89s         Normal    Resumed                        job/a3                                                   Job resumed
+argocd                 76s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-b/b2, batch/Job:exp-kq-team-b/b3)
+exp-kq-team-b          76s         Normal    Completed                      job/b1                                                   Job completed
+argocd                 76s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-a/a2, batch/Job:exp-kq-team-a/a1)
+exp-kq-team-a          76s         Normal    Completed                      job/a3                                                   Job completed
+exp-kq-team-b          75s         Normal    SuccessfulCreate               job/b3                                                   Created pod: b3-zg7tg
+exp-kq-team-a          75s         Normal    Resumed                        job/a2                                                   Job resumed
+exp-kq-team-b          75s         Normal    Scheduled                      pod/b3-zg7tg                                             Successfully assigned exp-kq-team-b/b3-zg7tg to p6-launch-worker2
+exp-kq-team-b          75s         Normal    Resumed                        job/b3                                                   Job resumed
+exp-kq-team-a          75s         Normal    Scheduled                      pod/a2-bl7tv                                             Successfully assigned exp-kq-team-a/a2-bl7tv to p6-launch-worker2
+exp-kq-team-a          75s         Normal    SuccessfulCreate               job/a2                                                   Created pod: a2-bl7tv
+exp-kq-team-a          74s         Normal    Pulled                         pod/a2-bl7tv                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-team-b          74s         Normal    Pulled                         pod/b3-zg7tg                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-team-b          74s         Normal    Created                        pod/b3-zg7tg                                             Container created
+exp-kq-team-b          74s         Normal    Started                        pod/b3-zg7tg                                             Container started
+exp-kq-team-a          74s         Normal    Started                        pod/a2-bl7tv                                             Container started
+argocd                 74s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-a/a2)
+argocd                 74s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-b/b3)
+exp-kq-team-a          74s         Normal    Created                        pod/a2-bl7tv                                             Container created
+exp-kq-team-a          62s         Normal    Completed                      job/a2                                                   Job completed
+argocd                 62s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-a/a1)
+argocd                 62s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-team-b/b2)
+exp-kq-team-b          62s         Normal    Completed                      job/b3                                                   Job completed
+exp-kq-team-a          61s         Normal    Scheduled                      pod/a1-g8vg5                                             Successfully assigned exp-kq-team-a/a1-g8vg5 to p6-launch-worker2
+exp-kq-team-b          61s         Normal    SuccessfulCreate               job/b2                                                   Created pod: b2-9h24b
+exp-kq-team-b          61s         Normal    Scheduled                      pod/b2-9h24b                                             Successfully assigned exp-kq-team-b/b2-9h24b to p6-launch-worker2
+argocd                 61s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-a/a1)
+exp-kq-team-b          61s         Normal    Resumed                        job/b2                                                   Job resumed
+exp-kq-team-a          61s         Normal    Resumed                        job/a1                                                   Job resumed
+exp-kq-team-a          61s         Normal    SuccessfulCreate               job/a1                                                   Created pod: a1-g8vg5
+argocd                 61s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-team-b/b2)
+exp-kq-team-b          60s         Normal    Started                        pod/b2-9h24b                                             Container started
+exp-kq-team-a          60s         Normal    Started                        pod/a1-g8vg5                                             Container started
+exp-kq-team-a          60s         Normal    Created                        pod/a1-g8vg5                                             Container created
+exp-kq-team-a          60s         Normal    Pulled                         pod/a1-g8vg5                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-team-b          60s         Normal    Created                        pod/b2-9h24b                                             Container created
+exp-kq-team-b          60s         Normal    Pulled                         pod/b2-9h24b                                             Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 48s         Normal    ResourceUpdated                application/exp-kq-team-b                                Updated health status: Progressing -> Healthy
+argocd                 48s         Normal    ResourceUpdated                application/exp-kq-team-a                                Updated health status: Progressing -> Healthy
+exp-kq-team-a          48s         Normal    Completed                      job/a1                                                   Job completed
+exp-kq-team-b          48s         Normal    Completed                      job/b2                                                   Job completed
+argocd                 40s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status:  -> Missing
+argocd                 40s         Normal    OperationCompleted             application/exp-kq-borrow                                Partial sync operation to 13714967de2d41856d946dcfd9abee855f47723a succeeded
+exp-kq-borrow          40s         Normal    Pulled                         pod/long-1-jh88q                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-borrow          40s         Normal    Created                        pod/long-1-jh88q                                         Container created
+exp-kq-borrow          40s         Normal    Started                        pod/long-1-jh88q                                         Container started
+exp-kq-borrow          40s         Normal    Pulled                         pod/long-2-f6zqg                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-borrow          40s         Normal    SuccessfulCreate               job/long-2                                               Created pod: long-2-f6zqg
+exp-kq-borrow          40s         Normal    SuccessfulCreate               job/long-1                                               Created pod: long-1-jh88q
+exp-kq-borrow          40s         Normal    Resumed                        job/long-1                                               Job resumed
+argocd                 40s         Normal    OperationStarted               application/exp-kq-borrow                                Initiated automated sync to '13714967de2d41856d946dcfd9abee855f47723a'
+argocd                 40s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated sync status:  -> OutOfSync
+exp-kq-borrow          40s         Normal    Created                        pod/long-2-f6zqg                                         Container created
+argocd                 40s         Normal    OperationCompleted             application/exp-kq-borrow                                Sync operation to 13714967de2d41856d946dcfd9abee855f47723a succeeded
+argocd                 40s         Normal    OperationStarted               application/exp-kq-borrow                                Initiated automated sync to '13714967de2d41856d946dcfd9abee855f47723a'
+argocd                 40s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated sync status: OutOfSync -> Synced
+argocd                 40s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-borrow/long-1, batch/Job:exp-kq-borrow/long-2)
+argocd                 40s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-borrow/long-1, batch/Job:exp-kq-borrow/long-2)
+exp-kq-borrow          40s         Normal    Scheduled                      pod/long-1-jh88q                                         Successfully assigned exp-kq-borrow/long-1-jh88q to p6-launch-worker2
+exp-kq-borrow          40s         Normal    Scheduled                      pod/long-2-f6zqg                                         Successfully assigned exp-kq-borrow/long-2-f6zqg to p6-launch-worker2
+argocd                 40s         Normal    created                        applicationset/experiments                               (combined from similar events): created Application "exp-kq-borrow"
+exp-kq-borrow          40s         Normal    Started                        pod/long-2-f6zqg                                         Container started
+argocd                 33s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated sync status:  -> OutOfSync
+argocd                 33s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated health status:  -> Missing
+argocd                 33s         Normal    OperationCompleted             application/exp-kq-reclaim                               Sync operation to f393bf12a8ceafb31548359c5bd26451d40af5a8 succeeded
+argocd                 33s         Normal    OperationStarted               application/exp-kq-reclaim                               Initiated automated sync to 'f393bf12a8ceafb31548359c5bd26451d40af5a8'
+exp-kq-reclaim         33s         Normal    Suspended                      job/reclaim                                              Job suspended
+argocd                 33s         Normal    OperationStarted               application/exp-kq-reclaim                               Initiated automated sync to 'f393bf12a8ceafb31548359c5bd26451d40af5a8'
+exp-kq-borrow          33s         Normal    Killing                        pod/long-2-f6zqg                                         Stopping container train
+exp-kq-borrow          33s         Normal    SuccessfulDelete               job/long-2                                               Deleted pod: long-2-f6zqg
+argocd                 32s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated sync status: OutOfSync -> Synced
+argocd                 32s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-reclaim/reclaim)
+argocd                 32s         Normal    OperationCompleted             application/exp-kq-reclaim                               Partial sync operation to f393bf12a8ceafb31548359c5bd26451d40af5a8 succeeded
+exp-kq-borrow          32s         Normal    Suspended                      job/long-2                                               Job suspended
+argocd                 31s         Normal    ResourceUpdated                application/exp-kq-reclaim                               Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-reclaim/reclaim)
+exp-kq-reclaim         31s         Normal    Scheduled                      pod/reclaim-kcr6x                                        Successfully assigned exp-kq-reclaim/reclaim-kcr6x to p6-launch-worker2
+exp-kq-reclaim         31s         Normal    Resumed                        job/reclaim                                              Job resumed
+exp-kq-reclaim         31s         Normal    SuccessfulCreate               job/reclaim                                              Created pod: reclaim-kcr6x
+exp-kq-reclaim         31s         Normal    Started                        pod/reclaim-kcr6x                                        Container started
+exp-kq-reclaim         31s         Normal    Created                        pod/reclaim-kcr6x                                        Container created
+exp-kq-reclaim         31s         Normal    Pulled                         pod/reclaim-kcr6x                                        Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+argocd                 24s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status: Missing -> Suspended (Caused by batch/Job:exp-kq-urgent/urgent)
+exp-kq-urgent          24s         Normal    Suspended                      job/urgent                                               Job suspended
+exp-kq-borrow          24s         Normal    SuccessfulDelete               job/long-1                                               Deleted pod: long-1-jh88q
+argocd                 24s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated sync status: OutOfSync -> Synced
+argocd                 24s         Normal    OperationCompleted             application/exp-kq-urgent                                Sync operation to 7b0c6371e9ffcdf0006685bf2c3d8376327666d4 succeeded
+argocd                 24s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status:  -> Missing
+argocd                 24s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated sync status:  -> OutOfSync
+argocd                 24s         Normal    OperationStarted               application/exp-kq-urgent                                Initiated automated sync to '7b0c6371e9ffcdf0006685bf2c3d8376327666d4'
+exp-kq-borrow          24s         Normal    Killing                        pod/long-1-jh88q                                         Stopping container train
+exp-kq-urgent          23s         Normal    Scheduled                      pod/urgent-lxnnw                                         Successfully assigned exp-kq-urgent/urgent-lxnnw to p6-launch-worker2
+exp-kq-urgent          23s         Normal    Resumed                        job/urgent                                               Job resumed
+exp-kq-urgent          23s         Normal    SuccessfulCreate               job/urgent                                               Created pod: urgent-lxnnw
+argocd                 23s         Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-urgent/urgent)
+exp-kq-urgent          23s         Normal    Started                        pod/urgent-lxnnw                                         Container started
+exp-kq-borrow          23s         Normal    Suspended                      job/long-1                                               Job suspended
+argocd                 23s         Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Progressing -> Suspended (Caused by batch/Job:exp-kq-borrow/long-1, batch/Job:exp-kq-borrow/long-2)
+exp-kq-urgent          23s         Normal    Created                        pod/urgent-lxnnw                                         Container created
+exp-kq-urgent          23s         Normal    Pulled                         pod/urgent-lxnnw                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-gpu-overquota      13s         Warning   FailedCreate                   job/train                                                (combined from similar events): Error creating: pods "train-qp642" is forbidden: exceeded quota: experiment-quota, requested: requests.nvidia.com/gpu=5, used: requests.nvidia.com/gpu=0, limited: requests.nvidia.com/gpu=4
+exp-gpu-notoleration   6s          Warning   FailedScheduling               pod/train-tb7gw                                          0/3 nodes are available: 1 Insufficient nvidia.com/gpu, 2 node(s) had untolerated taint(s). preemption: 0/3 nodes are available: 3 Preemption is not helpful for scheduling.
+exp-kq-urgent          5s          Normal    Completed                      job/urgent                                               Job completed
+argocd                 5s          Normal    ResourceUpdated                application/exp-kq-urgent                                Updated health status: Progressing -> Healthy
+exp-kq-borrow          4s          Normal    Resumed                        job/long-2                                               Job resumed
+exp-kq-borrow          4s          Normal    SuccessfulCreate               job/long-2                                               Created pod: long-2-wsx62
+argocd                 3s          Normal    ResourceUpdated                application/exp-kq-borrow                                Updated health status: Suspended -> Progressing (Caused by batch/Job:exp-kq-borrow/long-2)
+exp-kq-borrow          3s          Normal    Scheduled                      pod/long-2-wsx62                                         Successfully assigned exp-kq-borrow/long-2-wsx62 to p6-launch-worker2
+exp-kq-borrow          3s          Normal    Pulled                         pod/long-2-wsx62                                         Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+exp-kq-borrow          3s          Normal    Created                        pod/long-2-wsx62                                         Container created
+exp-kq-borrow          3s          Normal    Started                        pod/long-2-wsx62                                         Container started

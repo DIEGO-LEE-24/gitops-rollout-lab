@@ -1,0 +1,5615 @@
+apiVersion: v1
+items:
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 10
+    labels:
+      lab/experiment: agent-01
+      lab/type: agent
+    name: exp-agent-01
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4074"
+    uid: 715cb966-b9ed-45a1-b399-dd286cecf013
+  spec:
+    destination:
+      namespace: exp-agent-01
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-01/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:56Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-01/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-01/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-01
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-01/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:29Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-01
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-01
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-01/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: agent-02
+      lab/type: agent
+    name: exp-agent-02
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3757"
+    uid: 9647c1a3-4f70-4653-8ddb-974bd1c5fdb2
+  spec:
+    destination:
+      namespace: exp-agent-02
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-02/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:56Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-02/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-02/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-02
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-02/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:04Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-02
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-02
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-02/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: agent-03
+      lab/type: agent
+    name: exp-agent-03
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4238"
+    uid: 1aaa28cd-c9e1-47d5-9be3-575b379df31c
+  spec:
+    destination:
+      namespace: exp-agent-03
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-03/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:59Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-03/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-03/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-03
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-03/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:43Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-03
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-03
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-03/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: agent-04
+      lab/type: agent
+    name: exp-agent-04
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3752"
+    uid: 46e867e5-95a3-4997-81aa-67dfc7985a99
+  spec:
+    destination:
+      namespace: exp-agent-04
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-04/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:56Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-04/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-04/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-04
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-04/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:02Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-04
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-04
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-04/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 10
+    labels:
+      lab/experiment: agent-05
+      lab/type: agent
+    name: exp-agent-05
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4223"
+    uid: 7f06df3b-7185-4981-bc76-47eca6a07a83
+  spec:
+    destination:
+      namespace: exp-agent-05
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-05/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:57Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-05/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-05/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-05
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-05/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:39Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-05
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-05
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-05/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 14
+    labels:
+      lab/experiment: agent-06
+      lab/type: agent
+    name: exp-agent-06
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3738"
+    uid: 22348d8f-e98f-4d59-956f-775e302dd843
+  spec:
+    destination:
+      namespace: exp-agent-06
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-06/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:56Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-06/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:01Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-06/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:57Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-06
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-06/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:14:56Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-06
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-06
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-06/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 14
+    labels:
+      lab/experiment: agent-07
+      lab/type: agent
+    name: exp-agent-07
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4222"
+    uid: 332a77c1-df2d-4cd3-9c01-61b0c16d7863
+  spec:
+    destination:
+      namespace: exp-agent-07
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-07/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:59Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-07/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:01Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-07/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:58Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-07
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-07/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:38Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-07
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-07
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-07/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 10
+    labels:
+      lab/experiment: agent-08
+      lab/type: agent
+    name: exp-agent-08
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3959"
+    uid: 27b44f9b-7b71-468d-8bdc-af8f3810b1c8
+  spec:
+    destination:
+      namespace: exp-agent-08
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-08/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:01Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:52Z"
+      deployedAt: "2026-12-07T07:11:53Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-08/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:53Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-08/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:52Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-08
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-08/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:07Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-08
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-08
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-08/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: agent-09
+      lab/type: agent
+    name: exp-agent-09
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4346"
+    uid: d35295b7-1f66-4265-8506-ec48a70e6f29
+  spec:
+    destination:
+      namespace: exp-agent-09
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-09/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:57Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-09/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-09/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-09
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-09/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:48Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-09
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-09
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-09/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: agent-10
+      lab/type: agent
+    name: exp-agent-10
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4237"
+    uid: 4a0fc12d-cf3e-4b92-9e3e-0320850138d1
+  spec:
+    destination:
+      namespace: exp-agent-10
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-10/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:58Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-10/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:52Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-10/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-10
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-10/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:42Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-10
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-10
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-10/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-11
+      lab/type: agent
+    name: exp-agent-11
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4347"
+    uid: 9773c52e-ccd3-446f-8b8a-4621161875b6
+  spec:
+    destination:
+      namespace: exp-agent-11
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-11/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:56Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-11/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-11/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:00Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-11
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-11/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:49Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-11
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-11
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-11/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 10
+    labels:
+      lab/experiment: agent-12
+      lab/type: agent
+    name: exp-agent-12
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4003"
+    uid: 698ba304-ecbf-4471-8f53-e84bcf15cf02
+  spec:
+    destination:
+      namespace: exp-agent-12
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-12/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:59Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:51Z"
+      deployedAt: "2026-12-07T07:11:52Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-12/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:53Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-12/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:51Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent created
+          name: agent
+          namespace: exp-agent-12
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-12/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:17Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-12
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-12
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-12/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-13
+      lab/type: agent
+    name: exp-agent-13
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4043"
+    uid: 791361c3-0065-429d-a943-ca5201b6cb5a
+  spec:
+    destination:
+      namespace: exp-agent-13
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-13/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:56Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-13/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-13/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:00Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-13
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-13/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:25Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-13
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-13
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-13/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-14
+      lab/type: agent
+    name: exp-agent-14
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3742"
+    uid: 2a61a14d-aa71-4d25-87c3-10795ad50975
+  spec:
+    destination:
+      namespace: exp-agent-14
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-14/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:55Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-14/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-14/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:58Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-14
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-14/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:14:59Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-14
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-14
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-14/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 14
+    labels:
+      lab/experiment: agent-15
+      lab/type: agent
+    name: exp-agent-15
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4033"
+    uid: 0fb61f80-26b8-4b5c-8f68-64bed398c32f
+  spec:
+    destination:
+      namespace: exp-agent-15
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-15/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:52Z"
+      deployedAt: "2026-12-07T07:11:53Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-15/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-15/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:58Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-15
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-15/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:24Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-15
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-15
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-15/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-16
+      lab/type: agent
+    name: exp-agent-16
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4017"
+    uid: 52b4a9fb-32e8-4d49-83df-4e60c394ed01
+  spec:
+    destination:
+      namespace: exp-agent-16
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-16/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:56Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-16/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-16/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:01Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-16
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-16/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:23Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-16
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-16
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-16/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-17
+      lab/type: agent
+    name: exp-agent-17
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4215"
+    uid: 52673e19-77d8-490c-8030-2d0b0a6995c7
+  spec:
+    destination:
+      namespace: exp-agent-17
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-17/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:56Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-17/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-17/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:00Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-17
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-17/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:37Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-17
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-17
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-17/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 14
+    labels:
+      lab/experiment: agent-18
+      lab/type: agent
+    name: exp-agent-18
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4067"
+    uid: 85aa98ad-bbeb-42d0-b540-76f6ce121541
+  spec:
+    destination:
+      namespace: exp-agent-18
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-18/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:54Z"
+      deployedAt: "2026-12-07T07:11:57Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-18/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-18/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-18
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-18/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:29Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-18
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-18
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-18/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-19
+      lab/type: agent
+    name: exp-agent-19
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3966"
+    uid: afde9138-a183-496c-8397-0ef7db0a4063
+  spec:
+    destination:
+      namespace: exp-agent-19
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-19/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:54Z"
+      deployedAt: "2026-12-07T07:11:56Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-19/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-19/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:00Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-19
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-19/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:09Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-19
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-19
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-19/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-20
+      lab/type: agent
+    name: exp-agent-20
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4217"
+    uid: f30c7ac9-7133-4fc9-af65-0b88a3e1fd75
+  spec:
+    destination:
+      namespace: exp-agent-20
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-20/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:56Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-20/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:02Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-20/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:00Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-20
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-20/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:37Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-20
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-20
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-20/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 16
+    labels:
+      lab/experiment: agent-21
+      lab/type: agent
+    name: exp-agent-21
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4214"
+    uid: b4ef74b7-f936-4a38-8e2d-39364d4ec271
+  spec:
+    destination:
+      namespace: exp-agent-21
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-21/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:57Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-21/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-21/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-21
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-21/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:37Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-21
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-21
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-21/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-22
+      lab/type: agent
+    name: exp-agent-22
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4350"
+    uid: 748e7a93-cd80-4076-ae7a-5507977d3747
+  spec:
+    destination:
+      namespace: exp-agent-22
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-22/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:03Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:53Z"
+      deployedAt: "2026-12-07T07:11:57Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-22/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-22/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:01Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-22
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-22/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:50Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-22
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-22
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-22/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-23
+      lab/type: agent
+    name: exp-agent-23
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3758"
+    uid: 9f263879-7758-47a1-b289-5f8c4804fc78
+  spec:
+    destination:
+      namespace: exp-agent-23
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-23/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:56Z"
+      deployedAt: "2026-12-07T07:11:58Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-23/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:04Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-23/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-23
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-23/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:05Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-23
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-23
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-23/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-24
+      lab/type: agent
+    name: exp-agent-24
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4353"
+    uid: a289cfec-5286-4f70-aca5-e2e221149962
+  spec:
+    destination:
+      namespace: exp-agent-24
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-24/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:57Z"
+      deployedAt: "2026-12-07T07:12:00Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-24/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:04Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-24/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:03Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-24
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-24/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:51Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-24
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-24
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-24/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-25
+      lab/type: agent
+    name: exp-agent-25
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4219"
+    uid: ca025963-7103-4ba1-af31-5b491d0cf5a0
+  spec:
+    destination:
+      namespace: exp-agent-25
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-25/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:56Z"
+      deployedAt: "2026-12-07T07:11:57Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-25/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-25/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-25
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-25/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:37Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-25
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-25
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-25/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-26
+      lab/type: agent
+    name: exp-agent-26
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4276"
+    uid: 22176408-1c43-438e-95d4-e254b389b94a
+  spec:
+    destination:
+      namespace: exp-agent-26
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-26/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:56Z"
+      deployedAt: "2026-12-07T07:11:59Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-26/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:04Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-26/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-26
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-26/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:45Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-26
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-26
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-26/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-27
+      lab/type: agent
+    name: exp-agent-27
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3744"
+    uid: d204d5f9-76e4-4dde-b84e-46f35825c7de
+  spec:
+    destination:
+      namespace: exp-agent-27
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-27/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:56Z"
+      deployedAt: "2026-12-07T07:11:59Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-27/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:04Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-27/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-27
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-27/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:14:59Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-27
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-27
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-27/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-28
+      lab/type: agent
+    name: exp-agent-28
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3982"
+    uid: fcccd87e-787d-4c38-a541-ec0f8e27ab0c
+  spec:
+    destination:
+      namespace: exp-agent-28
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-28/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:57Z"
+      deployedAt: "2026-12-07T07:12:00Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-28/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:04Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-28/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:03Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-28
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-28/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:12Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-28
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-28
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-28/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-29
+      lab/type: agent
+    name: exp-agent-29
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4016"
+    uid: adb29872-b969-4e44-b5c1-fa5b52a167b0
+  spec:
+    destination:
+      namespace: exp-agent-29
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-29/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:57Z"
+      deployedAt: "2026-12-07T07:11:59Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-29/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:04Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-29/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:03Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-29
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-29/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:23Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-29
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-29
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-29/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:51Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 15
+    labels:
+      lab/experiment: agent-30
+      lab/type: agent
+    name: exp-agent-30
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4009"
+    uid: 624bb8db-0f90-40a0-902f-e89752398a16
+  spec:
+    destination:
+      namespace: exp-agent-30
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/agent-30/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:04Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:57Z"
+      deployedAt: "2026-12-07T07:11:59Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+      source:
+        path: experiments/agent-30/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:03Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: apps
+            kind: Deployment
+            name: agent
+          revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+          source:
+            path: experiments/agent-30/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:02Z"
+      syncResult:
+        resources:
+        - group: apps
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Deployment
+          message: deployment.apps/agent unchanged
+          name: agent
+          namespace: exp-agent-30
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 5fabba71f092a3e716f96dc5d9261e12e9f65e32
+        source:
+          path: experiments/agent-30/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:20Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: apps
+      kind: Deployment
+      name: agent
+      namespace: exp-agent-30
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-agent-30
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/agent-30/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:06Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 13
+    labels:
+      lab/experiment: cpu-baseline
+      lab/type: training
+    name: exp-cpu-baseline
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3372"
+    uid: 75052048-727c-42c5-86da-8e2bcce91ce4
+  spec:
+    destination:
+      namespace: exp-cpu-baseline
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/cpu-baseline/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:15Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:07Z"
+      deployedAt: "2026-12-07T07:11:07Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 99aac6bf66baec34c8f28d7efcf98fdf60cf078b
+      source:
+        path: experiments/cpu-baseline/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:07Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: 99aac6bf66baec34c8f28d7efcf98fdf60cf078b
+          source:
+            path: experiments/cpu-baseline/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:07Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-cpu-baseline
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 99aac6bf66baec34c8f28d7efcf98fdf60cf078b
+        source:
+          path: experiments/cpu-baseline/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:13:39Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-cpu-baseline
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-cpu-baseline
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/cpu-baseline/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:33Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 9
+    labels:
+      lab/experiment: cpu-sweep
+      lab/type: training
+    name: exp-cpu-sweep
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4277"
+    uid: a6f1c1d2-ace7-4364-bb76-adf47ebffeb5
+  spec:
+    destination:
+      namespace: exp-cpu-sweep
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/cpu-sweep/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:41Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:11:33Z"
+      deployedAt: "2026-12-07T07:11:33Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 08dec5255149cbe5a8a0261ce00bf57d2677c41e
+      source:
+        path: experiments/cpu-sweep/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:33Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 08dec5255149cbe5a8a0261ce00bf57d2677c41e
+          source:
+            path: experiments/cpu-sweep/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:33Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/sweep created
+          name: sweep
+          namespace: exp-cpu-sweep
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 08dec5255149cbe5a8a0261ce00bf57d2677c41e
+        source:
+          path: experiments/cpu-sweep/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:45Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: sweep
+      namespace: exp-cpu-sweep
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-cpu-sweep
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/cpu-sweep/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:12:44Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 12
+    labels:
+      lab/experiment: gpu-ft-1
+      lab/type: training
+    name: exp-gpu-ft-1
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3994"
+    uid: 4c4e5e68-efab-411a-b952-6293ce245ef7
+  spec:
+    destination:
+      namespace: exp-gpu-ft-1
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-ft-1/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:12:57Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:12:44Z"
+      deployedAt: "2026-12-07T07:12:44Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: ea50b94dc1b655ebdb442c245cb65013916ff041
+      source:
+        path: experiments/gpu-ft-1/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:12:44Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: ea50b94dc1b655ebdb442c245cb65013916ff041
+          source:
+            path: experiments/gpu-ft-1/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:12:44Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-gpu-ft-1
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: ea50b94dc1b655ebdb442c245cb65013916ff041
+        source:
+          path: experiments/gpu-ft-1/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:14Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-ft-1
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-ft-1
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-ft-1/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:13:15Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 13
+    labels:
+      lab/experiment: gpu-ft-2
+      lab/type: training
+    name: exp-gpu-ft-2
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4076"
+    uid: c9fdc3dd-9755-48ae-a949-2e59251a5448
+  spec:
+    destination:
+      namespace: exp-gpu-ft-2
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-ft-2/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:13:28Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:13:15Z"
+      deployedAt: "2026-12-07T07:13:15Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9
+      source:
+        path: experiments/gpu-ft-2/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:13:15Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: 0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9
+          source:
+            path: experiments/gpu-ft-2/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:13:15Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-gpu-ft-2
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 0a7cb90fd3c02cb136ae38d34e23001cf6dea9a9
+        source:
+          path: experiments/gpu-ft-2/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:30Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-ft-2
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-ft-2
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-ft-2/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:13:45Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 12
+    labels:
+      lab/experiment: gpu-ft-3
+      lab/type: training
+    name: exp-gpu-ft-3
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3475"
+    uid: 2951ef96-a2dc-438c-ae96-c653cc07b5ed
+  spec:
+    destination:
+      namespace: exp-gpu-ft-3
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-ft-3/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:13:59Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:13:46Z"
+      deployedAt: "2026-12-07T07:13:46Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 79f22bc3828323edf05fb15930942b8d5ba5ad4d
+      source:
+        path: experiments/gpu-ft-3/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:13:46Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: 79f22bc3828323edf05fb15930942b8d5ba5ad4d
+          source:
+            path: experiments/gpu-ft-3/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:13:46Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-gpu-ft-3
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 79f22bc3828323edf05fb15930942b8d5ba5ad4d
+        source:
+          path: experiments/gpu-ft-3/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:13:46Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-ft-3
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-ft-3
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-ft-3/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 79f22bc3828323edf05fb15930942b8d5ba5ad4d
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:14:17Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: gpu-ft-4
+      lab/type: training
+    name: exp-gpu-ft-4
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3615"
+    uid: eddf6e2d-ef13-45f5-afe0-94132da598dc
+  spec:
+    destination:
+      namespace: exp-gpu-ft-4
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-ft-4/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:14:30Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:14:17Z"
+      deployedAt: "2026-12-07T07:14:17Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 93a19f41f03bbc5eacf6a498e08fc38719d9756a
+      source:
+        path: experiments/gpu-ft-4/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:14:17Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: 93a19f41f03bbc5eacf6a498e08fc38719d9756a
+          source:
+            path: experiments/gpu-ft-4/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:14:17Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-gpu-ft-4
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 93a19f41f03bbc5eacf6a498e08fc38719d9756a
+        source:
+          path: experiments/gpu-ft-4/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:14:17Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-ft-4
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-ft-4
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-ft-4/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 93a19f41f03bbc5eacf6a498e08fc38719d9756a
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:14:53Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 8
+    labels:
+      lab/experiment: gpu-ft-5
+      lab/type: training
+    name: exp-gpu-ft-5
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3771"
+    uid: c886edd4-a984-4a56-9b21-88cbba9c5c5e
+  spec:
+    destination:
+      namespace: exp-gpu-ft-5
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-ft-5/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:15:06Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:14:53Z"
+      deployedAt: "2026-12-07T07:14:53Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      source:
+        path: experiments/gpu-ft-5/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:14:53Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 9a6630087621318860b9207cfd11cf930efb07fc
+          source:
+            path: experiments/gpu-ft-5/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:14:53Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train created
+          name: train
+          namespace: exp-gpu-ft-5
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 9a6630087621318860b9207cfd11cf930efb07fc
+        source:
+          path: experiments/gpu-ft-5/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:14:53Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-ft-5
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-ft-5
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-ft-5/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 9a6630087621318860b9207cfd11cf930efb07fc
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:44Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: gpu-notoleration
+      lab/type: training
+    name: exp-gpu-notoleration
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4319"
+    uid: 43fda6c5-15f7-4664-814f-3b9935b2a66b
+  spec:
+    destination:
+      namespace: exp-gpu-notoleration
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-notoleration/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:44Z"
+      message: Caused by batch/Job:exp-gpu-notoleration/train
+      status: Progressing
+    history:
+    - deployStartedAt: "2026-12-07T07:11:44Z"
+      deployedAt: "2026-12-07T07:11:44Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: f0c71ec4ff673cd8912f8b2584121fc673341249
+      source:
+        path: experiments/gpu-notoleration/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:44Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: f0c71ec4ff673cd8912f8b2584121fc673341249
+          source:
+            path: experiments/gpu-notoleration/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:44Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-gpu-notoleration
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: f0c71ec4ff673cd8912f8b2584121fc673341249
+        source:
+          path: experiments/gpu-notoleration/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:45Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-notoleration
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-notoleration
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-notoleration/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:11:44Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 11
+    labels:
+      lab/experiment: gpu-overquota
+      lab/type: training
+    name: exp-gpu-overquota
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "3434"
+    uid: 3a35cce4-bd86-4ca0-a480-cda64cac16a0
+  spec:
+    destination:
+      namespace: exp-gpu-overquota
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/gpu-overquota/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:11:44Z"
+      message: Caused by batch/Job:exp-gpu-overquota/train
+      status: Progressing
+    history:
+    - deployStartedAt: "2026-12-07T07:11:44Z"
+      deployedAt: "2026-12-07T07:11:44Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: f0c71ec4ff673cd8912f8b2584121fc673341249
+      source:
+        path: experiments/gpu-overquota/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:11:44Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: train
+          revision: f0c71ec4ff673cd8912f8b2584121fc673341249
+          source:
+            path: experiments/gpu-overquota/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:11:44Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/train unchanged
+          name: train
+          namespace: exp-gpu-overquota
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: f0c71ec4ff673cd8912f8b2584121fc673341249
+        source:
+          path: experiments/gpu-overquota/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:13:46Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: train
+      namespace: exp-gpu-overquota
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-gpu-overquota
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/gpu-overquota/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 79f22bc3828323edf05fb15930942b8d5ba5ad4d
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:16:20Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 13
+    labels:
+      lab/experiment: kq-borrow
+      lab/type: training
+    name: exp-kq-borrow
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4950"
+    uid: ca4fe5f3-7de3-4600-86f9-49e756aab6ec
+  spec:
+    destination:
+      namespace: exp-kq-borrow
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/kq-borrow/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:16:57Z"
+      message: Caused by batch/Job:exp-kq-borrow/long-2
+      status: Progressing
+    history:
+    - deployStartedAt: "2026-12-07T07:16:20Z"
+      deployedAt: "2026-12-07T07:16:20Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 13714967de2d41856d946dcfd9abee855f47723a
+      source:
+        path: experiments/kq-borrow/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:16:20Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: long-1
+          - group: batch
+            kind: Job
+            name: long-2
+          revision: 13714967de2d41856d946dcfd9abee855f47723a
+          source:
+            path: experiments/kq-borrow/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:16:20Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/long-1 unchanged
+          name: long-1
+          namespace: exp-kq-borrow
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/long-2 unchanged
+          name: long-2
+          namespace: exp-kq-borrow
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 13714967de2d41856d946dcfd9abee855f47723a
+        source:
+          path: experiments/kq-borrow/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:16:20Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: long-1
+      namespace: exp-kq-borrow
+      status: Synced
+      version: v1
+    - group: batch
+      kind: Job
+      name: long-2
+      namespace: exp-kq-borrow
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-kq-borrow
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/kq-borrow/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 13714967de2d41856d946dcfd9abee855f47723a
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:16:27Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 12
+    labels:
+      lab/experiment: kq-reclaim
+      lab/type: training
+    name: exp-kq-reclaim
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4746"
+    uid: 31a1115c-eec3-4f66-8f9d-92c958dbac11
+  spec:
+    destination:
+      namespace: exp-kq-reclaim
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/kq-reclaim/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:16:29Z"
+      message: Caused by batch/Job:exp-kq-reclaim/reclaim
+      status: Progressing
+    history:
+    - deployStartedAt: "2026-12-07T07:16:27Z"
+      deployedAt: "2026-12-07T07:16:27Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: f393bf12a8ceafb31548359c5bd26451d40af5a8
+      source:
+        path: experiments/kq-reclaim/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:16:28Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          autoHealAttemptsCount: 1
+          prune: true
+          resources:
+          - group: batch
+            kind: Job
+            name: reclaim
+          revision: f393bf12a8ceafb31548359c5bd26451d40af5a8
+          source:
+            path: experiments/kq-reclaim/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:16:27Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/reclaim unchanged
+          name: reclaim
+          namespace: exp-kq-reclaim
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: f393bf12a8ceafb31548359c5bd26451d40af5a8
+        source:
+          path: experiments/kq-reclaim/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:16:28Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: reclaim
+      namespace: exp-kq-reclaim
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-kq-reclaim
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/kq-reclaim/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f393bf12a8ceafb31548359c5bd26451d40af5a8
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:15:30Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 13
+    labels:
+      lab/experiment: kq-team-a
+      lab/type: training
+    name: exp-kq-team-a
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4525"
+    uid: 7f14a9b3-ba10-46fc-a8b4-c89afa0350cd
+  spec:
+    destination:
+      namespace: exp-kq-team-a
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/kq-team-a/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:16:12Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:15:31Z"
+      deployedAt: "2026-12-07T07:15:31Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      source:
+        path: experiments/kq-team-a/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:15:31Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: f3051811c1d0eae223f039f65316b871682fa9cf
+          source:
+            path: experiments/kq-team-a/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:15:31Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/a1 created
+          name: a1
+          namespace: exp-kq-team-a
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/a3 created
+          name: a3
+          namespace: exp-kq-team-a
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/a2 created
+          name: a2
+          namespace: exp-kq-team-a
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: f3051811c1d0eae223f039f65316b871682fa9cf
+        source:
+          path: experiments/kq-team-a/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:31Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: a1
+      namespace: exp-kq-team-a
+      status: Synced
+      version: v1
+    - group: batch
+      kind: Job
+      name: a2
+      namespace: exp-kq-team-a
+      status: Synced
+      version: v1
+    - group: batch
+      kind: Job
+      name: a3
+      namespace: exp-kq-team-a
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-kq-team-a
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/kq-team-a/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:15:30Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 14
+    labels:
+      lab/experiment: kq-team-b
+      lab/type: training
+    name: exp-kq-team-b
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4526"
+    uid: d14c33bf-5832-440c-bae3-2bae0440556e
+  spec:
+    destination:
+      namespace: exp-kq-team-b
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/kq-team-b/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:16:12Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:15:31Z"
+      deployedAt: "2026-12-07T07:15:31Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      source:
+        path: experiments/kq-team-b/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:15:31Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: f3051811c1d0eae223f039f65316b871682fa9cf
+          source:
+            path: experiments/kq-team-b/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:15:31Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/b2 created
+          name: b2
+          namespace: exp-kq-team-b
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/b1 created
+          name: b1
+          namespace: exp-kq-team-b
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/b3 created
+          name: b3
+          namespace: exp-kq-team-b
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: f3051811c1d0eae223f039f65316b871682fa9cf
+        source:
+          path: experiments/kq-team-b/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:15:32Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: b1
+      namespace: exp-kq-team-b
+      status: Synced
+      version: v1
+    - group: batch
+      kind: Job
+      name: b2
+      namespace: exp-kq-team-b
+      status: Synced
+      version: v1
+    - group: batch
+      kind: Job
+      name: b3
+      namespace: exp-kq-team-b
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-kq-team-b
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/kq-team-b/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: f3051811c1d0eae223f039f65316b871682fa9cf
+      status: Synced
+- apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    creationTimestamp: "2026-12-07T07:16:36Z"
+    finalizers:
+    - resources-finalizer.argocd.argoproj.io
+    generation: 9
+    labels:
+      lab/experiment: kq-urgent
+      lab/type: training
+    name: exp-kq-urgent
+    namespace: argocd
+    ownerReferences:
+    - apiVersion: argoproj.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ApplicationSet
+      name: experiments
+      uid: e68b4455-2338-431e-aeee-59362062f9cf
+    resourceVersion: "4929"
+    uid: f6075cab-7b54-49db-87ff-fe8983596e95
+  spec:
+    destination:
+      namespace: exp-kq-urgent
+      server: https://kubernetes.default.svc
+    project: experiments
+    source:
+      path: experiments/kq-urgent/manifests
+      repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+      targetRevision: main
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
+      retry:
+        backoff:
+          duration: 5s
+          factor: 2
+          maxDuration: 1m
+        limit: 5
+      syncOptions:
+      - CreateNamespace=false
+  status:
+    controllerNamespace: argocd
+    health:
+      lastTransitionTime: "2026-12-07T07:16:55Z"
+      status: Healthy
+    history:
+    - deployStartedAt: "2026-12-07T07:16:36Z"
+      deployedAt: "2026-12-07T07:16:36Z"
+      id: 0
+      initiatedBy:
+        automated: true
+      revision: 7b0c6371e9ffcdf0006685bf2c3d8376327666d4
+      source:
+        path: experiments/kq-urgent/manifests
+        repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+        targetRevision: main
+    operationState:
+      finishedAt: "2026-12-07T07:16:36Z"
+      message: successfully synced (all tasks run)
+      operation:
+        initiatedBy:
+          automated: true
+        retry:
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 1m
+          limit: 5
+        sync:
+          prune: true
+          revision: 7b0c6371e9ffcdf0006685bf2c3d8376327666d4
+          source:
+            path: experiments/kq-urgent/manifests
+            repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+            targetRevision: main
+          syncOptions:
+          - CreateNamespace=false
+      phase: Succeeded
+      startedAt: "2026-12-07T07:16:36Z"
+      syncResult:
+        resources:
+        - group: batch
+          hookPhase: Running
+          images:
+          - busybox:1.37.0
+          kind: Job
+          message: job.batch/urgent created
+          name: urgent
+          namespace: exp-kq-urgent
+          status: Synced
+          syncPhase: Sync
+          version: v1
+        revision: 7b0c6371e9ffcdf0006685bf2c3d8376327666d4
+        source:
+          path: experiments/kq-urgent/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+    reconciledAt: "2026-12-07T07:16:36Z"
+    resourceHealthSource: appTree
+    resources:
+    - group: batch
+      kind: Job
+      name: urgent
+      namespace: exp-kq-urgent
+      status: Synced
+      version: v1
+    sourceHydrator: {}
+    sourceType: Directory
+    summary: {}
+    sync:
+      comparedTo:
+        destination:
+          namespace: exp-kq-urgent
+          server: https://kubernetes.default.svc
+        source:
+          path: experiments/kq-urgent/manifests
+          repoURL: git://gitsrv.gitsrv.svc.cluster.local:9418/experiments.git
+          targetRevision: main
+      revision: 7b0c6371e9ffcdf0006685bf2c3d8376327666d4
+      status: Synced
+kind: List
+metadata:
+  resourceVersion: ""
