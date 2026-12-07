@@ -67,7 +67,7 @@ Git 변경 감지: 웹훅 대신 push 직후 ApplicationSet에 refresh 주석을
 - gpu-finetune 실행 중 네임스페이스 할당량 사용 `requests.nvidia.com/gpu` 2/4 · GPU 노드 Allocated `nvidia.com/gpu 2`
 - 합계 중 대부분은 Job 자체 실행(가짜 학습 10초 · 5초)이다. 합계에서 동기화→Job 완료를 뺀 값(terraform 시작 → 동기화 끝)은 2.6초 · 2.8초(0.1초 단위 값끼리 뺀 것)
 - 손으로 할 때의 절차(시간은 재지 않음): 실험 하나에 `kubectl create namespace` → ResourceQuota → LimitRange → ServiceAccount → Role → RoleBinding → Job 적용(GPU면 nodeSelector · toleration을 손으로) → `kubectl wait` = 명령 8개(자원 제출 7 + 완료 대기 1 · 측정 6은 완료 대기를 양쪽 같은 자동 조회로 두고 제출 7 ↔ 3을 비교). 생성 명령 7개는 이 실행에서 실험 하나당 Terraform이 만든 자원 6개 + Argo CD가 만든 Job 1개에 해당한다. 자동화 경로는 커밋 · push 1번 + `terraform apply` 1번
-- 사람이 써 넣는 입력의 양(2026-12-07 · `scripts/p6_input_count.sh` · 기록 `../기록/p6_input_count_20261207.txt` · 시간 측정 아님): 측정 6의 같은 GPU 실험에서 수동은 실제로 돈 kubectl 7줄 534자에 실험 이름이 8번(RoleBinding의 서비스 계정 포함) · 할당량 값 6개를 명령줄에 직접 쓰고, GitOps는 `experiment.yaml` 값 5줄 48자 + 폴더 이름 1번이다(네임스페이스 · 할당량 · 권한은 Terraform 모듈이 이 값에서 만듦 · 고정 명령 3개는 따로). 같은 Job 매니페스트와 수동 쪽 공용 YAML 2개는 양쪽 모두 미리 준비된 것으로 보고 세지 않았다.
+- 실험마다 바뀌는 입력의 글자 수(2026-12-07 · `scripts/p6_input_count.sh` · 기록 `../기록/p6_input_count_20261207.txt` · **실제 타이핑량 · 작성 시간 아님**): 측정 6의 같은 GPU 실험에서 변수(`$ns`)를 전개한 kubectl 명령 7줄은 534자로 실험 이름이 8번(RoleBinding의 서비스 계정 포함) · 할당량 값 6개가 들어가고, GitOps는 `experiment.yaml` 본문 5줄 48자다(폴더 이름 · 고정 명령 3개는 따로 · 네임스페이스 · 할당량 · 권한은 Terraform 모듈이 이 값에서 만듦). 같은 Job 매니페스트와 수동 쪽 공용 YAML 2개는 세지 않았다. 측정 6 실행에서는 수동도 함수에 회차만 넘겼고 GitOps도 준비된 폴더를 복사했으므로, 이 수는 사람이 실제로 친 양의 비교가 아니다.
 
 ### 측정 2 · 에이전트 30개 한 커밋 · 한 번의 push로
 Git 변경 감지: push 직후 ApplicationSet에 refresh 주석 · 새로 보인 Application에 `refresh=hard` 주석(웹훅 대신).

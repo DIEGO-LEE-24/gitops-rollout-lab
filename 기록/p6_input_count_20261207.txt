@@ -1,6 +1,6 @@
-# 새 실험 하나 착수 때 사람이 써 넣는 입력(측정 6과 같은 GPU 실험 · 2026-12-07T07:09:05Z)
+# 새 실험 하나에서 실험마다 바뀌는 입력의 글자 수(측정 6과 같은 GPU 실험 · 변수를 전개한 명령 기준 · 실제 타이핑량 아님 · 2026-12-07T07:27:28Z)
 
-## 수동(kubectl 7줄 · p6_manual.sh manual_run)
+## 수동(변수를 전개한 kubectl 7줄 · p6_manual.sh manual_run)
 kubectl create namespace exp-man-1
 kubectl -n exp-man-1 create quota experiment-quota --hard=pods=4,requests.cpu=1,requests.memory=512Mi,limits.cpu=1,limits.memory=512Mi,requests.nvidia.com/gpu=4
 kubectl -n exp-man-1 apply -f limitrange.yaml
@@ -11,7 +11,7 @@ kubectl -n exp-man-1 apply -f job.yaml
 → 줄 7 · 글자 534 · 실험 이름 8번
 → 할당량 값 6개를 명령줄에 직접 씀(Terraform 모듈과 같은 값이어야 함) · RoleBinding의 서비스 계정에도 네임스페이스 이름을 다시 씀
 
-## GitOps(experiment.yaml 값 줄 + 폴더 이름)
+## GitOps(experiment.yaml 본문 값 줄 · 폴더 이름과 고정 명령은 따로)
 폴더: experiments/gpu-ft-1/
 type: training
 gpu: 4
