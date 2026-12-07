@@ -1,4 +1,5 @@
 // Judge 판정 시험 — 입력 15개(14 · 15는 12-06 일시 정지 경계로 추가). judge.go 구현 전에는 전부 빨강.
+// 이 표는 상태와 「이유가 비어 있지 않은가」만 본다. 이유의 내용(생성 거부 메시지)은 createfailure_test.go가 본다.
 // 입력은 kubectl 출력 모양을 본떠 손으로 만든 JSON이다(testdata/README.md).
 package main
 

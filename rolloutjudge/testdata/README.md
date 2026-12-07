@@ -8,4 +8,5 @@
 - B 단계에서 받은 실제 출력은 `real_<상황>.json`으로 여기에 더하고, 기대 판정을 시험 표에 추가하면 된다.
 - `real_replica_failure_quota.json` · `real_after_quota_raised.json`(2026-12-07 · **실제 출력** · WSL2 단일 노드 k3s v1.37.3 · 절차 `real_capture_quota.sh`): 할당량 `pods=2`인 네임스페이스에 replicas 3 Deployment를 올려 세 번째 파드 생성이 거부된 상태(`ReplicaFailure=True` · `FailedCreate` · `exceeded quota` · 새 판 2/3 · 사용 가능 0 · `Progressing=True`)와, 할당량을 3으로 올린 뒤 끝난 상태. 같은 때의 `kubectl get deploy,rs,pods` · 이벤트는 `real_replica_failure_quota.state.txt`.
   - 받을 때의 판정(이 커밋 시점 `judge.go`): 앞의 것 `PROGRESSING 새 판 2/3 갱신`(종료 2 · 할당량 거부는 이유에 안 나옴 · 진행 기한 600초가 지나야 FAILED) · 뒤의 것 `READY`(종료 0).
-  - 기대 판정은 아직 `judge_test.go` 표에 넣지 않았다. 할당량 거부를 바로 FAILED로 볼지(할당량이 나중에 늘면 저절로 끝나는 배포도 실패가 됨), PROGRESSING으로 두되 이유에 거부를 적을지는 판정 기준을 정한 뒤 표와 `judge.go`에 반영한다.
+  - 2026-12-07 반영: 상태는 PROGRESSING(종료 2) 그대로 두고, 이유에 조건의 거부 메시지를 덧붙인다(`judge.go` 판정 순서 6 · 시험 `createfailure_test.go`). 바로 FAILED로 보지 않은 까닭: 할당량을 올린 뒤 같은 세대에서 3/3으로 끝났고(뒤의 출력), 계속 막히면 진행 기한 초과로 FAILED가 된다. 수정 전후 출력은 `기록/rolloutjudge_failedcreate_20261207.txt`.
+- `16_failedcreate_podsecurity.json`(2026-12-07 · **손으로 만든 입력**): 할당량이 아닌 이유(PodSecurity 위반)로 파드 생성이 모두 거부된 상태(새 판 0/2 · `ReplicaFailure=True` · `FailedCreate`). 판정기가 메시지의 `quota` 낱말이 아니라 조건(`FailedCreate`)으로 거부를 알아보는지 확인하는 용도.

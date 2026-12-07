@@ -5,7 +5,7 @@
 - 개인 정보: 추적 파일 본문 이메일 0건 · 전화번호 패턴 0건 · 주소 · 학번 없음. 커밋 작성자 표기는 17개 모두 「Diego Lee Sang Cheol <diegolee5494@gmail.com>」
 - 로컬 경로(C:\Users · /c/Users · C:/Users · PC이관): 추적 파일에서 0건 → 가릴 것 없음
   · 스크립트의 /c/DevRestore/_tools 경로(도구 폴더 · 있을 때만 PATH에 더함)는 남김
-- 남의 것: 회사 · 팀 프로젝트 이름(지원 회사 · SafeLedger · HYMS 등) 0건 · 회사 내부 자료 없음 · 외부 코드는 공식 매니페스트를 URL로 받기만 함(Argo CD core-install · kindest/node 이미지)
+- 남의 것: 회사 · 팀 프로젝트 이름(지원 회사 · SafeLedger · 고객사 등) 0건 · 회사 내부 자료 없음 · 외부 코드는 공식 매니페스트를 URL로 받기만 함(Argo CD core-install · kindest/node 이미지)
 - 라이선스: 파일 없음(사용자 확인 항목 · 원하면 MIT 초안)
 - 워크플로 actions: checkout · setup-go · upload-artifact 모두 공식 저장소 태그 v7의 커밋 SHA로 고정(git ls-remote https://github.com/actions/<이름>.git refs/tags/v7)
 - 도구 주소 확인(HTTP 200): kind v0.33.0 sha256sum · kubectl v1.37.0 sha256 · terraform 1.17.3 SHA256SUMS · Argo CD v3.6.4 core-install.yaml
