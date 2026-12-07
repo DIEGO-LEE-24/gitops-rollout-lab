@@ -10,3 +10,4 @@
   - 받을 때의 판정(이 커밋 시점 `judge.go`): 앞의 것 `PROGRESSING 새 판 2/3 갱신`(종료 2 · 할당량 거부는 이유에 안 나옴 · 진행 기한 600초가 지나야 FAILED) · 뒤의 것 `READY`(종료 0).
   - 2026-12-07 반영: 상태는 PROGRESSING(종료 2) 그대로 두고, 이유에 조건의 거부 메시지를 덧붙인다(`judge.go` 판정 순서 6 · 시험 `createfailure_test.go`). 바로 FAILED로 보지 않은 까닭: 할당량을 올린 뒤 같은 세대에서 3/3으로 끝났고(뒤의 출력), 계속 막히면 진행 기한 초과로 FAILED가 된다. 수정 전후 출력은 `기록/rolloutjudge_failedcreate_20261207.txt`.
 - `16_failedcreate_podsecurity.json`(2026-12-07 · **손으로 만든 입력**): 할당량이 아닌 이유(PodSecurity 위반)로 파드 생성이 모두 거부된 상태(새 판 0/2 · `ReplicaFailure=True` · `FailedCreate`). 판정기가 메시지의 `quota` 낱말이 아니라 조건(`FailedCreate`)으로 거부를 알아보는지 확인하는 용도.
+- `17_scaled_to_zero_pod_remaining.json`(2026-12-07 · **손으로 만든 입력**): 목표 0(`replicas: 0`)으로 줄였는데 새 판 파드 1개가 아직 남은 상태(전체 1 · 새 판 1 · 사용 가능 1). 이전 판정 순서로는 READY(「새 판 1/0 모두 사용 가능」)였다. 기대 판정 PROGRESSING(`judge.go` 4-1). 기록 `기록/rolloutjudge_scaledzero_20261207.txt`.

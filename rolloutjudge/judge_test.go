@@ -1,4 +1,8 @@
-// Judge 판정 시험 — 입력 15개(14 · 15는 12-06 일시 정지 경계로 추가). judge.go 구현 전에는 전부 빨강.
+// Judge 판정 시험 — 지금 입력 16개.
+//
+//	최초 구현(12-04) 때는 01~13의 13개(구현 전 시험 32개 중 27개 빨강 · 기록/채점_20261204_225032.md).
+//	14 · 15는 12-06 일시 정지 경계, 17은 12-07 「목표 0인데 파드가 남음」 경계로 추가.
+//
 // 이 표는 상태와 「이유가 비어 있지 않은가」만 본다. 이유의 내용(생성 거부 메시지)은 createfailure_test.go가 본다.
 // 입력은 kubectl 출력 모양을 본떠 손으로 만든 JSON이다(testdata/README.md).
 package main
@@ -26,6 +30,7 @@ func TestJudge(t *testing.T) {
 		{"13_just_created_no_status.json", Progressing, "막 만들어져 status가 아직 없음(observedGeneration 0 < 1)"},
 		{"14_paused_new_spec.json", Failed, "일시 정지 중 이미지 변경 — 재개 전에는 새 롤아웃도 진행 기한 검사도 없어 PROGRESSING이면 영원히 기다림"},
 		{"15_paused_complete.json", Ready, "롤아웃이 끝난 뒤 정지만 함 — 새 판 3/3 모두 사용 가능"},
+		{"17_scaled_to_zero_pod_remaining.json", Progressing, "목표 0으로 줄였는데 새 판 파드 1개가 아직 남음 — 전체 1 > 목표 0"},
 	}
 	for _, c := range cases {
 		c := c
