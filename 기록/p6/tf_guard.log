@@ -1,0 +1,448 @@
+module.experiment["cpu-baseline"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-cpu-baseline]
+module.experiment["gpu-finetune"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-gpu-finetune]
+module.experiment["cpu-sweep"].kubernetes_namespace_v1.this: Refreshing state... [id=exp-cpu-sweep]
+module.experiment["cpu-sweep"].kubernetes_role_v1.runner: Refreshing state... [id=exp-cpu-sweep/experiment-read]
+module.experiment["cpu-baseline"].kubernetes_role_v1.runner: Refreshing state... [id=exp-cpu-baseline/experiment-read]
+module.experiment["gpu-finetune"].kubernetes_role_v1.runner: Refreshing state... [id=exp-gpu-finetune/experiment-read]
+module.experiment["cpu-baseline"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-cpu-baseline/experiment-defaults]
+module.experiment["gpu-finetune"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-gpu-finetune/experiment-defaults]
+module.experiment["gpu-finetune"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-gpu-finetune/runner]
+module.experiment["cpu-sweep"].kubernetes_limit_range_v1.this: Refreshing state... [id=exp-cpu-sweep/experiment-defaults]
+module.experiment["cpu-baseline"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-cpu-baseline/runner]
+module.experiment["cpu-sweep"].kubernetes_service_account_v1.runner: Refreshing state... [id=exp-cpu-sweep/runner]
+module.experiment["cpu-baseline"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-cpu-baseline/experiment-quota]
+module.experiment["cpu-sweep"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-cpu-sweep/experiment-quota]
+module.experiment["gpu-finetune"].kubernetes_resource_quota_v1.this: Refreshing state... [id=exp-gpu-finetune/experiment-quota]
+module.experiment["cpu-baseline"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-cpu-baseline/experiment-read]
+module.experiment["cpu-sweep"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-cpu-sweep/experiment-read]
+module.experiment["gpu-finetune"].kubernetes_role_binding_v1.runner: Refreshing state... [id=exp-gpu-finetune/experiment-read]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.experiment["gpu-notoleration"].kubernetes_limit_range_v1.this will be created
+  + resource "kubernetes_limit_range_v1" "this" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-notoleration"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-defaults"
+          + namespace        = "exp-gpu-notoleration"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + limit {
+              + default         = {
+                  + "cpu"    = "100m"
+                  + "memory" = "32Mi"
+                }
+              + default_request = {
+                  + "cpu"    = "10m"
+                  + "memory" = "16Mi"
+                }
+              + max             = {
+                  + "cpu"    = "1"
+                  + "memory" = "512Mi"
+                }
+              + type            = "Container"
+            }
+        }
+    }
+
+  # module.experiment["gpu-notoleration"].kubernetes_namespace_v1.this will be created
+  + resource "kubernetes_namespace_v1" "this" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-notoleration"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "exp-gpu-notoleration"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # module.experiment["gpu-notoleration"].kubernetes_resource_quota_v1.this will be created
+  + resource "kubernetes_resource_quota_v1" "this" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-notoleration"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-quota"
+          + namespace        = "exp-gpu-notoleration"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + hard = {
+              + "limits.cpu"              = "1"
+              + "limits.memory"           = "512Mi"
+              + "pods"                    = "4"
+              + "requests.cpu"            = "1"
+              + "requests.memory"         = "512Mi"
+              + "requests.nvidia.com/gpu" = "4"
+            }
+        }
+    }
+
+  # module.experiment["gpu-notoleration"].kubernetes_role_binding_v1.runner will be created
+  + resource "kubernetes_role_binding_v1" "runner" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-notoleration"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-read"
+          + namespace        = "exp-gpu-notoleration"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + role_ref {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "Role"
+          + name      = "experiment-read"
+        }
+
+      + subject {
+          + api_group = (known after apply)
+          + kind      = "ServiceAccount"
+          + name      = "runner"
+          + namespace = "exp-gpu-notoleration"
+        }
+    }
+
+  # module.experiment["gpu-notoleration"].kubernetes_role_v1.runner will be created
+  + resource "kubernetes_role_v1" "runner" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-notoleration"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-read"
+          + namespace        = "exp-gpu-notoleration"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + rule {
+          + api_groups     = [
+              + null,
+            ]
+          + resource_names = []
+          + resources      = [
+              + "pods",
+              + "pods/log",
+            ]
+          + verbs          = [
+              + "get",
+              + "list",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "batch",
+            ]
+          + resource_names = []
+          + resources      = [
+              + "jobs",
+            ]
+          + verbs          = [
+              + "get",
+              + "list",
+              + "watch",
+            ]
+        }
+    }
+
+  # module.experiment["gpu-notoleration"].kubernetes_service_account_v1.runner will be created
+  + resource "kubernetes_service_account_v1" "runner" {
+      + automount_service_account_token = false
+      + default_secret_name             = (known after apply)
+      + id                              = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-notoleration"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "runner"
+          + namespace        = "exp-gpu-notoleration"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # module.experiment["gpu-overquota"].kubernetes_limit_range_v1.this will be created
+  + resource "kubernetes_limit_range_v1" "this" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-overquota"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-defaults"
+          + namespace        = "exp-gpu-overquota"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + limit {
+              + default         = {
+                  + "cpu"    = "100m"
+                  + "memory" = "32Mi"
+                }
+              + default_request = {
+                  + "cpu"    = "10m"
+                  + "memory" = "16Mi"
+                }
+              + max             = {
+                  + "cpu"    = "1"
+                  + "memory" = "512Mi"
+                }
+              + type            = "Container"
+            }
+        }
+    }
+
+  # module.experiment["gpu-overquota"].kubernetes_namespace_v1.this will be created
+  + resource "kubernetes_namespace_v1" "this" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-overquota"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "exp-gpu-overquota"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # module.experiment["gpu-overquota"].kubernetes_resource_quota_v1.this will be created
+  + resource "kubernetes_resource_quota_v1" "this" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-overquota"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-quota"
+          + namespace        = "exp-gpu-overquota"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + spec {
+          + hard = {
+              + "limits.cpu"              = "1"
+              + "limits.memory"           = "512Mi"
+              + "pods"                    = "4"
+              + "requests.cpu"            = "1"
+              + "requests.memory"         = "512Mi"
+              + "requests.nvidia.com/gpu" = "4"
+            }
+        }
+    }
+
+  # module.experiment["gpu-overquota"].kubernetes_role_binding_v1.runner will be created
+  + resource "kubernetes_role_binding_v1" "runner" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-overquota"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-read"
+          + namespace        = "exp-gpu-overquota"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + role_ref {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "Role"
+          + name      = "experiment-read"
+        }
+
+      + subject {
+          + api_group = (known after apply)
+          + kind      = "ServiceAccount"
+          + name      = "runner"
+          + namespace = "exp-gpu-overquota"
+        }
+    }
+
+  # module.experiment["gpu-overquota"].kubernetes_role_v1.runner will be created
+  + resource "kubernetes_role_v1" "runner" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-overquota"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "experiment-read"
+          + namespace        = "exp-gpu-overquota"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + rule {
+          + api_groups     = [
+              + null,
+            ]
+          + resource_names = []
+          + resources      = [
+              + "pods",
+              + "pods/log",
+            ]
+          + verbs          = [
+              + "get",
+              + "list",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "batch",
+            ]
+          + resource_names = []
+          + resources      = [
+              + "jobs",
+            ]
+          + verbs          = [
+              + "get",
+              + "list",
+              + "watch",
+            ]
+        }
+    }
+
+  # module.experiment["gpu-overquota"].kubernetes_service_account_v1.runner will be created
+  + resource "kubernetes_service_account_v1" "runner" {
+      + automount_service_account_token = false
+      + default_secret_name             = (known after apply)
+      + id                              = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "lab/experiment" = "gpu-overquota"
+              + "lab/type"       = "training"
+              + "owner"          = "terraform"
+            }
+          + name             = "runner"
+          + namespace        = "exp-gpu-overquota"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+Plan: 12 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ experiment_count = 3 -> 5
+  ~ gpu_quota        = {
+      + exp-gpu-notoleration = "4"
+      + exp-gpu-overquota    = "4"
+        # (3 unchanged attributes hidden)
+    }
+  ~ namespaces       = [
+        # (2 unchanged elements hidden)
+        "exp-gpu-finetune",
+      + "exp-gpu-notoleration",
+      + "exp-gpu-overquota",
+    ]
+module.experiment["gpu-overquota"].kubernetes_namespace_v1.this: Creating...
+module.experiment["gpu-notoleration"].kubernetes_namespace_v1.this: Creating...
+module.experiment["gpu-overquota"].kubernetes_namespace_v1.this: Creation complete after 0s [id=exp-gpu-overquota]
+module.experiment["gpu-notoleration"].kubernetes_namespace_v1.this: Creation complete after 0s [id=exp-gpu-notoleration]
+module.experiment["gpu-notoleration"].kubernetes_service_account_v1.runner: Creating...
+module.experiment["gpu-overquota"].kubernetes_service_account_v1.runner: Creating...
+module.experiment["gpu-overquota"].kubernetes_limit_range_v1.this: Creating...
+module.experiment["gpu-notoleration"].kubernetes_resource_quota_v1.this: Creating...
+module.experiment["gpu-notoleration"].kubernetes_limit_range_v1.this: Creating...
+module.experiment["gpu-overquota"].kubernetes_resource_quota_v1.this: Creating...
+module.experiment["gpu-notoleration"].kubernetes_service_account_v1.runner: Creation complete after 0s [id=exp-gpu-notoleration/runner]
+module.experiment["gpu-notoleration"].kubernetes_role_v1.runner: Creating...
+module.experiment["gpu-overquota"].kubernetes_role_v1.runner: Creating...
+module.experiment["gpu-overquota"].kubernetes_limit_range_v1.this: Creation complete after 0s [id=exp-gpu-overquota/experiment-defaults]
+module.experiment["gpu-overquota"].kubernetes_service_account_v1.runner: Creation complete after 0s [id=exp-gpu-overquota/runner]
+module.experiment["gpu-notoleration"].kubernetes_limit_range_v1.this: Creation complete after 0s [id=exp-gpu-notoleration/experiment-defaults]
+module.experiment["gpu-overquota"].kubernetes_role_v1.runner: Creation complete after 0s [id=exp-gpu-overquota/experiment-read]
+module.experiment["gpu-notoleration"].kubernetes_role_v1.runner: Creation complete after 0s [id=exp-gpu-notoleration/experiment-read]
+module.experiment["gpu-overquota"].kubernetes_role_binding_v1.runner: Creating...
+module.experiment["gpu-notoleration"].kubernetes_role_binding_v1.runner: Creating...
+module.experiment["gpu-notoleration"].kubernetes_role_binding_v1.runner: Creation complete after 0s [id=exp-gpu-notoleration/experiment-read]
+module.experiment["gpu-overquota"].kubernetes_role_binding_v1.runner: Creation complete after 0s [id=exp-gpu-overquota/experiment-read]
+module.experiment["gpu-overquota"].kubernetes_resource_quota_v1.this: Creation complete after 0s [id=exp-gpu-overquota/experiment-quota]
+module.experiment["gpu-notoleration"].kubernetes_resource_quota_v1.this: Creation complete after 0s [id=exp-gpu-notoleration/experiment-quota]
+
+Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+experiment_count = 5
+gpu_quota = {
+  "exp-cpu-baseline" = "0"
+  "exp-cpu-sweep" = "0"
+  "exp-gpu-finetune" = "4"
+  "exp-gpu-notoleration" = "4"
+  "exp-gpu-overquota" = "4"
+}
+namespaces = tolist([
+  "exp-cpu-baseline",
+  "exp-cpu-sweep",
+  "exp-gpu-finetune",
+  "exp-gpu-notoleration",
+  "exp-gpu-overquota",
+])

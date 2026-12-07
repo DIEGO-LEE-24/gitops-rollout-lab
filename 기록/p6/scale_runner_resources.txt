@@ -1,0 +1,8 @@
+# 2026-12-07T07:30:20Z 러너 자원(에이전트 30개 기동 뒤)
+               total        used        free      shared  buff/cache   available
+Mem:           15701        2700        7416          79        6002       13001
+Swap:              0           0           0
+NAME                      CPU %     MEM USAGE / LIMIT
+p6-launch-control-plane   7.84%     951.8MiB / 15.33GiB
+p6-launch-worker2         0.71%     122.4MiB / 15.33GiB
+p6-launch-worker          5.75%     617.9MiB / 15.33GiB

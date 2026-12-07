@@ -1,0 +1,23 @@
+시각 2026-12-07T07:30:37Z · 측정 6(수동 절차 대비 · 각 5회 번갈아)
+수동	1	exp-man-1	7(kubectl)	0	0	13.3
+GitOps	1	exp-gpu-ft-1	3(commit · terraform apply · push)	2	2	16.0
+수동	2	exp-man-2	7(kubectl)	-0	-0	13.8
+GitOps	2	exp-gpu-ft-2	3(commit · terraform apply · push)	2	3	16.1
+수동	3	exp-man-3	7(kubectl)	-0	-0	13.9
+GitOps	3	exp-gpu-ft-3	3(commit · terraform apply · push)	3	3	15.7
+수동	4	exp-man-4	7(kubectl)	0	0	13.3
+GitOps	4	exp-gpu-ft-4	3(commit · terraform apply · push)	3	3	15.6
+수동	5	exp-man-5	7(kubectl)	-0	-0	12.7
+GitOps	5	exp-gpu-ft-5	3(commit · terraform apply · push)	2	2	16.2
+경로    회차  네임스페이스  자원 제출 단계                      시작→Job 생성(초 · 서버)  시작→컨테이너 시작(초 · 서버)  시작→Job 완료(초 · 관찰)
+수동    1     exp-man-1     7(kubectl)                          0                         0                              13.3
+GitOps  1     exp-gpu-ft-1  3(commit · terraform apply · push)  2                         2                              16.0
+수동    2     exp-man-2     7(kubectl)                          -0                        -0                             13.8
+GitOps  2     exp-gpu-ft-2  3(commit · terraform apply · push)  2                         3                              16.1
+수동    3     exp-man-3     7(kubectl)                          -0                        -0                             13.9
+GitOps  3     exp-gpu-ft-3  3(commit · terraform apply · push)  3                         3                              15.7
+수동    4     exp-man-4     7(kubectl)                          0                         0                              13.3
+GitOps  4     exp-gpu-ft-4  3(commit · terraform apply · push)  3                         3                              15.6
+수동    5     exp-man-5     7(kubectl)                          -0                        -0                             12.7
+GitOps  5     exp-gpu-ft-5  3(commit · terraform apply · push)  2                         2                              16.2
+::notice title=P6 측정 6 수동 대비::각 5회 번갈아 · 시작→Job 완료(관찰) 중앙값 수동 13.3(12.7~13.9 · 5회)초 · GitOps 16.0(15.6~16.2 · 5회)초 · 시작→컨테이너 시작(서버) 수동 -0(-0~0 · 5회)초 · GitOps 3(2~3 · 5회)초 · 자원 제출 단계 수동 7 · GitOps 3(완료 확인은 양쪽 같은 자동 조회)
